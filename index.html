@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jurnal Praktikum — Fabrikasi &amp; Karakterisasi Baterai Primer Zinc-Air (PTFE Powder)</title>
+
+<!-- KaTeX for crisp LaTeX equation rendering -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true}
+    ],
+    throwOnError: false
+  });"></script>
+
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-2: #f0f4f8;
+    --border: #d8e0ea;
+    --text: #1b2430;
+    --text-muted: #526071;
+    --primary: #0f4c81;
+    --primary-light: #e7f1fa;
+    --accent: #0e7c7b;
+    --accent-light: #e4f5f4;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --shadow: 0 4px 18px rgba(15, 35, 65, 0.06);
+    --radius: 12px;
+    --sidebar-w: 270px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f1722;
+    --surface: #172130;
+    --surface-2: #1e2b3e;
+    --border: #2c3d55;
+    --text: #e6edf5;
+    --text-muted: #98a9be;
+    --primary: #4da3ff;
+    --primary-light: #162e4a;
+    --accent: #2dd4bf;
+    --accent-light: #133538;
+    --warn: #fbbf24;
+    --warn-bg: #3b2a0c;
+    --danger: #f87171;
+    --danger-bg: #3f1515;
+    --success: #4ade80;
+    --success-bg: #133522;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  aside.sidebar {
+    width: var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    padding: 20px 16px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .brand {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .brand h2 {
+    font-size: 16px;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .brand p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  nav.toc {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+  nav.toc a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.18s ease;
+  }
+  nav.toc a .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--primary);
+    font-size: 11.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  nav.toc a:hover, nav.toc a.active {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  nav.toc a.active .num {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .sidebar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-primary:hover { opacity: 0.92; color: #fff; }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+  /* Main Container */
+  main.content {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    padding: 28px 36px 70px;
+    max-width: 1140px;
+    width: calc(100% - var(--sidebar-w));
+  }
+
+  /* Journal Header Card */
+  .journal-header {
+    background: linear-gradient(135deg, #0b355c 0%, #0f5c78 100%);
+    color: #ffffff;
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .journal-header .kicker {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.85;
+    font-weight: 600;
+  }
+  .journal-header h1 {
+    font-size: 25px;
+    margin: 6px 0 8px;
+    line-height: 1.25;
+  }
+  .journal-header .subtitle {
+    font-size: 14.5px;
+    opacity: 0.92;
+    max-width: 780px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+  .meta-item {
+    background: rgba(255,255,255,0.1);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .meta-item label {
+    display: block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.78;
+    margin-bottom: 2px;
+  }
+  .meta-item input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed rgba(255,255,255,0.45);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    width: 100%;
+    outline: none;
+    padding: 2px 0;
+  }
+  .meta-item input::placeholder { color: rgba(255,255,255,0.65); }
+
+  /* Section Cards */
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .section-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .section-head h2 {
+    font-size: 20px;
+    color: var(--text);
+  }
+
+  h3 {
+    font-size: 16px;
+    color: var(--primary);
+    margin: 18px 0 8px;
+  }
+  h4 {
+    font-size: 14.5px;
+    color: var(--text);
+    margin: 12px 0 6px;
+  }
+  p { margin-bottom: 10px; }
+
+  ul, ol {
+    margin: 6px 0 12px 22px;
+  }
+  li { margin-bottom: 5px; }
+
+  /* Callout boxes */
+  .callout {
+    padding: 13px 16px;
+    border-radius: 9px;
+    border-left: 4px solid var(--primary);
+    background: var(--primary-light);
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .callout.warn {
+    border-left-color: var(--warn);
+    background: var(--warn-bg);
+  }
+  .callout.danger {
+    border-left-color: var(--danger);
+    background: var(--danger-bg);
+  }
+  .callout.accent {
+    border-left-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  /* Equation Box */
+  .eq-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 18px;
+    margin: 10px 0;
+    overflow-x: auto;
+  }
+  .eq-box .eq-math { flex: 1; text-align: center; }
+  .eq-box .eq-num {
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  thead th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 11px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    white-space: nowrap;
+  }
+  thead th:last-child { border-right: none; }
+  tbody td {
+    padding: 8px 11px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody td:last-child { border-right: none; }
+  tbody tr:nth-child(even) { background: var(--surface-2); }
+  tbody tr:last-child td { border-bottom: none; }
+
+  td.editable {
+    background: rgba(15, 76, 129, 0.03);
+    min-width: 72px;
+    cursor: text;
+  }
+  td.editable:focus {
+    outline: 2px solid var(--primary);
+    background: var(--surface);
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .tab-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .tab-btn:hover { color: var(--primary); border-color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Grid helpers */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .mece-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 17px;
+  }
+  .mece-card .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 2px 8px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+  }
+
+  /* 3D Viewer Container */
+  .viewer-layout {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 16px;
+    align-items: start;
+  }
+  .canvas-box {
+    position: relative;
+    background: radial-gradient(circle at 35% 30%, #1b2a41 0%, #0d1522 100%);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  #cell3dCanvas {
+    width: 100%;
+    height: 460px;
+    display: block;
+    cursor: grab;
+  }
+  #cell3dCanvas:active { cursor: grabbing; }
+  .canvas-hint {
+    position: absolute;
+    bottom: 10px; left: 12px;
+    background: rgba(0,0,0,0.55);
+    color: #e2e8f0;
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .controls-panel {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ctrl-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .ctrl-group input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary);
+  }
+  .layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 235px;
+    overflow-y: auto;
+  }
+  .layer-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .layer-item:hover, .layer-item.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .layer-swatch {
+    width: 12px; height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.2);
+  }
+
+  /* SVG Containers */
+  .svg-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    overflow-x: auto;
+    text-align: center;
+  }
+  .svg-box svg { max-width: 100%; height: auto; }
+
+  /* Flowchart interactive nodes */
+  .fc-node { cursor: pointer; transition: filter 0.15s ease; }
+  .fc-node:hover { filter: brightness(1.08) drop-shadow(0 3px 6px rgba(0,0,0,0.2)); }
+
+  /* Calculator */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .calc-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+  .calc-field input {
+    width: 100%;
+    padding: 7px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13.5px;
+  }
+  .calc-out {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .calc-metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .calc-metric .lbl { font-size: 11.5px; color: var(--text-muted); }
+  .calc-metric .val { font-size: 17px; font-weight: 700; color: var(--primary); }
+
+  /* References */
+  ol.ieee-ref {
+    list-style: none;
+    margin-left: 0;
+    padding-left: 0;
+  }
+  ol.ieee-ref li {
+    position: relative;
+    padding-left: 38px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    text-align: justify;
+  }
+  ol.ieee-ref li .ref-idx {
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  /* Badge */
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .pill-high { background: var(--danger-bg); color: var(--danger); }
+  .pill-med { background: var(--warn-bg); color: var(--warn); }
+  .pill-ok { background: var(--success-bg); color: var(--success); }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    aside.sidebar { display: none; }
+    main.content { margin-left: 0; width: 100%; padding: 16px; }
+    .viewer-layout { grid-template-columns: 1fr; }
+  }
+
+  /* Print */
+  @media print {
+    aside.sidebar, .no-print { display: none !important; }
+    main.content { margin-left: 0; width: 100%; padding: 0; max-width: 100%; }
+    section.card { box-shadow: none; break-inside: avoid-page; border: 1px solid #bbb; }
+    .tab-panel { display: block !important; margin-bottom: 14px; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR NAVIGATION -->
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-badge">Jurnal Praktikum • 1 Modul</span>
+    <h2>Baterai Primer Zinc-Air (PTFE Powder)</h2>
+    <p>Power Division - CEC AIChE ITB</p>
+  </div>
+
+  <nav class="toc" id="tocNav">
+    <a href="#sec-1" class="active"><span class="num">1</span> Tujuan Percobaan</a>
+    <a href="#sec-2"><span class="num">2</span> Sasaran Percobaan</a>
+    <a href="#sec-3"><span class="num">3</span> Teori Dasar</a>
+    <a href="#sec-4"><span class="num">4</span> Alat dan Bahan</a>
+    <a href="#sec-5"><span class="num">5</span> MSDS &amp; Keselamatan Kerja</a>
+    <a href="#sec-6"><span class="num">6</span> Skema Alat Percobaan</a>
+    <a href="#sec-7"><span class="num">7</span> Diagram Alir Percobaan</a>
+    <a href="#sec-8"><span class="num">8</span> Data Pengamatan</a>
+    <a href="#sec-9"><span class="num">9</span> Perhitungan &amp; Pengolahan</a>
+    <a href="#sec-10"><span class="num">10</span> Daftar Pustaka (IEEE)</a>
+  </nav>
+
+  <div class="sidebar-actions no-print">
+    <button class="btn btn-primary" onclick="window.print()">Cetak / Simpan PDF</button>
+    <button class="btn" onclick="exportTablesCSV()">Ekspor Data Tabel (CSV)</button>
+    <button class="btn" id="themeToggle" onclick="toggleTheme()">Mode Gelap / Terang</button>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="content">
+
+  <!-- HEADER -->
+  <header class="journal-header">
+    <div class="kicker">Jurnal Praktikum Laboratorium CEC AIChE ITB Power Division • Modul Terpadu</div>
+    <h1>Fabrikasi Katoda Udara Berbasis Serbuk PTFE, Perakitan Sel, dan Karakterisasi Kinerja Baterai Primer Zinc-Air</h1>
+    <p class="subtitle">Modul terintegrasi untuk merakit sel planar Zinc-Air (<i>A</i> = 4 cm<sup>2</sup>) menggunakan pengikat serbuk PTFE (<i>PTFE micropowder</i>), jaring stainless steel 304, elektrolit 6 M KOH beraditif ZnO, serta evaluasi elektrokimia dan statistik.</p>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <label>Tanggal Percobaan</label>
+        <input type="text" placeholder="dd / mm / 2026" value="">
+      </div>
+      <div class="meta-item">
+        <label>Kelompok</label>
+        <input type="text" placeholder="Contoh: B1.2627.36" value="">
+      </div>
+      <div class="meta-item">
+        <label>Praktikan</label>
+        <input type="text" placeholder="Nama &amp; NIM" value="">
+      </div>
+      <div class="meta-item">
+        <label>Dosen / Asisten</label>
+        <input type="text" placeholder="Nama Pembimbing / Asisten" value="">
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. TUJUAN PERCOBAAN -->
+  <section class="card" id="sec-1">
+    <div class="section-head">
+      <span class="section-num">1</span>
+      <h2>Tujuan Percobaan</h2>
+    </div>
+    <p>Tujuan percobaan modul terpadu Baterai Primer Zinc-Air ini disusun secara <b>MECE</b> (<i>Mutually Exclusive, Collectively Exhaustive</i>) mencakup keseluruhan rantai dari fabrikasi material hingga evaluasi kinerja dan signifikansi variabel desain:</p>
+    <div class="grid-2">
+      <div class="mece-card">
+        <span class="tag">Dimensi 1 • Fabrikasi &amp; Integrasi Sel</span>
+        <ol>
+          <li>Memfabrikasi elektroda difusi gas (GDE) dua lapis (GDL dan CL) berbasis katalis MnO<sub>2</sub>, karbon konduktif, dan pengikat <b>serbuk PTFE</b> di atas penyangga jaring stainless steel 304 melalui metode <i>dry pre-mixing</i>, <i>shear-kneading</i>, pengepresan 15 MPa, dan <i>sintering</i> 340–350 °C.</li>
+          <li>Merakit sel baterai primer Zinc-Air planar (luas jendela aktif <i>A</i> = 4 cm<sup>2</sup>) yang mengintegrasikan anoda plat seng, separator hidrofilik, elektrolit basa 6 M KOH (dengan dan tanpa aditif ZnO), serta katoda udara GDE.</li>
+        </ol>
+      </div>
+      <div class="mece-card">
+        <span class="tag">Dimensi 2 • Karakterisasi &amp; Analisis Kinerja</span>
+        <ol start="3">
+          <li>Mengevaluasi karakteristik fisik GDE (beban lapisan, ketebalan, kebasahan hidrofobik-hidrofilik, dan integritas mekanik) serta kinerja elektrokimia sel penuh (OCV, kurva polarisasi <i>I–V</i>, kurva rapat daya <i>P–j</i>, dan kurva <i>discharge</i> galvanostatik).</li>
+          <li>Mengidentifikasi secara kuantitatif dan statistik pengaruh komposisi katalis MnO<sub>2</sub> pada CL (20%, 30%, 40%b) dan aditif ZnO (0 vs 0,3 M) terhadap rapat daya puncak (<i>P</i><sub>max</sub>), tegangan kerja, kapasitas spesifik (<i>C</i><sub>sp</sub>), dan utilisasi seng (<i>&eta;</i><sub>Zn</sub>).</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SASARAN PERCOBAAN -->
+  <section class="card" id="sec-2">
+    <div class="section-head">
+      <span class="section-num">2</span>
+      <h2>Sasaran Percobaan</h2>
+    </div>
+    <p>Sasaran terukur (<i>deliverables</i>) yang wajib dicapai praktikan agar seluruh tujuan di atas terpenuhi secara tepat:</p>
+    <ol>
+      <li><b>Validasi Fisik GDE:</b> Memperoleh katoda udara 4 &times; 4 cm dengan beban lapisan total target 30 &plusmn; 6 mg/cm<sup>2</sup>, ketebalan seragam (ukur 5 titik), lolos uji kebasahan (tetes air 50 &mu;L bertahan membulat &ge; 5 menit di sisi GDL dan meresap perlahan di sisi CL), serta bebas delaminasi saat dilengkungkan.</li>
+      <li><b>Pemetaan Kinerja Polarisasi &amp; Resistansi:</b> Menentukan tegangan rangkaian terbuka (<i>E</i><sub>OCV</sub>), rapat daya puncak terukur (<i>P</i><sub>max</sub>), resistansi spesifik area (<i>R</i><sub>area</sub>) dan resistansi internal (<i>R</i><sub>int</sub>) dari regresi linier daerah ohmik, serta parameter kinetika Tafel (<i>b</i>, <i>j</i><sub>0</sub>, <i>&alpha;</i>) pada daerah arus rendah.</li>
+      <li><b>Kuantifikasi Kapasitas &amp; Efisiensi Anoda:</b> Menentukan muatan listrik (<i>Q</i>), kapasitas spesifik seng (<i>C</i><sub>sp</sub>), utilisasi seng (<i>&eta;</i><sub>Zn</sub>), energi spesifik (<i>e</i><sub>sp</sub>), dan laju penurunan tegangan plato (<i>k</i>) dari uji <i>discharge</i> galvanostatik pada <i>j</i> = 20 mA/cm<sup>2</sup> (<i>I</i> = 80 mA) hingga <i>cutoff</i> 0,9 V atau 90 menit.</li>
+      <li><b>Uji Hipotesis Statistik:</b> Membuktikan ada atau tidaknya perbedaan signifikan (<i>&alpha;</i> = 0,05) melalui kuartil (<i>box plot</i>), selang kepercayaan 95%, dan uji-<i>t</i> dua sampel independen untuk pasangan variasi kadar MnO<sub>2</sub> (S1 vs S3) serta aditif ZnO (S2 vs S4) dengan minimal <i>n</i> = 3 tempuhan independen per variasi.</li>
+    </ol>
+  </section>
+
+  <!-- 3. TEORI DASAR -->
+  <section class="card" id="sec-3">
+    <div class="section-head">
+      <span class="section-num">3</span>
+      <h2>Teori Dasar</h2>
+    </div>
+
+    <h3>3.1 Termodinamika &amp; Reaksi Elektrokimia Sel Zinc-Air</h3>
+    <p>Baterai primer Zinc-Air mengoksidasi logam seng di anoda dalam elektrolit basa pekat (KOH 6 M) dan mereduksi oksigen atmosferik (<i>Oxygen Reduction Reaction</i>, ORR) di katoda udara [1], [2]. Ion <i>zincate</i> yang terbentuk akan mengendap sebagai ZnO padat ketika melewati batas kelarutan jenuhnya [1], [3]:</p>
+    <ul>
+      <li><b>Anoda (Oksidasi, <i>E</i>&deg; &approx; &minus;1,26 V vs SHE):</b> Zn(s) + 4OH<sup>&minus;</sup>(aq) &rarr; Zn(OH)<sub>4</sub><sup>2&minus;</sup>(aq) + 2e<sup>&minus;</sup>, diikuti dehidrasi Zn(OH)<sub>4</sub><sup>2&minus;</sup>(aq) &rarr; ZnO(s) + H<sub>2</sub>O(l) + 2OH<sup>&minus;</sup>(aq) [1].</li>
+      <li><b>Katoda (ORR, <i>E</i>&deg; &approx; +0,40 V vs SHE):</b> O<sub>2</sub>(g) + 2H<sub>2</sub>O(l) + 4e<sup>&minus;</sup> &rarr; 4OH<sup>&minus;</sup>(aq) [1], [2].</li>
+      <li><b>Reaksi Total (<i>E</i>&deg;<sub>sel</sub> &approx; 1,66 V):</b> 2Zn(s) + O<sub>2</sub>(g) &rarr; 2ZnO(s) [1].</li>
+    </ul>
+    <p>Potensial termodinamika sel bergantung pada tekanan parsial O<sub>2</sub> (<i>p</i><sub>O2</sub> = 0,21 atm di udara ambien) mengikuti persamaan Nernst [1]:</p>
+    <div class="eq-box">
+      <div class="eq-math">$$E = E^{\circ}_{\text{sel}} - \frac{RT}{nF}\ln\left(\frac{1}{p_{\text{O}_2}}\right)$$</div>
+      <div class="eq-num">(3.1)</div>
+    </div>
+    <p>Pada <i>T</i> = 298 K, <i>n</i> = 4, <i>R</i> = 8,314 J/(mol&middot;K), dan <i>F</i> = 96.485 C/mol, diperoleh <i>E</i> &approx; 1,65 V. Namun, nilai <i>E</i><sub>OCV</sub> praktis hanya 1,35–1,45 V akibat potensial campuran (kinetika ORR pada MnO<sub>2</sub> tidak reversibel penuh serta terjadinya korosi parasitik seng) [1], [3].</p>
+    <p>Tiga reaksi samping utama yang menurunkan kinerja sel adalah: (1) <b>korosi parasitik dengan evolusi H<sub>2</sub></b> (Zn + 2H<sub>2</sub>O + 2OH<sup>&minus;</sup> &rarr; Zn(OH)<sub>4</sub><sup>2&minus;</sup> + H<sub>2</sub>&uarr;) yang ditekan menggunakan aditif 0,3 M ZnO melalui efek ion senama (prinsip Le Chatelier) [1], [2]; (2) <b>pasivasi anoda</b> oleh lapisan isolator ZnO [3]; dan (3) <b>karbonasi elektrolit</b> (2KOH + CO<sub>2</sub> &rarr; K<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O) yang menurunkan konduktivitas OH<sup>&minus;</sup> serta menyumbat pori katoda [2], [4].</p>
+
+    <h3>3.2 Arsitektur GDE Berbasis Serbuk PTFE &amp; <i>Three-Phase Boundary</i></h3>
+    <p>Reaksi ORR hanya berlangsung pada <i>three-phase boundary</i> (TPB), yaitu antarmuka tempat gas O<sub>2</sub>, elektrolit cair KOH, dan katalis padat konduktif bertemu [4]. Struktur GDE dirancang dua lapis di atas penyangga arus jaring stainless steel 304 [4], [5], [6]:</p>
+    <ul>
+      <li><b>Lapisan Difusi Gas (GDL, menghadap udara):</b> Komposit karbon : PTFE = 70 : 30 %b kering [7]. Sifat hidrofobik PTFE mencegah kebocoran elektrolit (<i>flooding</i>) sambil menjaga pori terbuka bagi difusi O<sub>2</sub> [4].</li>
+      <li><b>Lapisan Katalis (CL, menghadap elektrolit):</b> Komposit MnO<sub>2</sub> : karbon : PTFE dengan variasi kadar MnO<sub>2</sub> 20–40 %b (rasio optimum MnO<sub>2</sub> : karbon = 1 : 1 menurut Li <i>et al.</i> [8]). Karbon menghantarkan elektron, MnO<sub>2</sub> menguraikan intermediet HO<sub>2</sub><sup>&minus;</sup> pada ORR, dan PTFE mengatur keseimbangan hidrofilik-hidrofobik [4], [8].</li>
+    </ul>
+    <div class="callout accent">
+      <b>Mekanisme Khusus Serbuk PTFE (<i>PTFE Micropowder</i>):</b> Berbeda dengan dispersi PTFE 60%b berair yang mengandung surfaktan non-ionik, <b>serbuk PTFE 100% padat</b> tidak mengandung surfaktan sehingga tidak memerlukan tahap pembakaran surfaktan pada 270–300 °C. Agar terbentuk jaringan pengikat 3D yang kuat, serbuk PTFE wajib melalui <b>penggerusan kering (<i>dry pre-mixing</i>)</b>, pembasahan dengan pelarut bertegangan permukaan rendah (IPA 99%), <b>pengulenan geser (<i>shear-kneading</i>)</b> untuk menginisiasi fibrilasi mekanis, serta <b><i>sintering</i> pada 340–350 °C</b> (melewati titik leleh kristalin PTFE &approx; 327 °C, namun dijaga &lt; 380 °C untuk mencegah dekomposisi termal) [4], [9].
+    </div>
+
+    <h3>3.3 Polarisasi, Rugi Tegangan, Kapasitas, dan Utilisasi Seng</h3>
+    <p>Rapat arus (<i>j</i>) dan rapat daya (<i>P</i>) dinormalisasi terhadap luas jendela udara aktif (<i>A</i> = 4 cm<sup>2</sup>):</p>
+    <div class="eq-box">
+      <div class="eq-math">$$j = \frac{I}{A}, \qquad P = V \cdot j$$</div>
+      <div class="eq-num">(3.2)</div>
+    </div>
+    <p>Penurunan tegangan kerja (<i>V</i>) terhadap peningkatan <i>j</i> disebabkan oleh tiga mekanisme rugi tegangan (<i>overpotential</i>) [1], [4]:</p>
+    <div class="eq-box">
+      <div class="eq-math">$$V = E_{\text{OCV}} - \eta_{\text{act}} - j\,R_{\text{area}} - \eta_{\text{conc}}$$</div>
+      <div class="eq-num">(3.3)</div>
+    </div>
+    <p>Pada <i>j</i> rendah (2–10 mA/cm<sup>2</sup>), rugi aktivasi (<i>&eta;</i><sub>act</sub>) mendominasi akibat kinetika ORR yang lambat dan mengikuti persamaan Tafel [1]:</p>
+    <div class="eq-box">
+      <div class="eq-math">$$\eta_{\text{act}} = a + b\ln j, \qquad b = \frac{RT}{\alpha n F}$$</div>
+      <div class="eq-num">(3.4)</div>
+    </div>
+    <p>Pada <i>j</i> menengah (10–60 mA/cm<sup>2</sup>), rugi ohmik (<i>j&middot;R</i><sub>area</sub>) mendominasi secara linier akibat hambatan elektrolit, separator, dan kontak elektroda. Pada <i>j</i> tinggi (&gt; 60 mA/cm<sup>2</sup>), rugi konsentrasi (<i>&eta;</i><sub>conc</sub>) memicu penurunan tajam akibat keterbatasan difusi O<sub>2</sub> atau <i>flooding</i> [1], [4].</p>
+    <p>Berdasarkan hukum Faraday (<i>n</i> = 2, <i>M</i><sub>Zn</sub> = 65,38 g/mol), kapasitas spesifik teoritis seng (<i>C</i><sub>th</sub>) dan rapat energi teoritis (<i>e</i><sub>th</sub>) adalah [1]:</p>
+    <div class="eq-box">
+      <div class="eq-math">$$C_{\text{th}} = \frac{nF}{3600\,M_{\text{Zn}}} = 0{,}820\ \text{Ah/g}_{\text{Zn}} = 820\ \text{mAh/g}_{\text{Zn}}, \qquad e_{\text{th}} = E^{\circ}_{\text{sel}}\,C_{\text{th}} \approx 1360\ \text{Wh/kg}_{\text{Zn}}$$</div>
+      <div class="eq-num">(3.5)</div>
+    </div>
+    <p>Pada uji <i>discharge</i> galvanostatik, kapasitas muatan (<i>Q</i>), kapasitas spesifik aktual (<i>C</i><sub>sp</sub>), dan utilisasi seng (<i>&eta;</i><sub>Zn</sub>) dirumuskan sebagai [1], [3]:</p>
+    <div class="eq-box">
+      <div class="eq-math">$$Q = \int_0^t I\,dt \approx I\,\Delta t, \qquad C_{\text{sp}} = \frac{Q}{\Delta m_{\text{Zn}}}, \qquad \eta_{\text{Zn}} = \frac{C_{\text{sp}}}{C_{\text{th}}} \times 100\%$$</div>
+      <div class="eq-num">(3.6)</div>
+    </div>
+  </section>
+
+  <!-- 4. ALAT DAN BAHAN -->
+  <section class="card" id="sec-4">
+    <div class="section-head">
+      <span class="section-num">4</span>
+      <h2>Alat dan Bahan</h2>
+    </div>
+    <p>Daftar alat dan bahan dioptimalkan untuk satu modul terpadu menggunakan <b>serbuk PTFE</b> sebagai pengikat hidrofobik dan <b>jaring stainless steel 304</b> sebagai penyangga arus (alternatif terverifikasi pengganti <i>nickel mesh</i> [5], [6], [10]). Kebutuhan bahan dihitung untuk 1 kelompok (4 sel uji: S1, S2, S3, S4 + cadangan 20%).</p>
+
+    <h3>4.1 Daftar Bahan Percobaan</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Bahan</th>
+            <th>Spesifikasi Optimal</th>
+            <th>Fungsi dalam Sel / Proses</th>
+            <th>Kebutuhan / Kelompok</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><b>Serbuk PTFE</b> (<i>PTFE Micropowder</i>)</td>
+            <td>100% padatan, ukuran partikel 1–10 &mu;m, bebas surfaktan</td>
+            <td>Pengikat hidrofobik &amp; pembentuk jaringan fibril 3D pada GDL dan CL [4], [9]</td>
+            <td>&plusmn; 1,5 g (1,05 g neto + margin)</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><b>Karbon Konduktif</b></td>
+            <td>Carbon black (Vulcan XC-72 / acetylene black) atau karbon aktif lolos 200 mesh (&le; 75 &mu;m)</td>
+            <td>Konduktor elektron &amp; matriks pori difusi gas O<sub>2</sub> [8]</td>
+            <td>&plusmn; 3,1 g</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><b>Mangan Dioksida (MnO<sub>2</sub>)</b></td>
+            <td>&alpha;-MnO<sub>2</sub> / EMD / serbuk reagen lolos 325 mesh (&lt; 45 &mu;m)</td>
+            <td>Katalis ORR (pengurai intermediet HO<sub>2</sub><sup>&minus;</sup>) pada CL [8], [11]</td>
+            <td>&plusmn; 1,1 g</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><b>Jaring Stainless Steel 304</b></td>
+            <td>60–100 mesh, diameter kawat 0,1–0,2 mm (hindari SS 201, Cu, galvanis)</td>
+            <td>Penyangga mekanik &amp; kolektor arus katoda GDE [5], [6], [10]</td>
+            <td>6 potong (4 &times; 4 cm + tab 1 &times; 3 cm)</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><b>Isopropanol (IPA) 99%</b></td>
+            <td>Mutu p.a. / teknis murni (alternatif: etanol 96%)</td>
+            <td>Pelarut pembasah &amp; medium dispersi serbuk PTFE–karbon–MnO<sub>2</sub></td>
+            <td>&plusmn; 60 mL</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><b>Kalium Hidroksida (KOH)</b></td>
+            <td>Serpihan/pelet kadar &ge; 90%</td>
+            <td>Elektrolit basa pekat 6 M penghantar ion OH<sup>&minus;</sup> [1]</td>
+            <td>74,8 g (untuk 200 mL total)</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td><b>Seng Oksida (ZnO)</b></td>
+            <td>Serbuk mutu p.a. atau farmasi</td>
+            <td>Aditif elektrolit 0,3 M penekan korosi parasitik &amp; evolusi H<sub>2</sub> [1], [2]</td>
+            <td>2,44 g (untuk 100 mL E2)</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td><b>Plat Seng (Zn)</b></td>
+            <td>Kemurnian &ge; 99,9%, tebal 0,5–1,0 mm (hindari anoda korban kapal)</td>
+            <td>Reaktan anoda sekaligus tab terminal anoda (cegah korosi galvanik) [3]</td>
+            <td>4–5 potong (3 &times; 3 cm + tab 1 &times; 4 cm)</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td><b>Separator Hidrofilik</b></td>
+            <td>Kertas saring kualitatif selulosa / Whatman GF/A / selofan / Celgard 3501</td>
+            <td>Pemisah elektronik anoda-katoda &amp; media transfer ion OH<sup>&minus;</sup></td>
+            <td>6 lembar (3,5 &times; 3,5 cm)</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td><b>Akuades (Aqua DM)</b></td>
+            <td>Air deionisasi</td>
+            <td>Pelarut elektrolit KOH, pembilas jaring, dan uji kebasahan GDE</td>
+            <td>&plusmn; 500 mL</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td><b>Asam Sitrat / Asetat 5%</b></td>
+            <td>Larutan encer dalam botol semprot</td>
+            <td>Penetral darurat tumpahan basa KOH</td>
+            <td>250 mL</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2 Daftar Alat Percobaan</h3>
+    <div class="grid-2">
+      <div class="mece-card">
+        <span class="tag">A. Alat Fabrikasi &amp; Karakterisasi Fisik GDE</span>
+        <ul>
+          <li>Neraca analitik (ketelitian 0,1 mg) &amp; spatula</li>
+          <li>Mortar agat/porselen, alu, dan ayakan 200 mesh</li>
+          <li><i>Ultrasonic cleaner</i> (bak ultrasonik)</li>
+          <li><i>Hot plate</i> &amp; penangas air (60–70 °C) di dalam lemari asam</li>
+          <li>Gelas kimia kaca 50 mL &amp; 100 mL, pipet ukur</li>
+          <li>Lembar PTFE / kertas <i>baking</i> &amp; <i>roller</i> akrilik/baja (atau <i>roll press</i> pasta)</li>
+          <li>Pres hidrolik (&ge; 3 ton gaya; target 24 kN untuk 15 MPa pada 16 cm<sup>2</sup>) + pelat baja rata 4 &times; 4 cm</li>
+          <li>Oven pengering (80–100 °C) &amp; <i>muffle furnace</i> berventilasi (hingga 380 °C)</li>
+          <li>Mikrometer sekrup (0,01 mm), jangka sorong, mikropipet 50 &mu;L, gunting baja, pinset</li>
+        </ul>
+      </div>
+      <div class="mece-card">
+        <span class="tag">B. Alat Perakitan Sel &amp; Pengujian Elektrokimia</span>
+        <ul>
+          <li>Gelas kimia &amp; gelas ukur plastik PP/HDPE 100 mL, botol simpan HDPE (tahan KOH)</li>
+          <li><i>Magnetic stirrer</i>, batang pengaduk PTFE, penangas es</li>
+          <li>Rumah sel akrilik (PMMA) tebal 5 mm berjendela udara 2 &times; 2 cm (<i>A</i> = 4 cm<sup>2</sup>)</li>
+          <li>Gasket silikon/EPDM 1–2 mm (penyekat) &amp; gasket 3 mm (ruang elektrolit) + 4 baut nilon M4</li>
+          <li>Amplas grit 1000 (anoda Zn) &amp; grit 120 (opsional pengasaran jaring)</li>
+          <li><i>DC Electronic Load</i> mode arus konstan (alternatif: reostat 0–50 &Omega;, &ge; 25 W atau resistor tetap 13–15 &Omega;, &ge; 5 W)</li>
+          <li>Multimeter digital (voltmeter &amp; amperemeter) / <i>data logger</i> (mis. Arduino + INA219)</li>
+          <li>Kabel berklip buaya terisolasi, <i>stopwatch</i>, <i>syringe</i>/pipet pengisi elektrolit, jeriken limbah B3</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MSDS DAN KESELAMATAN KERJA -->
+  <section class="card" id="sec-5">
+    <div class="section-head">
+      <span class="section-num">5</span>
+      <h2>Material Safety Data Sheets (MSDS) dan Keselamatan Kerja</h2>
+    </div>
+
+    <div class="callout danger">
+      <b>APD Wajib (Zero-Tolerance):</b> Jas laboratorium lengan panjang, <i>chemical splash goggles</i> (bukan kacamata biasa), sarung tangan nitril/neoprena (untuk KOH &amp; pelarut), sarung tangan tahan panas + penjepit panjang (untuk <i>muffle furnace</i> 340–350 °C), dan masker partikulat N95 (saat menimbang/menggerus serbuk PTFE, karbon, MnO<sub>2</sub>, dan ZnO di lemari asam).
+    </div>
+
+    <h3>5.1 Ringkasan MSDS Bahan Kritis</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bahan</th>
+            <th>Tingkat Risiko</th>
+            <th>Sifat Fisik &amp; Bahaya Utama</th>
+            <th>Penanganan &amp; Pertolongan Pertama (P3K)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>KOH (Serpihan &amp; Larutan 6 M)</b></td>
+            <td><span class="pill pill-high">Tinggi — Korosif</span></td>
+            <td>Padatan putih higroskopis, pelarutan sangat eksotermik. Menyebabkan luka bakar kimia berat pada kulit, mata (kebutaan), dan saluran cerna.</td>
+            <td>Larutkan KOH ke dalam air (bukan sebaliknya) sedikit demi sedikit di atas penangas es dalam wadah PP/HDPE. <b>Mata/Kulit:</b> bilas air mengalir &ge; 15 menit, segera ke medis. <b>Tumpahan:</b> netralkan dengan asam sitrat/asetat 5%, serap, bilas air.</td>
+          </tr>
+          <tr>
+            <td><b>Serbuk PTFE (100% Padat)</b></td>
+            <td><span class="pill pill-high">Tinggi — Termal</span></td>
+            <td>Serbuk putih halus hidrofobik, stabil di suhu ruang. Jika dipanaskan &gt; 380 °C terdekomposisi menghasilkan asap fluorokarbon beracun pemicu <i>polymer fume fever</i>.</td>
+            <td>Timbang &amp; gerus di lemari asam dengan N95. <i>Sintering</i> wajib di tungku berventilasi maksimal 350 °C (dilarang &gt; 380 °C). Dilarang merokok/kontak mulut. <b>Terhirup asap:</b> pindah ke udara segar, segera ke dokter.</td>
+          </tr>
+          <tr>
+            <td><b>Mangan Dioksida (MnO<sub>2</sub>)</b></td>
+            <td><span class="pill pill-med">Sedang — Oksidator</span></td>
+            <td>Serbuk hitam tidak larut air, oksidator. Inhalasi debu berulang berisiko merusak sistem saraf pusat dan paru-paru.</td>
+            <td>Kerjakan di lemari asam dengan N95. Jauhkan dari pelarut mudah terbakar dalam jumlah besar. Tumpahan dibersihkan dengan lap basah (jangan disapu kering).</td>
+          </tr>
+          <tr>
+            <td><b>Karbon Konduktif</b></td>
+            <td><span class="pill pill-med">Sedang — Debu Halus</span></td>
+            <td>Serbuk hitam sangat ringan, mudah beterbangan, mengiritasi saluran pernapasan dan mata.</td>
+            <td>Gunakan N95 dan lemari asam. Basahi tumpahan serbuk sebelum diseka agar tidak berdebu.</td>
+          </tr>
+          <tr>
+            <td><b>Isopropanol (IPA 99%)</b></td>
+            <td><span class="pill pill-high">Tinggi — Mudah Terbakar</span></td>
+            <td>Cairan tak berwarna, titik nyala 12 °C, uap mudah menyala dan mengiritasi mata/saluran napas.</td>
+            <td>Jauhkan dari api terbuka dan percikan listrik. Evaporasi adonan hanya memakai penangas air 60–70 °C di dalam lemari asam. Padamkan api dengan APAR CO<sub>2</sub> atau serbuk kering.</td>
+          </tr>
+          <tr>
+            <td><b>Logam Zn &amp; Serbuk ZnO</b></td>
+            <td><span class="pill pill-med">Sedang — Gas H<sub>2</sub></span></td>
+            <td>Zn bereaksi dengan KOH menghasilkan gas H<sub>2</sub> yang mudah terbakar. ZnO iritan debu dan sangat toksik bagi biota perairan.</td>
+            <td>Uji sel di ruang berventilasi baik, jangan menyegel sel tanpa lubang udara. Limbah KOH berseng &amp; air bilasan pertama wajib masuk jeriken <b>Limbah B3 Basa Berlogam Berat</b>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>5.2 Analisis Keselamatan Kerja (JSA) Operasional</h3>
+    <ul>
+      <li><b>Bahaya Termal (<i>Muffle Furnace</i> 340–350 °C):</b> Gunakan penjepit panjang dan sarung tahan panas; dilarang membuka pintu tungku sebelum suhu turun &lt; 80 °C.</li>
+      <li><b>Bahaya Mekanis (Pres Hidrolik 24 kN):</b> Pastikan posisi pelat baja simetris di pusat piston; operasikan pres dengan pelindung dan jangan melampaui kapasitas alat.</li>
+      <li><b>Bahaya Kelistrikan (<i>Short Circuit</i>):</b> Pastikan separator terpasang rapat sebelum menghubungkan beban elektronik; putuskan beban terlebih dahulu sebelum membongkar sel.</li>
+    </ul>
+  </section>
+
+  <!-- 6. SKEMA ALAT PERCOBAAN -->
+  <section class="card" id="sec-6">
+    <div class="section-head">
+      <span class="section-num">6</span>
+      <h2>Skema Alat Percobaan (Pemodelan 3D &amp; 2D Interaktif)</h2>
+    </div>
+    <p>Sel Zinc-Air dirancang dalam konfigurasi planar 8 lapis di dalam rumah akrilik (PMMA) dengan jendela udara aktif 2 &times; 2 cm (<i>A</i> = 4 cm<sup>2</sup>). Gunakan tab di bawah untuk mengeksplorasi <b>Model Geometris 3D Interaktif</b> dan <b>Blueprint Teknis 2D &amp; Rangkaian Uji</b>.</p>
+
+    <div class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('schema', 'tab-3d', this)">Model Geometris 3D Interaktif</button>
+      <button class="tab-btn" onclick="switchTab('schema', 'tab-2d', this)">Blueprint 2D &amp; Potongan Melintang</button>
+      <button class="tab-btn" onclick="switchTab('schema', 'tab-circuit', this)">Skema Rangkaian Pengujian Elektrokimia</button>
+    </div>
+
+    <!-- TAB 3D -->
+    <div id="tab-3d" class="tab-panel active" data-group="schema">
+      <div class="viewer-layout">
+        <div class="canvas-box">
+          <canvas id="cell3dCanvas" width="760" height="460"></canvas>
+          <div class="canvas-hint">Seret (drag) untuk memutar 3D • Geser slider Explode untuk membedah 8 lapisan sel</div>
+        </div>
+        <div class="controls-panel">
+          <div class="ctrl-group">
+            <label><span>Explode View (Pemekaran Lapisan)</span><span id="explodeVal">60%</span></label>
+            <input type="range" id="explodeSlider" min="0" max="100" value="60">
+          </div>
+          <div class="ctrl-group">
+            <label><span>Zoom Skala</span><span id="zoomVal">100%</span></label>
+            <input type="range" id="zoomSlider" min="65" max="145" value="100">
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="set3DView(-0.55, 0.35, 60)">Isometrik</button>
+            <button class="btn btn-sm" onclick="set3DView(0, 0, 0)">Depan</button>
+            <button class="btn btn-sm" onclick="set3DView(-1.45, 0.12, 85)">Samping</button>
+            <button class="btn btn-sm" onclick="set3DView(-0.6, 0.3, 0)">Terakit</button>
+          </div>
+          <div>
+            <div style="font-size:12px; font-weight:700; margin-bottom:5px; color:var(--primary);">Susunan 8 Lapisan (Klik untuk Sorot):</div>
+            <div class="layer-list" id="layerList"></div>
+          </div>
+          <div id="layerDetailBox" style="font-size:12px; background:var(--surface); border:1px solid var(--border); border-radius:7px; padding:8px 10px;">
+            <b>Info Lapisan:</b> Klik salah satu lapisan di atas untuk melihat dimensi dan fungsinya.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2D -->
+    <div id="tab-2d" class="tab-panel" data-group="schema">
+      <div class="svg-box">
+        <svg viewBox="0 0 880 410" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+            </marker>
+            <pattern id="meshPat" width="6" height="6" patternUnits="userSpaceOnUse">
+              <path d="M 0 3 L 6 3 M 3 0 L 3 6" stroke="#94a3b8" stroke-width="0.9"/>
+            </pattern>
+            <pattern id="elecPat" width="8" height="8" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="4" r="1.2" fill="#0284c7" opacity="0.5"/>
+            </pattern>
+          </defs>
+
+          <!-- Title -->
+          <text x="230" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0f4c81">A. Tampak Potongan Melintang (Cross-Section)</text>
+          <text x="690" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0f4c81">B. Tampak Depan (Sisi Udara)</text>
+
+          <!-- CROSS SECTION LAYERS -->
+          <!-- 1. Back Acrylic -->
+          <rect x="70" y="70" width="24" height="230" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+          <text x="82" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b" transform="rotate(-90 82 188)">1. Akrilik Belakang (5 mm)</text>
+
+          <!-- 2. Gasket 1 -->
+          <rect x="94" y="70" width="12" height="65" fill="#475569" stroke="#1e293b"/>
+          <rect x="94" y="235" width="12" height="65" fill="#475569" stroke="#1e293b"/>
+
+          <!-- 3. Zn Plate + Tab -->
+          <rect x="106" y="105" width="14" height="160" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+          <rect x="108" y="42" width="10" height="63" fill="#94a3b8" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="113" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">Terminal Anoda (&minus;)</text>
+
+          <!-- 4. Electrolyte Chamber Gasket 3mm + KOH -->
+          <rect x="120" y="70" width="38" height="65" fill="#334155" stroke="#0f172a"/>
+          <rect x="120" y="235" width="38" height="65" fill="#334155" stroke="#0f172a"/>
+          <rect x="120" y="135" width="38" height="100" fill="#bae6fd" stroke="#0284c7"/>
+          <rect x="120" y="135" width="38" height="100" fill="url(#elecPat)"/>
+          <text x="139" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">6 M KOH</text>
+          <text x="139" y="195" text-anchor="middle" font-size="9" fill="#0369a1">+ 0,3M ZnO</text>
+
+          <!-- 5. Separator -->
+          <rect x="158" y="95" width="10" height="180" fill="#fef08a" stroke="#ca8a04" stroke-width="1.2"/>
+
+          <!-- 6. GDE (CL + SS304 Mesh + GDL) -->
+          <!-- CL -->
+          <rect x="168" y="85" width="14" height="200" fill="#78350f" stroke="#451a03"/>
+          <!-- SS304 Mesh + Tab -->
+          <rect x="182" y="85" width="10" height="200" fill="url(#meshPat)" stroke="#475569"/>
+          <rect x="183" y="42" width="8" height="43" fill="#64748b" stroke="#1e293b"/>
+          <text x="208" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Terminal Katoda (+)</text>
+          <!-- GDL -->
+          <rect x="192" y="85" width="14" height="200" fill="#1e293b" stroke="#0f172a"/>
+
+          <!-- 7. Gasket 2 -->
+          <rect x="206" y="70" width="12" height="65" fill="#475569" stroke="#1e293b"/>
+          <rect x="206" y="235" width="12" height="65" fill="#475569" stroke="#1e293b"/>
+
+          <!-- 8. Front Acrylic with Air Window -->
+          <rect x="218" y="70" width="24" height="65" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+          <rect x="218" y="235" width="24" height="65" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+
+          <!-- Air flow arrows -->
+          <line x1="286" y1="160" x2="215" y2="160" stroke="#0e7c7b" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="286" y1="185" x2="215" y2="185" stroke="#0e7c7b" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="286" y1="210" x2="215" y2="210" stroke="#0e7c7b" stroke-width="2" marker-end="url(#arr)"/>
+          <text x="300" y="180" font-size="12" font-weight="700" fill="#0e7c7b">Udara (O₂)</text>
+          <text x="300" y="196" font-size="10.5" fill="#475569">Jendela 2 × 2 cm</text>
+          <text x="300" y="210" font-size="10.5" fill="#475569">(A = 4 cm²)</text>
+
+          <!-- Nylon Bolts -->
+          <rect x="62" y="80" width="188" height="8" rx="2" fill="#e2e8f0" stroke="#475569" stroke-dasharray="3,2"/>
+          <rect x="62" y="282" width="188" height="8" rx="2" fill="#e2e8f0" stroke="#475569" stroke-dasharray="3,2"/>
+
+          <!-- Callouts below cross-section -->
+          <g font-size="10.5" fill="#1e293b">
+            <text x="45" y="330"><tspan font-weight="700">2, 7:</tspan> Gasket Silikon (1–2 mm)</text>
+            <text x="45" y="348"><tspan font-weight="700">3:</tspan> Plat Seng 3×3 cm (tebal 0,5–1 mm)</text>
+            <text x="45" y="366"><tspan font-weight="700">4:</tspan> Ruang Elektrolit (gasket 3 mm, ±1,5–2 mL)</text>
+            <text x="45" y="384"><tspan font-weight="700">5:</tspan> Separator Hidrofilik</text>
+            <text x="275" y="330"><tspan font-weight="700">6a (Coklat):</tspan> CL (MnO₂:C:PTFE, ±0,20 mm)</text>
+            <text x="275" y="348"><tspan font-weight="700">6b (Jaring):</tspan> SS 304 (60–100 mesh, 4×4 cm)</text>
+            <text x="275" y="366"><tspan font-weight="700">6c (Hitam):</tspan> GDL (C:PTFE 70:30, ±0,25 mm)</text>
+            <text x="275" y="384"><tspan font-weight="700">8:</tspan> Akrilik Depan + 4 Baut Nilon M4</text>
+          </g>
+
+          <!-- Divider -->
+          <line x1="515" y1="35" x2="515" y2="390" stroke="#cbd5e1" stroke-dasharray="5,5"/>
+
+          <!-- FRONT VIEW -->
+          <rect x="575" y="75" width="230" height="230" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+          <!-- GDE dashed outline 4x4 cm -->
+          <rect x="610" y="110" width="160" height="160" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,3"/>
+          <!-- Active window 2x2 cm -->
+          <rect x="650" y="150" width="80" height="80" fill="#1e293b" stroke="#0f4c81" stroke-width="2"/>
+          <text x="690" y="186" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">GDL Aktif</text>
+          <text x="690" y="202" text-anchor="middle" font-size="10.5" fill="#93c5fd">20 × 20 mm</text>
+
+          <!-- 4 M4 Bolts -->
+          <circle cx="595" cy="95" r="9" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <circle cx="785" cy="95" r="9" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <circle cx="595" cy="285" r="9" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <circle cx="785" cy="285" r="9" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+
+          <!-- Tabs sticking out top -->
+          <rect x="625" y="42" width="26" height="33" fill="#94a3b8" stroke="#1e293b"/>
+          <text x="638" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Zn (&minus;)</text>
+          <rect x="725" y="42" width="26" height="33" fill="#64748b" stroke="#1e293b"/>
+          <text x="738" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#dcfce7">SS (+)</text>
+
+          <!-- Dimension lines -->
+          <line x1="575" y1="325" x2="805" y2="325" stroke="#0f4c81" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <text x="690" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f4c81">Casing Akrilik: 60 × 60 mm</text>
+          <text x="690" y="362" text-anchor="middle" font-size="11" fill="#475569">Garis putus-putus: GDE 40 × 40 mm | Baut: 4× M4 Nilon</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- TAB CIRCUIT -->
+    <div id="tab-circuit" class="tab-panel" data-group="schema">
+      <div class="svg-box">
+        <svg viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+          <text x="410" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0f4c81">Skema Rangkaian Karakterisasi Elektrokimia (OCV, Polarisasi I–V, &amp; Discharge Galvanostatik)</text>
+          <!-- Cell Box -->
+          <rect x="60" y="75" width="160" height="120" rx="10" fill="#e7f1fa" stroke="#0f4c81" stroke-width="2"/>
+          <text x="140" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#0f4c81">Sel Zinc-Air</text>
+          <text x="140" y="138" text-anchor="middle" font-size="11" fill="#334155">A = 4 cm² (2×2 cm)</text>
+          <text x="140" y="156" text-anchor="middle" font-size="10.5" fill="#0e7c7b">6 M KOH (+ 0,3 M ZnO)</text>
+          <text x="230" y="96" font-size="12" font-weight="700" fill="#15803d">(+) Katoda GDE</text>
+          <text x="230" y="188" font-size="12" font-weight="700" fill="#b91c1c">(&minus;) Anoda Zn</text>
+
+          <!-- Top Wire (+) -->
+          <line x1="220" y1="102" x2="410" y2="102" stroke="#15803d" stroke-width="2.5"/>
+          <!-- Ammeter in series -->
+          <circle cx="445" cy="102" r="24" fill="#fff" stroke="#0f4c81" stroke-width="2.2"/>
+          <text x="445" y="107" text-anchor="middle" font-size="15" font-weight="700" fill="#0f4c81">A</text>
+          <text x="445" y="68" text-anchor="middle" font-size="11" fill="#475569">Amperemeter (I)</text>
+          <line x1="469" y1="102" x2="610" y2="102" stroke="#15803d" stroke-width="2.5"/>
+
+          <!-- Voltmeter in parallel -->
+          <line x1="335" y1="102" x2="335" y2="122" stroke="#0f4c81" stroke-width="1.8"/>
+          <circle cx="335" cy="144" r="22" fill="#fff" stroke="#0e7c7b" stroke-width="2.2"/>
+          <text x="335" y="149" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7c7b">V</text>
+          <text x="275" y="148" text-anchor="middle" font-size="11" fill="#475569">Voltmeter (V)</text>
+          <line x1="335" y1="166" x2="335" y2="180" stroke="#0f4c81" stroke-width="1.8"/>
+
+          <!-- Bottom Wire (-) -->
+          <line x1="220" y1="180" x2="610" y2="180" stroke="#b91c1c" stroke-width="2.5"/>
+
+          <!-- DC Electronic Load / Rheostat -->
+          <rect x="610" y="80" width="165" height="122" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+          <text x="692" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">DC Electronic Load</text>
+          <text x="692" y="134" text-anchor="middle" font-size="11" fill="#78350f">Mode Arus Konstan (CC)</text>
+          <text x="692" y="154" text-anchor="middle" font-size="10.5" fill="#78350f">Polarisasi: 8–400 mA</text>
+          <text x="692" y="172" text-anchor="middle" font-size="10.5" fill="#78350f">Discharge: 80 mA konstan</text>
+          <text x="692" y="190" text-anchor="middle" font-size="9.5" fill="#92400e">(Alt: Reostat 0–50 Ω / R 15 Ω)</text>
+
+          <text x="410" y="236" text-anchor="middle" font-size="11.5" fill="#475569">Catatan: Pada pengukuran OCV (10 menit), beban dilepas (sakelar terbuka) sehingga hanya Voltmeter (V) yang terhubung paralel.</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. DIAGRAM ALIR PERCOBAAN -->
+  <section class="card" id="sec-7">
+    <div class="section-head">
+      <span class="section-num">7</span>
+      <h2>Diagram Alir Percobaan (Flowchart Utama &amp; Detail Subproses)</h2>
+    </div>
+    <p>Rancangan percobaan menggabungkan seluruh tahapan ke dalam <b>satu flowchart utama</b> dengan <b>5 subproses terstruktur (A–E)</b>. Klik blok subproses pada diagram atau pilih tab di bawah untuk menampilkan rincian langkah kerja masing-masing subproses.</p>
+
+    <!-- MAIN FLOWCHART SVG -->
+    <div class="svg-box" style="margin-bottom:16px;">
+      <svg viewBox="0 0 920 275" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <defs>
+          <marker id="fcArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+          </marker>
+        </defs>
+        <text x="460" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f4c81">FLOWCHART UTAMA MODUL TERPADU BATERAI PRIMER ZINC-AIR (KLIK SUBPROSES UNTUK DETAIL)</text>
+
+        <!-- Start -->
+        <rect x="18" y="65" width="76" height="44" rx="22" fill="#0f4c81"/>
+        <text x="56" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">MULAI</text>
+        <line x1="94" y1="87" x2="118" y2="87" stroke="#0f4c81" stroke-width="2" marker-end="url(#fcArr)"/>
+
+        <!-- Subproses A -->
+        <g class="fc-node" onclick="openSubprocess('sub-a')">
+          <rect x="120" y="55" width="136" height="64" rx="6" fill="#e7f1fa" stroke="#0f4c81" stroke-width="2"/>
+          <line x1="130" y1="55" x2="130" y2="119" stroke="#0f4c81" stroke-width="1.5"/>
+          <line x1="246" y1="55" x2="246" y2="119" stroke="#0f4c81" stroke-width="1.5"/>
+          <text x="188" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f4c81">SUBPROSES A</text>
+          <text x="188" y="93" text-anchor="middle" font-size="10.5" fill="#1e293b">Fabrikasi &amp; Uji Fisik</text>
+          <text x="188" y="107" text-anchor="middle" font-size="10.5" fill="#1e293b">GDE (PTFE Powder)</text>
+        </g>
+        <line x1="256" y1="87" x2="280" y2="87" stroke="#0f4c81" stroke-width="2" marker-end="url(#fcArr)"/>
+
+        <!-- Subproses B -->
+        <g class="fc-node" onclick="openSubprocess('sub-b')">
+          <rect x="282" y="55" width="136" height="64" rx="6" fill="#e4f5f4" stroke="#0e7c7b" stroke-width="2"/>
+          <line x1="292" y1="55" x2="292" y2="119" stroke="#0e7c7b" stroke-width="1.5"/>
+          <line x1="408" y1="55" x2="408" y2="119" stroke="#0e7c7b" stroke-width="1.5"/>
+          <text x="350" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0e7c7b">SUBPROSES B</text>
+          <text x="350" y="93" text-anchor="middle" font-size="10.5" fill="#1e293b">Preparasi Elektrolit</text>
+          <text x="350" y="107" text-anchor="middle" font-size="10.5" fill="#1e293b">&amp; Anoda Plat Seng</text>
+        </g>
+        <line x1="418" y1="87" x2="442" y2="87" stroke="#0f4c81" stroke-width="2" marker-end="url(#fcArr)"/>
+
+        <!-- Subproses C -->
+        <g class="fc-node" onclick="openSubprocess('sub-c')">
+          <rect x="444" y="55" width="136" height="64" rx="6" fill="#e7f1fa" stroke="#0f4c81" stroke-width="2"/>
+          <line x1="454" y1="55" x2="454" y2="119" stroke="#0f4c81" stroke-width="1.5"/>
+          <line x1="570" y1="55" x2="570" y2="119" stroke="#0f4c81" stroke-width="1.5"/>
+          <text x="512" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f4c81">SUBPROSES C</text>
+          <text x="512" y="93" text-anchor="middle" font-size="10.5" fill="#1e293b">Perakitan Sel Planar</text>
+          <text x="512" y="107" text-anchor="middle" font-size="10.5" fill="#1e293b">(8 Lapisan, A=4 cm²)</text>
+        </g>
+        <line x1="580" y1="87" x2="604" y2="87" stroke="#0f4c81" stroke-width="2" marker-end="url(#fcArr)"/>
+
+        <!-- Subproses D -->
+        <g class="fc-node" onclick="openSubprocess('sub-d')">
+          <rect x="606" y="55" width="136" height="64" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+          <line x1="616" y1="55" x2="616" y2="119" stroke="#b45309" stroke-width="1.5"/>
+          <line x1="732" y1="55" x2="732" y2="119" stroke="#b45309" stroke-width="1.5"/>
+          <text x="674" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">SUBPROSES D</text>
+          <text x="674" y="93" text-anchor="middle" font-size="10.5" fill="#1e293b">Uji Elektrokimia</text>
+          <text x="674" y="107" text-anchor="middle" font-size="10.5" fill="#1e293b">(OCV, I–V, Discharge)</text>
+        </g>
+        <line x1="742" y1="87" x2="766" y2="87" stroke="#0f4c81" stroke-width="2" marker-end="url(#fcArr)"/>
+
+        <!-- Subproses E -->
+        <g class="fc-node" onclick="openSubprocess('sub-e')">
+          <rect x="768" y="55" width="136" height="64" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+          <line x1="778" y1="55" x2="778" y2="119" stroke="#b91c1c" stroke-width="1.5"/>
+          <line x1="894" y1="55" x2="894" y2="119" stroke="#b91c1c" stroke-width="1.5"/>
+          <text x="836" y="77" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">SUBPROSES E</text>
+          <text x="836" y="93" text-anchor="middle" font-size="10.5" fill="#1e293b">Bongkar, Timbang m_f</text>
+          <text x="836" y="107" text-anchor="middle" font-size="10.5" fill="#1e293b">&amp; Limbah B3</text>
+        </g>
+
+        <!-- Down to Decision -->
+        <line x1="836" y1="119" x2="836" y2="162" stroke="#0f4c81" stroke-width="2" marker-end="url(#fcArr)"/>
+
+        <!-- Decision Diamond -->
+        <polygon points="836,164 904,204 836,244 768,204" fill="#fff" stroke="#0f4c81" stroke-width="2"/>
+        <text x="836" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="#0f4c81">Semua Variasi</text>
+        <text x="836" y="213" text-anchor="middle" font-size="10" font-weight="700" fill="#0f4c81">S1–S4 (n≥3)?</text>
+
+        <!-- Loop back (Tidak) -->
+        <polyline points="768,204 512,204 512,121" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#fcArr)"/>
+        <text x="640" y="197" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">TIDAK (Ulangi Perakitan &amp; Uji untuk Variasi / Tempuhan Berikutnya)</text>
+
+        <!-- End (Ya) -->
+        <line x1="768" y1="244" x2="768" y2="244" stroke="none"/>
+        <polyline points="836,244 836,262 320,262 320,228" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#fcArr)"/>
+        <text x="600" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">YA — Lanjut Pengolahan Data &amp; Uji Statistik (Bab 9)</text>
+
+        <rect x="275" y="182" width="90" height="44" rx="22" fill="#15803d"/>
+        <text x="320" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">SELESAI</text>
+      </svg>
+    </div>
+
+    <!-- SUBPROCESS TABS -->
+    <div class="tabs no-print" id="subTabs">
+      <button class="tab-btn active" data-sub="sub-a" onclick="openSubprocess('sub-a')">Subproses A: Fabrikasi GDE (PTFE Powder)</button>
+      <button class="tab-btn" data-sub="sub-b" onclick="openSubprocess('sub-b')">Subproses B: Elektrolit &amp; Anoda Zn</button>
+      <button class="tab-btn" data-sub="sub-c" onclick="openSubprocess('sub-c')">Subproses C: Perakitan Sel</button>
+      <button class="tab-btn" data-sub="sub-d" onclick="openSubprocess('sub-d')">Subproses D: Uji Elektrokimia</button>
+      <button class="tab-btn" data-sub="sub-e" onclick="openSubprocess('sub-e')">Subproses E: Bongkar &amp; K3 Limbah</button>
+    </div>
+
+    <!-- SUBPROSES A -->
+    <div id="sub-a" class="tab-panel active" data-group="subproc">
+      <h3>Detail Subproses A — Fabrikasi &amp; Karakterisasi Fisik GDE Berbasis Serbuk PTFE</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Kode Sel</th><th>Komposisi CL (MnO<sub>2</sub> : Karbon : Serbuk PTFE, %b)</th><th>Massa Bahan CL (g)</th><th>Elektrolit</th><th>Tujuan Variasi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>S1</b></td><td>20 : 60 : 20</td><td>0,200 : 0,600 : 0,200</td><td>E2 (6 M KOH + 0,3 M ZnO)</td><td>Level rendah MnO<sub>2</sub></td></tr>
+            <tr><td><b>S2</b></td><td>30 : 50 : 20 (Basis)</td><td>0,300 : 0,500 : 0,200</td><td>E2 (6 M KOH + 0,3 M ZnO)</td><td>Komposisi acuan</td></tr>
+            <tr><td><b>S3</b></td><td>40 : 40 : 20 (Rasio 1:1)</td><td>0,400 : 0,400 : 0,200</td><td>E2 (6 M KOH + 0,3 M ZnO)</td><td>Rasio optimum literatur [8]</td></tr>
+            <tr><td><b>S4</b></td><td>30 : 50 : 20 (Basis)</td><td>0,300 : 0,500 : 0,200</td><td>E1 (6 M KOH murni)</td><td>Uji pengaruh aditif ZnO (vs S2)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ol>
+        <li><b>Preparasi Jaring SS 304:</b> Potong 6 lembar jaring SS 304 ukuran 4 &times; 4 cm dengan tab 1 &times; 3 cm. Sonikasi dalam etanol 96% selama 15 menit, bilas akuades, keringkan di oven 80 °C selama 10 menit. Timbang massa awal tiap jaring (<i>m</i><sub>jaring</sub>).</li>
+        <li><b>Pembuatan Lembaran GDL (Karbon : Serbuk PTFE = 70 : 30 %b kering):</b>
+          <ul>
+            <li><i>Dry Pre-Mixing:</i> Timbang 1,050 g karbon + 0,450 g <b>serbuk PTFE</b> (total 1,500 g kering). Gerus kering secara merata dalam mortar selama 10–15 menit agar partikel PTFE terdispersi homogen dan mulai berfibrilasi.</li>
+            <li><i>Wetting &amp; Sonikasi:</i> Pindahkan ke gelas kimia 100 mL, tambahkan 12–15 mL IPA 99%, aduk rata, lalu sonikasi 20–30 menit.</li>
+            <li><i>Evaporasi &amp; Shear-Kneading:</i> Panaskan di penangas air 60–70 °C dalam lemari asam sambil diaduk hingga IPA menguap membentuk adonan plastis (<i>dough</i>). Uleni dan lipat-gilas berulang (5–8 kali) di antara dua lembar kertas <i>baking</i> untuk membentuk jaringan fibril PTFE yang kohesif.</li>
+            <li><i>Rolling:</i> Gilas hingga tebal &plusmn; 0,25 mm, potong 4 lembar ukuran 4 &times; 4 cm, keringkan di udara 10 menit.</li>
+          </ul>
+        </li>
+        <li><b>Pembuatan Lembaran CL (MnO<sub>2</sub> : Karbon : Serbuk PTFE):</b> Ulangi metode langkah 2 untuk variasi V1, V2, dan V3 sesuai tabel di atas (masing-masing dengan 8–10 mL IPA 99%). Gilas hingga tebal &plusmn; 0,20 mm dan potong 4 &times; 4 cm (2 lembar V2 untuk S2 &amp; S4; 1 lembar V1 untuk S1; 1 lembar V3 untuk S3).</li>
+        <li><b>Laminasi &amp; Pengepresan:</b> Susun dari bawah ke atas: lembar GDL &rarr; jaring SS 304 (tab menjulur keluar) &rarr; lembar CL. Apit di antara kertas <i>baking</i> dan pelat baja, tekan pada <b>15 MPa</b> (gaya <i>F</i> = 24 kN &approx; 2,4 ton untuk 16 cm<sup>2</sup>) selama 1 menit. Keringkan di oven 80 °C selama 1 jam.</li>
+        <li><b>Sintering Termal:</b> Letakkan GDE di atas pelat keramik dalam <i>muffle furnace</i> berventilasi. Naikkan suhu &plusmn; 5 °C/menit hingga <b>340–350 °C</b>, tahan 30 menit (dilarang &gt; 380 °C). Matikan tungku dan dinginkan alami hingga &lt; 80 °C sebelum dikeluarkan.</li>
+        <li><b>Karakterisasi Fisik GDE:</b> Timbang <i>m</i><sub>elektroda</sub> (target beban lapisan 30 &plusmn; 6 mg/cm<sup>2</sup>), ukur tebal di 5 titik (4 sudut + tengah) dengan mikrometer, lakukan uji tetes 50 &mu;L akuades di sisi GDL (harus membulat &ge; 5 menit) dan CL (meresap pelan), serta uji lengkung mekanik (catat jika ada delaminasi).</li>
+      </ol>
+    </div>
+
+    <!-- SUBPROSES B -->
+    <div id="sub-b" class="tab-panel" data-group="subproc">
+      <h3>Detail Subproses B — Preparasi Elektrolit Basa &amp; Anoda Plat Seng</h3>
+      <ol>
+        <li><b>Pembuatan Elektrolit E1 (6 M KOH Murni, 100 mL):</b> Masukkan &plusmn; 60 mL akuades ke dalam gelas kimia PP di atas penangas es. Timbang 37,4 g serpihan KOH 90%, tambahkan sedikit demi sedikit sambil diaduk hingga larut sempurna (eksotermik). Setelah dingin, pindahkan ke gelas ukur PP dan tepatkan hingga 100 mL dengan akuades.</li>
+        <li><b>Pembuatan Elektrolit E2 (6 M KOH + 0,3 M ZnO, 100 mL):</b> Buat 100 mL larutan 6 M KOH kedua, tambahkan 2,44 g serbuk ZnO, aduk menggunakan <i>magnetic stirrer</i> selama 30–60 menit (dapat dihangatkan 40–50 °C hingga jernih; saring bila masih keruh). Simpan E1 dan E2 dalam botol HDPE tertutup rapat untuk mencegah karbonasi CO<sub>2</sub>.</li>
+        <li><b>Preparasi Anoda Plat Seng:</b> Potong 4 plat seng (&ge; 99,9%) ukuran 3 &times; 3 cm dengan tab integral 1 &times; 4 cm (sebagai terminal anoda langsung agar bebas korosi galvanik). Amplas kedua permukaan dengan grit 1000 hingga mengilap, bilas etanol, keringkan, ukur tebal, dan timbang massa awal (<i>m</i><sub>0</sub>) berketelitian 0,1 mg.</li>
+      </ol>
+    </div>
+
+    <!-- SUBPROSES C -->
+    <div id="sub-c" class="tab-panel" data-group="subproc">
+      <h3>Detail Subproses C — Perakitan Sel Planar Zinc-Air (8 Lapisan)</h3>
+      <ol>
+        <li>Rendam separator (3,5 &times; 3,5 cm) dalam elektrolit target (E1 untuk S4; E2 untuk S1–S3) selama 1 menit, tiriskan kelebihan cairan.</li>
+        <li>Susun 8 lapisan secara berurutan dari belakang ke depan: <b>(1)</b> Pelat akrilik belakang &rarr; <b>(2)</b> Gasket silikon 1–2 mm &rarr; <b>(3)</b> Plat seng (tab menjulur keluar) &rarr; <b>(4)</b> Gasket ruang elektrolit 3 mm &rarr; <b>(5)</b> Separator basah &rarr; <b>(6)</b> GDE (<b>CL menghadap separator, GDL menghadap udara</b>) &rarr; <b>(7)</b> Gasket silikon 1–2 mm &rarr; <b>(8)</b> Pelat akrilik depan berjendela udara 2 &times; 2 cm.</li>
+        <li>Pasang 4 baut nilon M4 di keempat sudut dan kencangkan secara menyilang dan merata (hindari pengencangan berlebih agar akrilik tidak retak).</li>
+        <li>Suntikkan &plusmn; 1,5–2,0 mL elektrolit melalui lubang pengisian samping hingga ruang elektrolit penuh tanpa gelembung udara besar. Pastikan tidak ada rembesan pada sisi GDL.</li>
+      </ol>
+    </div>
+
+    <!-- SUBPROSES D -->
+    <div id="sub-d" class="tab-panel" data-group="subproc">
+      <h3>Detail Subproses D — Pengujian Kinerja Elektrokimia</h3>
+      <ol>
+        <li><b>Pengukuran Tegangan Rangkaian Terbuka (OCV):</b> Biarkan sel 10 menit tanpa beban agar elektrolit membasahi CL secara stabil. Ukur tegangan tiap 1 menit selama 10 menit; nilai <i>E</i><sub>OCV</sub> dilaporkan sebagai rata-rata 5 menit terakhir.</li>
+        <li><b>Pengujian Kurva Polarisasi (<i>I–V</i> dan <i>P–j</i>):</b> Hubungkan sel ke <i>DC electronic load</i> (mode arus konstan). Terapkan 9 tahap arus bertingkat masing-masing selama 60 detik dan catat tegangan pada detik ke-55: <b>8, 20, 40, 80, 120, 160, 240, 320, dan 400 mA</b> (setara <i>j</i> = 2, 5, 10, 20, 30, 40, 60, 80, dan 100 mA/cm<sup>2</sup>). Hentikan lebih awal jika <i>V</i> &lt; 0,5 V. Lepas beban dan istirahatkan sel selama 15 menit.</li>
+        <li><b>Pengujian <i>Discharge</i> Galvanostatik (<i>j</i> = 20 mA/cm<sup>2</sup>):</b> Terapkan arus konstan <b>80 mA</b> (atau resistor tetap 13–15 &Omega;, &ge; 5 W secara kuasi-galvanostatik sambil mencatat arus aktual). Catat tegangan setiap 5 menit pada 0–30 menit pertama dan setiap 10 menit pada 30–90 menit berikutnya. Hentikan saat <i>V</i> mencapai <i>cutoff</i> 0,9 V atau waktu 90 menit (mana lebih dulu).</li>
+      </ol>
+    </div>
+
+    <!-- SUBPROSES E -->
+    <div id="sub-e" class="tab-panel" data-group="subproc">
+      <h3>Detail Subproses E — Pembongkaran Sel, Penimbangan Seng Akhir &amp; Limbah B3</h3>
+      <ol>
+        <li><b>Pemutusan Beban:</b> Putuskan seluruh kabel beban terlebih dahulu sebelum menyentuh baut sel.</li>
+        <li><b>Evakuasi Elektrolit:</b> Sedot sisa elektrolit menggunakan pipet/<i>syringe</i> ke dalam jeriken <b>Limbah B3 Basa Berlogam Berat</b>.</li>
+        <li><b>Penimbangan Seng Akhir (<i>m</i><sub>f</sub>):</b> Bongkar sel, ambil plat seng, bilas dengan akuades mengalir sambil menyikat lembut kerak putih ZnO. Bilas etanol, keringkan, lalu timbang <i>m</i><sub>f</sub> untuk memperoleh &Delta;<i>m</i><sub>Zn</sub> = <i>m</i><sub>0</sub> &minus; <i>m</i><sub>f</sub>.</li>
+        <li><b>Pembersihan &amp; Netralisasi:</b> Masukkan air bilasan pertama ke jeriken B3, buang separator/GDE bekas ke wadah limbah padat kimia, bilas rumah akrilik dengan air melimpah, dan lap meja kerja dengan asam sitrat 5% diikuti air.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 8. DATA PENGAMATAN -->
+  <section class="card" id="sec-8">
+    <div class="section-head">
+      <span class="section-num">8</span>
+      <h2>Data Pengamatan</h2>
+    </div>
+    <p>Tabel pengamatan disegmentasikan berdasarkan tahapan pengujian. Sel berwarna lembut dapat <b>langsung diketik</b> untuk mencatat data di laboratorium, lalu diekspor ke CSV lewat tombol di sidebar.</p>
+
+    <div class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('data', 'dat-1', this)">8.1 Kondisi Lab &amp; Fisik GDE</button>
+      <button class="tab-btn" onclick="switchTab('data', 'dat-2', this)">8.2 OCV &amp; Polarisasi (I–V)</button>
+      <button class="tab-btn" onclick="switchTab('data', 'dat-3', this)">8.3 Discharge Galvanostatik</button>
+      <button class="tab-btn" onclick="switchTab('data', 'dat-4', this)">8.4 Massa Seng &amp; Ringkasan</button>
+    </div>
+
+    <!-- 8.1 -->
+    <div id="dat-1" class="tab-panel active" data-group="data">
+      <h4>Tabel 8.1 Kondisi Laboratorium dan Parameter Operasi</h4>
+      <div class="table-wrap">
+        <table data-export="8_1_Kondisi_Lab">
+          <thead>
+            <tr><th>Temperatur Ruang (°C)</th><th>Kelembapan Relatif (% RH)</th><th>Tekanan Udara (atm)</th><th>Suhu Aktual Sintering (°C)</th><th>Durasi Sintering (menit)</th><th>Gaya Pres Aktual (kN)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="editable" contenteditable="true"></td>
+              <td class="editable" contenteditable="true"></td>
+              <td class="editable" contenteditable="true"></td>
+              <td class="editable" contenteditable="true"></td>
+              <td class="editable" contenteditable="true"></td>
+              <td class="editable" contenteditable="true"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Tabel 8.2 Pengamatan Karakterisasi Fisik Katoda Udara (GDE, <i>A</i><sub>GDE</sub> = 16 cm<sup>2</sup>)</h4>
+      <div class="table-wrap">
+        <table data-export="8_2_Fisik_GDE">
+          <thead>
+            <tr>
+              <th>Kode Sel</th>
+              <th>Variasi CL (MnO<sub>2</sub>:C:PTFE)</th>
+              <th><i>m</i><sub>jaring</sub> (g)</th>
+              <th><i>m</i><sub>elektroda</sub> (g)</th>
+              <th>Beban Lapisan (mg/cm<sup>2</sup>)</th>
+              <th>Tebal Rata-rata 5 Titik (mm)</th>
+              <th>Uji Tetes GDL (5 mnt)</th>
+              <th>Uji Tetes CL</th>
+              <th>Catatan Mekanik</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>S1</b></td><td>20 : 60 : 20</td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td></tr>
+            <tr><td><b>S2</b></td><td>30 : 50 : 20</td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td></tr>
+            <tr><td><b>S3</b></td><td>40 : 40 : 20</td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td></tr>
+            <tr><td><b>S4</b></td><td>30 : 50 : 20</td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td><td class="editable" contenteditable="true"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 8.2 -->
+    <div id="dat-2" class="tab-panel" data-group="data">
+      <h4>Tabel 8.3 Data Pengujian OCV dan Kurva Polarisasi (<i>I–V</i>) — Luas Aktif <i>A</i> = 4 cm<sup>2</sup></h4>
+      <p style="font-size:13px; color:var(--text-muted);">Baris <i>j</i> = 0 mencatat <i>E</i><sub>OCV</sub> rata-rata 5 menit terakhir. Ulangi pencatatan untuk 3 tempuhan independen (T1, T2, T3) pada masing-masing variasi sel.</p>
+      <div class="table-wrap">
+        <table data-export="8_3_Polarisasi_IV">
+          <thead>
+            <tr>
+              <th><i>j</i> (mA/cm<sup>2</sup>)</th>
+              <th><i>I</i> (mA)</th>
+              <th>S1 — T1 (V)</th><th>S1 — T2 (V)</th><th>S1 — T3 (V)</th>
+              <th>S2 — T1 (V)</th><th>S2 — T2 (V)</th><th>S2 — T3 (V)</th>
+              <th>S3 — T1 (V)</th><th>S3 — T2 (V)</th><th>S3 — T3 (V)</th>
+              <th>S4 — T1 (V)</th><th>S4 — T2 (V)</th><th>S4 — T3 (V)</th>
+            </tr>
+          </thead>
+          <tbody id="polTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 8.3 -->
+    <div id="dat-3" class="tab-panel" data-group="data">
+      <h4>Tabel 8.4 Data Uji <i>Discharge</i> Galvanostatik pada <i>j</i> = 20 mA/cm<sup>2</sup> (<i>I</i> = 80 mA, Cutoff 0,9 V)</h4>
+      <div class="table-wrap">
+        <table data-export="8_4_Discharge">
+          <thead>
+            <tr>
+              <th><i>t</i> (menit)</th>
+              <th>S1 — T1 (V)</th><th>S1 — T2 (V)</th><th>S1 — T3 (V)</th>
+              <th>S2 — T1 (V)</th><th>S2 — T2 (V)</th><th>S2 — T3 (V)</th>
+              <th>S3 — T1 (V)</th><th>S3 — T2 (V)</th><th>S3 — T3 (V)</th>
+              <th>S4 — T1 (V)</th><th>S4 — T2 (V)</th><th>S4 — T3 (V)</th>
+            </tr>
+          </thead>
+          <tbody id="disTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 8.4 -->
+    <div id="dat-4" class="tab-panel" data-group="data">
+      <h4>Tabel 8.5 Data Massa Seng dan Ringkasan Pengujian <i>Discharge</i></h4>
+      <div class="table-wrap">
+        <table data-export="8_5_Massa_Seng">
+          <thead>
+            <tr>
+              <th>Kode Sel</th>
+              <th>Tempuhan</th>
+              <th><i>m</i><sub>0</sub> (g)</th>
+              <th><i>m</i><sub>f</sub> (g)</th>
+              <th>&Delta;<i>m</i><sub>Zn</sub> (g)</th>
+              <th><i>I</i><sub>rata-rata</sub> (mA)</th>
+              <th>Lama <i>Discharge</i> (menit)</th>
+              <th>Alasan Berhenti (Cutoff / 90 mnt)</th>
+            </tr>
+          </thead>
+          <tbody id="znTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. PERHITUNGAN DAN PENGOLAHAN DATA -->
+  <section class="card" id="sec-9">
+    <div class="section-head">
+      <span class="section-num">9</span>
+      <h2>Perhitungan dan Pengolahan Data</h2>
+    </div>
+    <p>Seluruh persamaan dan korelasi pengolahan data disegmentasikan berdasarkan masing-masing pengujian. Gunakan <b>Kalkulator Cepat</b> di akhir bab untuk memverifikasi hasil hitungan praktikum secara langsung.</p>
+
+    <h3>9.1 Pengolahan Karakterisasi Fisik GDE</h3>
+    <p>Beban lapisan total (<i>L</i><sub>GDE</sub>, mg/cm<sup>2</sup>) dan ketebalan rata-rata (<i>&delta;</i><sub>avg</sub>, mm) dihitung terhadap luas elektroda <i>A</i><sub>GDE</sub> = 16 cm<sup>2</sup>:</p>
+    <div class="eq-box">
+      <div class="eq-math">$$L_{\text{GDE}} = \frac{(m_{\text{elektroda}} - m_{\text{jaring}}) \times 1000}{A_{\text{GDE}}}, \qquad \delta_{\text{avg}} = \frac{1}{5}\sum_{i=1}^{5}\delta_i$$</div>
+      <div class="eq-num">(9.1)</div>
+    </div>
+
+    <h3>9.2 Pengolahan Kurva Polarisasi (<i>I–V</i>), Daya Puncak, Ohmik, &amp; Tafel</h3>
+    <ol>
+      <li><b>Kurva Polarisasi &amp; Rapat Daya:</b> Hitung <i>j</i> = <i>I</i>/<i>A</i> dan <i>P</i> = <i>V</i>&middot;<i>j</i> (Persamaan 3.2) untuk tiap tahap, lalu alurkan <i>V</i> vs <i>j</i> serta <i>P</i> vs <i>j</i> untuk memperoleh <i>P</i><sub>max,ukur</sub>.</li>
+      <li><b>Regresi Linier Daerah Ohmik (<i>j</i> = 10–60 mA/cm<sup>2</sup>, 4–6 titik lurus):</b>
+        <div class="eq-box">
+          <div class="eq-math">$$V = E_0' - j\,R_{\text{area}}, \qquad R_{\text{int}} = \frac{R_{\text{area}}}{A}$$</div>
+          <div class="eq-num">(9.2)</div>
+        </div>
+        <p>Intersep <i>E</i><sub>0</sub>' (V) dan kemiringan &minus;<i>R</i><sub>area</sub> (&Omega;&middot;cm<sup>2</sup>) dihitung via <code>=INTERCEPT(V,j)</code> dan <code>=SLOPE(V,j)</code>. Daya puncak teoritis model linier (<i>P</i><sub>max,teor</sub>) dibandingkan terhadap <i>P</i><sub>max,ukur</sub>:</p>
+        <div class="eq-box">
+          <div class="eq-math">$$P_{\text{max,teor}} = \frac{(E_0')^2}{4\,R_{\text{area}}}, \qquad j_{P_{\text{max}}} = \frac{E_0'}{2\,R_{\text{area}}}$$</div>
+          <div class="eq-num">(9.3)</div>
+        </div>
+      </li>
+      <li><b>Analisis Kinetika Tafel (<i>j</i> = 2–10 mA/cm<sup>2</sup>, setelah koreksi ohmik):</b>
+        <div class="eq-box">
+          <div class="eq-math">$$\eta_{\text{act}} = E_{\text{OCV}} - V - j\,R_{\text{area}} = a + b\ln j, \qquad j_0 = e^{-a/b}, \qquad \alpha = \frac{RT}{nF\,b}$$</div>
+          <div class="eq-num">(9.4)</div>
+        </div>
+        <p>Kemiringan Tafel dalam mV/dekade pada 298 K adalah 2,303&middot;<i>b</i>&middot;1000 (dengan <i>n</i> = 1 untuk tahap penentu laju satu elektron).</p>
+      </li>
+    </ol>
+
+    <h3>9.3 Pengolahan Uji <i>Discharge</i> Galvanostatik</h3>
+    <p>Dari data <i>V</i> vs <i>t</i> (Tabel 8.4) dan &Delta;<i>m</i><sub>Zn</sub> = <i>m</i><sub>0</sub> &minus; <i>m</i><sub>f</sub> (Tabel 8.5), dihitung kapasitas muatan <i>Q</i>, kapasitas spesifik <i>C</i><sub>sp</sub>, utilisasi seng <i>&eta;</i><sub>Zn</sub> (Persamaan 3.6), energi listrik <i>E</i> (integrasi trapesium), energi spesifik <i>e</i><sub>sp</sub>, serta laju penurunan tegangan plato <i>k</i> (10–90 menit):</p>
+    <div class="eq-box">
+      <div class="eq-math">$$E = \int_0^t V\,I\,dt \approx \sum_{i} \frac{V_i + V_{i+1}}{2}\,I_i\,(t_{i+1} - t_i), \qquad e_{\text{sp}} = \frac{E}{\Delta m_{\text{Zn}}}$$</div>
+      <div class="eq-num">(9.5)</div>
+    </div>
+    <div class="eq-box">
+      <div class="eq-math">$$V(t) = V_0 - k\,t \quad \Longrightarrow \quad k = -\text{SLOPE}(V,t)\ \text{(mV/menit)}$$</div>
+      <div class="eq-num">(9.6)</div>
+    </div>
+
+    <h3>9.4 Pengolahan Statistik &amp; Uji Banding (Uji-<i>t</i> Dua Sampel)</h3>
+    <p>Analisis statistik diterapkan pada tiga respons utama (<i>P</i><sub>max</sub>, <i>V</i> pada 20 mA/cm<sup>2</sup>, dan <i>C</i><sub>sp</sub>) dengan minimal <i>n</i> = 3 tempuhan per variasi [12]:</p>
+    <ol>
+      <li><b>Kuartil &amp; Pencilan:</b> Hitung <i>Q</i><sub>0</sub>–<i>Q</i><sub>4</sub> (<code>=QUARTILE(range, 0..4)</code>), buat <i>box plot</i>, dan identifikasi pencilan di luar [<i>Q</i><sub>1</sub> &minus; 1,5&middot;IQR, <i>Q</i><sub>3</sub> + 1,5&middot;IQR] dengan IQR = <i>Q</i><sub>3</sub> &minus; <i>Q</i><sub>1</sub>.</li>
+      <li><b>Simpangan Baku &amp; Rentang Keyakinan 95% (<i>&alpha;</i> = 0,05, <i>&nu;</i> = <i>n</i> &minus; 1):</b>
+        <div class="eq-box">
+          <div class="eq-math">$$s = \sqrt{\frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{n-1}}, \qquad \text{CI}_{95\%} = \bar{x} \pm t_{\alpha/2,\,\nu}\,\frac{s}{\sqrt{n}}$$</div>
+          <div class="eq-num">(9.7)</div>
+        </div>
+      </li>
+      <li><b>Uji-<i>t</i> Dua Sampel Independen (Pasangan: S1 vs S3 untuk kadar MnO<sub>2</sub>; S2 vs S4 untuk aditif ZnO):</b> Hipotesis <i>H</i><sub>0</sub>: <i>&mu;</i><sub>1</sub> = <i>&mu;</i><sub>2</sub> vs <i>H</i><sub>1</sub>: <i>&mu;</i><sub>1</sub> &ne; <i>&mu;</i><sub>2</sub>. Periksa kesamaan varians dengan <code>=F.TEST(r1,r2)</code>; jika <i>p</i> &ge; 0,05 gunakan varians gabungan (<i>s</i><sub>p</sub>), jika <i>p</i> &lt; 0,05 gunakan uji-<i>t</i> Welch (<code>=T.TEST(r1,r2,2,3)</code>) [12]:
+        <div class="eq-box">
+          <div class="eq-math">$$s_p = \sqrt{\frac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1+n_2-2}}, \qquad t_0 = \frac{\bar{x}_1 - \bar{x}_2}{s_p\sqrt{\dfrac{1}{n_1}+\dfrac{1}{n_2}}}, \qquad \nu = n_1+n_2-2$$</div>
+          <div class="eq-num">(9.8)</div>
+        </div>
+        <div class="eq-box">
+          <div class="eq-math">$$\text{CI}_{95\%}(\mu_1 - \mu_2) = (\bar{x}_1 - \bar{x}_2) \pm t_{\alpha/2,\,\nu}\,s_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}$$</div>
+          <div class="eq-num">(9.9)</div>
+        </div>
+        <p>Tolak <i>H</i><sub>0</sub> bila <i>P</i>-value = <code>=T.DIST.2T(ABS(t0), v)</code> &lt; 0,05. Sebagai acuan pembanding literatur kelas riset, Li <i>et al.</i> [8] melaporkan <i>V</i> = 1,353 V (2 mA/cm<sup>2</sup>), <i>V</i> = 1,178 V (20 mA/cm<sup>2</sup>), <i>P</i><sub>max</sub> = 67,51 mW/cm<sup>2</sup>, dan <i>C</i><sub>sp</sub> &gt; 750 mAh/g<sub>Zn</sub>.</p>
+      </li>
+    </ol>
+
+    <!-- INTERACTIVE QUICK CALCULATOR -->
+    <div class="callout no-print" style="margin-top:16px;">
+      <b>Kalkulator Verifikasi Cepat (Uji <i>Discharge</i> &amp; Rapat Daya):</b> Masukkan angka percobaan Anda (default: contoh hipotetis 80 mA, 90 menit, 1,10 V, &Delta;<i>m</i><sub>Zn</sub> = 0,180 g).
+      <div class="calc-grid">
+        <div class="calc-field"><label>Luas Aktif A (cm²)</label><input type="number" id="cA" value="4" step="0.1" oninput="runCalc()"></div>
+        <div class="calc-field"><label>Arus I (mA)</label><input type="number" id="cI" value="80" step="1" oninput="runCalc()"></div>
+        <div class="calc-field"><label>Tegangan Rata-rata V (V)</label><input type="number" id="cV" value="1.10" step="0.01" oninput="runCalc()"></div>
+        <div class="calc-field"><label>Durasi t (menit)</label><input type="number" id="cT" value="90" step="1" oninput="runCalc()"></div>
+        <div class="calc-field"><label>Massa Zn Terpakai Δm (g)</label><input type="number" id="cM" value="0.180" step="0.001" oninput="runCalc()"></div>
+      </div>
+      <div class="calc-out">
+        <div class="calc-metric"><div class="lbl">Rapat Arus (j)</div><div class="val" id="oJ">—</div></div>
+        <div class="calc-metric"><div class="lbl">Rapat Daya (P)</div><div class="val" id="oP">—</div></div>
+        <div class="calc-metric"><div class="lbl">Muatan (Q)</div><div class="val" id="oQ">—</div></div>
+        <div class="calc-metric"><div class="lbl">Kapasitas Spesifik (C_sp)</div><div class="val" id="oCsp">—</div></div>
+        <div class="calc-metric"><div class="lbl">Utilisasi Seng (η_Zn)</div><div class="val" id="oEta">—</div></div>
+        <div class="calc-metric"><div class="lbl">Energi Spesifik (e_sp)</div><div class="val" id="oEsp">—</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. DAFTAR PUSTAKA -->
+  <section class="card" id="sec-10">
+    <div class="section-head">
+      <span class="section-num">10</span>
+      <h2>Daftar Pustaka (Format IEEE)</h2>
+    </div>
+    <ol class="ieee-ref">
+      <li><span class="ref-idx">[1]</span>V. Caramia and B. Bozzini, "Materials science aspects of zinc-air batteries: A review," <i>Materials for Renewable and Sustainable Energy</i>, vol. 3, art. no. 28, pp. 1–12, 2014.</li>
+      <li><span class="ref-idx">[2]</span>J. Fu, Z. P. Cano, M. G. Park, A. Yu, M. Fowler, and Z. Chen, "Electrically rechargeable zinc-air batteries: Progress, challenges, and perspectives," <i>Advanced Materials</i>, vol. 29, no. 7, art. no. 1604685, Feb. 2017.</li>
+      <li><span class="ref-idx">[3]</span>J. F. Parker, J. W. Long, D. R. Rolison, and C. N. Chervin, "Rechargeable zinc/air batteries," U.S. Patent 11 296 373 B2, Apr. 12, 2022.</li>
+      <li><span class="ref-idx">[4]</span>V. Neburchilov, H. Wang, J. J. Martin, and W. Qu, "A review on air cathodes for zinc-air fuel cells," <i>Journal of Power Sources</i>, vol. 195, no. 5, pp. 1271–1291, Mar. 2010.</li>
+      <li><span class="ref-idx">[5]</span>"Separator-equipped air electrode for air-metal battery," U.S. Patent 10 601 094, Mar. 24, 2020.</li>
+      <li><span class="ref-idx">[6]</span>Y.-F. Ji, "Study of air cathode for zinc-air battery: Novel electrode structure and carbon materials," M.S. thesis, National Tsing Hua Univ., Hsinchu, Taiwan, 2004.</li>
+      <li><span class="ref-idx">[7]</span>"Air cathode for metal-air fuel cells," U.S. Patent 8 685 575, Apr. 1, 2014.</li>
+      <li><span class="ref-idx">[8]</span>P.-C. Li, C.-C. Hu, T.-C. Lee, W.-S. Chang, and T.-H. Wang, "Synthesis and characterization of carbon black/manganese oxide air cathodes for zinc-air batteries," <i>Journal of Power Sources</i>, vol. 269, pp. 88–97, Dec. 2014, doi: 10.1016/j.jpowsour.2014.06.108.</li>
+      <li><span class="ref-idx">[9]</span>Chemours, "Teflon&trade; PTFE fluoropolymer resin: Properties and processing guidelines," Technical Datasheet, The Chemours Company, Wilmington, DE, USA.</li>
+      <li><span class="ref-idx">[10]</span>"Air cathode having multilayer structure and manufacture method thereof," U.S. Patent 7 887 956, Feb. 15, 2011.</li>
+      <li><span class="ref-idx">[11]</span>P.-C. Li, C.-C. Hu, H. Noda, and H. Habazaki, "Synthesis and characterization of carbon black/manganese oxide air cathodes for zinc-air batteries: Comparison of MnO<sub>x</sub> phases," <i>Journal of Power Sources</i>, vol. 298, pp. 102–113, Dec. 2015.</li>
+      <li><span class="ref-idx">[12]</span>D. C. Montgomery, <i>Design and Analysis of Experiments</i>, 9th ed. Hoboken, NJ, USA: John Wiley &amp; Sons, 2017.</li>
+    </ol>
+  </section>
+
+</main>
+
+<script>
+// ========== THEME TOGGLE ==========
+function toggleTheme() {
+  const html = document.documentElement;
+  html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+
+// ========== TAB SWITCHER ==========
+function switchTab(group, panelId, btn) {
+  document.querySelectorAll(`.tab-panel[data-group="${group}"]`).forEach(p => p.classList.remove('active'));
+  document.getElementById(panelId).classList.add('active');
+  if (btn) {
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+function openSubprocess(subId) {
+  document.querySelectorAll('.tab-panel[data-group="subproc"]').forEach(p => p.classList.remove('active'));
+  document.getElementById(subId).classList.add('active');
+  document.querySelectorAll('#subTabs .tab-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-sub') === subId);
+  });
+}
+
+// ========== POPULATE OBSERVATION TABLES ==========
+(function populateTables() {
+  const polStages = [
+    ['0 (OCV)', 0], [2, 8], [5, 20], [10, 40], [20, 80],
+    [30, 120], [40, 160], [60, 240], [80, 320], [100, 400]
+  ];
+  const polBody = document.getElementById('polTableBody');
+  polStages.forEach(([j, I]) => {
+    let row = `<tr><td><b>${j}</b></td><td>${I}</td>`;
+    for (let k = 0; k < 12; k++) row += `<td class="editable" contenteditable="true"></td>`;
+    row += `</tr>`;
+    polBody.innerHTML += row;
+  });
+
+  const disTimes = [0, 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90];
+  const disBody = document.getElementById('disTableBody');
+  disTimes.forEach(t => {
+    let row = `<tr><td><b>${t}</b></td>`;
+    for (let k = 0; k < 12; k++) row += `<td class="editable" contenteditable="true"></td>`;
+    row += `</tr>`;
+    disBody.innerHTML += row;
+  });
+
+  const znBody = document.getElementById('znTableBody');
+  ['S1', 'S2', 'S3', 'S4'].forEach(code => {
+    for (let rep = 1; rep <= 3; rep++) {
+      znBody.innerHTML += `<tr>
+        <td><b>${code}</b></td><td>${rep}</td>
+        <td class="editable" contenteditable="true"></td>
+        <td class="editable" contenteditable="true"></td>
+        <td class="editable" contenteditable="true"></td>
+        <td class="editable" contenteditable="true"></td>
+        <td class="editable" contenteditable="true"></td>
+        <td class="editable" contenteditable="true"></td>
+      </tr>`;
+    }
+  });
+})();
+
+// ========== EXPORT TABLES TO CSV ==========
+function exportTablesCSV() {
+  let csv = [];
+  document.querySelectorAll('table[data-export]').forEach(tbl => {
+    csv.push('=== ' + tbl.getAttribute('data-export') + ' ===');
+    tbl.querySelectorAll('tr').forEach(tr => {
+      const cells = Array.from(tr.children).map(td => '"' + td.innerText.replace(/"/g, '""').trim() + '"');
+      csv.push(cells.join(','));
+    });
+    csv.push('');
+  });
+  const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Data_Pengamatan_Zinc_Air_PTFE.csv';
+  a.click();
+}
+
+// ========== QUICK CALCULATOR ==========
+function runCalc() {
+  const A = parseFloat(document.getElementById('cA').value) || 4;
+  const I = parseFloat(document.getElementById('cI').value) || 0;
+  const V = parseFloat(document.getElementById('cV').value) || 0;
+  const tMin = parseFloat(document.getElementById('cT').value) || 0;
+  const dm = parseFloat(document.getElementById('cM').value) || 0;
+
+  const j = I / A;
+  const P = V * j;
+  const Q_mAh = I * (tMin / 60);
+  const Csp = dm > 0 ? Q_mAh / dm : 0;
+  const eta = (Csp / 820) * 100;
+  const E_Wh = V * (Q_mAh / 1000);
+  const esp = dm > 0 ? E_Wh / (dm / 1000) : 0;
+
+  document.getElementById('oJ').textContent = j.toFixed(1) + ' mA/cm²';
+  document.getElementById('oP').textContent = P.toFixed(2) + ' mW/cm²';
+  document.getElementById('oQ').textContent = Q_mAh.toFixed(1) + ' mAh';
+  document.getElementById('oCsp').textContent = Csp.toFixed(1) + ' mAh/g';
+  document.getElementById('oEta').textContent = eta.toFixed(1) + ' %';
+  document.getElementById('oEsp').textContent = esp.toFixed(0) + ' Wh/kg';
+}
+runCalc();
+
+// ========== SCROLLSPY FOR SIDEBAR ==========
+const sections = document.querySelectorAll('section.card');
+const navLinks = document.querySelectorAll('#tocNav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 130) cur = s.id;
+  });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+});
+
+// ========== INTERACTIVE 3D ENGINE (PURE HTML5 CANVAS) ==========
+const canvas = document.getElementById('cell3dCanvas');
+const ctx = canvas.getContext('2d');
+
+let rotY = -0.55;
+let rotX = 0.35;
+let explodeAmt = 0.60;
+let zoomScale = 1.0;
+let selectedLayer = -1;
+let isDragging = false;
+let lastX = 0, lastY = 0;
+
+// 8-layer planar Zinc-Air cell geometric definition (dimensions in mm, scaled for canvas)
+const layers = [
+  {
+    name: '1. Pelat Akrilik Belakang',
+    w: 60, h: 60, d: 5, baseZ: -11,
+    color: 'rgba(186, 214, 242, 0.55)', stroke: '#93c5fd',
+    info: 'PMMA bening 60×60×5 mm dengan 4 lubang baut M4. Penopang mekanik sisi belakang.'
+  },
+  {
+    name: '2. Gasket Silikon Belakang',
+    w: 56, h: 56, d: 1.5, baseZ: -7.5, hole: 20,
+    color: 'rgba(71, 85, 105, 0.90)', stroke: '#94a3b8',
+    info: 'Karet silikon/EPDM tebal 1–2 mm berjendela 20×20 mm. Mencegah kebocoran elektrolit.'
+  },
+  {
+    name: '3. Anoda Plat Seng (Zn) + Tab',
+    w: 30, h: 30, d: 1.0, baseZ: -5.5, tab: {x: -6, w: 10, h: 24},
+    color: 'rgba(180, 198, 216, 0.96)', stroke: '#f8fafc',
+    info: 'Plat seng murni ≥99,9% (30×30 mm, tebal 0,5–1,0 mm) + tab integral 10×40 mm sebagai terminal (−).'
+  },
+  {
+    name: '4. Ruang Elektrolit (Gasket 3 mm + KOH)',
+    w: 56, h: 56, d: 3.0, baseZ: -3.0, hole: 20, fluid: true,
+    color: 'rgba(51, 65, 85, 0.88)', stroke: '#38bdf8',
+    info: 'Gasket tebal 3 mm berjendela 20×20 mm diisi ±1,5–2 mL elektrolit 6 M KOH (+ 0,3 M ZnO).'
+  },
+  {
+    name: '5. Separator Hidrofilik',
+    w: 35, h: 35, d: 0.6, baseZ: -0.5,
+    color: 'rgba(254, 240, 138, 0.92)', stroke: '#eab308',
+    info: 'Kertas saring / selofan / Whatman GF/A (35×35 mm) direndam elektrolit 1 menit. Pemisah elektronik.'
+  },
+  {
+    name: '6. Katoda GDE (CL + SS304 + GDL)',
+    w: 40, h: 40, d: 1.2, baseZ: 1.5, tab: {x: 10, w: 10, h: 20}, isGDE: true,
+    color: 'rgba(30, 41, 59, 0.96)', stroke: '#fb923c',
+    info: '40×40 mm: Lapisan CL (MnO₂:C:PTFE powder) + Jaring SS 304 (tab 10×30 mm, terminal +) + Lapisan GDL (70:30).'
+  },
+  {
+    name: '7. Gasket Silikon Depan',
+    w: 56, h: 56, d: 1.5, baseZ: 3.8, hole: 20,
+    color: 'rgba(71, 85, 105, 0.90)', stroke: '#94a3b8',
+    info: 'Karet silikon/EPDM tebal 1–2 mm berjendela udara 20×20 mm. Menyekat tepi GDE.'
+  },
+  {
+    name: '8. Pelat Akrilik Depan (Jendela Udara)',
+    w: 60, h: 60, d: 5, baseZ: 7.5, hole: 20,
+    color: 'rgba(186, 214, 242, 0.55)', stroke: '#93c5fd',
+    info: 'PMMA bening 60×60×5 mm dengan jendela udara 20×20 mm (A = 4 cm²) menghadap atmosfer.'
+  }
+];
+
+// Build Layer List UI
+const layerListEl = document.getElementById('layerList');
+layers.forEach((L, idx) => {
+  const div = document.createElement('div');
+  div.className = 'layer-item';
+  div.innerHTML = `<span class="layer-swatch" style="background:${L.color}"></span><span>${L.name}</span>`;
+  div.onclick = () => {
+    selectedLayer = (selectedLayer === idx) ? -1 : idx;
+    document.querySelectorAll('.layer-item').forEach((el, i) => el.classList.toggle('selected', i === selectedLayer));
+    document.getElementById('layerDetailBox').innerHTML = selectedLayer === -1
+      ? '<b>Info Lapisan:</b> Klik salah satu lapisan di atas untuk melihat dimensi dan fungsinya.'
+      : `<b>${L.name}:</b> ${L.info}`;
+    draw3D();
+  };
+  layerListEl.appendChild(div);
+});
+
+function project(x, y, z) {
+  // Rotate around Y then X
+  const cy = Math.cos(rotY), sy = Math.sin(rotY);
+  const cx = Math.cos(rotX), sx = Math.sin(rotX);
+  let x1 = x * cy - z * sy;
+  let z1 = x * sy + z * cy;
+  let y2 = y * cx - z1 * sx;
+  let z2 = y * sx + z1 * cx;
+
+  const fov = 420;
+  const dist = 210;
+  const scale = (fov / (fov + dist - z2)) * 2.55 * zoomScale;
+  return {
+    x: canvas.width / 2 + x1 * scale,
+    y: canvas.height / 2 + 12 + y2 * scale,
+    z: z2
+  };
+}
+
+function drawPoly(pts, fill, stroke, lw = 1.2) {
+  ctx.beginPath();
+  pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = lw;
+    ctx.stroke();
+  }
+}
+
+function drawBox(cx, cy, cz, w, h, d, fill, stroke, highlight, hole = 0, fluid = false) {
+  const hw = w / 2, hh = h / 2, hd = d / 2;
+  const v = [
+    [-hw, -hh, -hd], [hw, -hh, -hd], [hw, hh, -hd], [-hw, hh, -hd],
+    [-hw, -hh,  hd], [hw, -hh,  hd], [hw, hh,  hd], [-hw, hh,  hd]
+  ].map(([x, y, z]) => project(cx + x, cy + y, cz + z));
+
+  const faces = [
+    { idx: [0,1,2,3], shade: 0.85 }, // back
+    { idx: [4,5,6,7], shade: 1.00 }, // front
+    { idx: [0,1,5,4], shade: 0.92 }, // top
+    { idx: [2,3,7,6], shade: 0.78 }, // bottom
+    { idx: [0,3,7,4], shade: 0.82 }, // left
+    { idx: [1,2,6,5], shade: 0.90 }  // right
+  ];
+
+  faces.sort((a, b) => {
+    const za = a.idx.reduce((s, i) => s + v[i].z, 0) / 4;
+    const zb = b.idx.reduce((s, i) => s + v[i].z, 0) / 4;
+    return za - zb;
+  });
+
+  const strokeCol = highlight ? '#facc15' : stroke;
+  const lw = highlight ? 2.6 : 1.1;
+
+  faces.forEach(f => {
+    const pts = f.idx.map(i => v[i]);
+    drawPoly(pts, fill, strokeCol, lw);
+  });
+
+  // Draw window cutout or electrolyte fluid on front face
+  if (hole > 0) {
+    const h2 = hole / 2;
+    const hp = [
+      project(cx - h2, cy - h2, cz + hd + 0.1),
+      project(cx + h2, cy - h2, cz + hd + 0.1),
+      project(cx + h2, cy + h2, cz + hd + 0.1),
+      project(cx - h2, cy + h2, cz + hd + 0.1)
+    ];
+    if (fluid) {
+      drawPoly(hp, 'rgba(56, 189, 248, 0.75)', '#0284c7', 1.5);
+    } else {
+      drawPoly(hp, 'rgba(13, 21, 34, 0.65)', '#38bdf8', 1.3);
+    }
+  }
+}
+
+function draw3D() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Compute exploded Z for each layer
+  const renderList = layers.map((L, idx) => {
+    const zExp = L.baseZ + (idx - 3.5) * 14 * explodeAmt;
+    const centerProj = project(0, 0, zExp);
+    return { L, idx, zExp, depth: centerProj.z };
+  });
+
+  // Painter's algorithm (back-to-front)
+  renderList.sort((a, b) => a.depth - b.depth);
+
+  // Draw 4 M4 Nylon Bolt guide lines spanning back to front
+  const zMin = layers[0].baseZ - 3.5 * 14 * explodeAmt - 4;
+  const zMax = layers[7].baseZ + 3.5 * 14 * explodeAmt + 4;
+  [[-24,-24],[24,-24],[-24,24],[24,24]].forEach(([bx, by]) => {
+    const p1 = project(bx, by, zMin);
+    const p2 = project(bx, by, zMax);
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  });
+
+  renderList.forEach(({ L, idx, zExp }) => {
+    const isSel = (idx === selectedLayer);
+    const dimOther = (selectedLayer !== -1 && !isSel);
+    ctx.save();
+    if (dimOther) ctx.globalAlpha = 0.25;
+
+    // Tab if present (Zn anode or SS304 cathode)
+    if (L.tab) {
+      drawBox(L.tab.x, -(L.h / 2 + L.tab.h / 2), zExp, L.tab.w, L.tab.h, L.d,
+              L.isGDE ? 'rgba(148, 163, 184, 0.95)' : L.color,
+              L.isGDE ? '#4ade80' : '#f87171', isSel);
+    }
+
+    drawBox(0, 0, zExp, L.w, L.h, L.d, L.color, L.stroke, isSel, L.hole || 0, L.fluid || false);
+
+    // Label line for selected layer
+    if (isSel) {
+      const pTop = project(L.w / 2, -L.h / 2, zExp);
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold 12px Segoe UI, sans-serif';
+      ctx.fillText(L.name, Math.min(pTop.x + 8, canvas.width - 210), Math.max(pTop.y - 6, 20));
+    }
+    ctx.restore();
+  });
+
+  // O2 air arrows on front
+  const a1 = project(0, 0, zMax + 26);
+  const a2 = project(0, 0, zMax + 6);
+  ctx.beginPath();
+  ctx.moveTo(a1.x, a1.y);
+  ctx.lineTo(a2.x, a2.y);
+  ctx.strokeStyle = '#2dd4bf';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+  ctx.fillStyle = '#2dd4bf';
+  ctx.font = 'bold 12px Segoe UI, sans-serif';
+  ctx.fillText('O₂ Udara', a1.x + 6, a1.y);
+}
+
+// Mouse / Touch Controls
+canvas.addEventListener('mousedown', e => { isDragging = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener('mouseup', () => isDragging = false);
+window.addEventListener('mousemove', e => {
+  if (!isDragging) return;
+  rotY += (e.clientX - lastX) * 0.01;
+  rotX += (e.clientY - lastY) * 0.01;
+  rotX = Math.max(-1.3, Math.min(1.3, rotX));
+  lastX = e.clientX; lastY = e.clientY;
+  draw3D();
+});
+
+document.getElementById('explodeSlider').addEventListener('input', e => {
+  explodeAmt = e.target.value / 100;
+  document.getElementById('explodeVal').textContent = e.target.value + '%';
+  draw3D();
+});
+document.getElementById('zoomSlider').addEventListener('input', e => {
+  zoomScale = e.target.value / 100;
+  document.getElementById('zoomVal').textContent = e.target.value + '%';
+  draw3D();
+});
+
+function set3DView(ry, rx, exp) {
+  rotY = ry; rotX = rx; explodeAmt = exp / 100;
+  document.getElementById('explodeSlider').value = exp;
+  document.getElementById('explodeVal').textContent = exp + '%';
+  draw3D();
+}
+
+draw3D();
+</script>
+</body>
+</html>

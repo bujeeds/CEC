@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Resep Katoda Udara Zinc-Air (4 × 4 cm²) v3</title>
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --surface-muted: #EFECE3;
+      --ink: #1A1D1B;
+      --ink-secondary: #4A4F4B;
+      --border: #CFCBC0;
+      --accent: #1D5B4C;
+      --accent-hover: #144237;
+      --accent-soft: #E6F0EC;
+      --warn-bg: #FFF7ED;
+      --warn-ink: #7C2D12;
+      --warn-border: #C2410C;
+      --info-bg: #EFF6FF;
+      --info-ink: #1E3A5F;
+      --info-border: #2563EB;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --focus-ring: #1D5B4C;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a[href], button, summary, select, input[type="range"], input[type="checkbox"], input[type="radio"], label[for] {
+      cursor: pointer;
+    }
+
+    button:disabled, input:disabled, select:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      z-index: 100;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 2px solid var(--ink);
+      background: var(--surface);
+      padding: 28px 0 20px;
+    }
+
+    .doc-meta {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      margin: 0 0 8px;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3.5vw, 2.25rem);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 72ch;
+      color: var(--ink-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Navigation */
+    .toc-nav {
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-bottom: 3px solid transparent;
+    }
+
+    .toc-list a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .toc-list a:active {
+      background: var(--accent-soft);
+    }
+
+    /* Main Content */
+    main {
+      padding: 32px 0 48px;
+    }
+
+    section {
+      margin-bottom: 44px;
+      scroll-margin-top: 64px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      line-height: 1.3;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      margin: 22px 0 8px;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 14px;
+      max-width: 74ch;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Summary Strip */
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 20px 0 0;
+    }
+
+    .spec-item {
+      border-top: 2px solid var(--accent);
+      padding-top: 8px;
+    }
+
+    .spec-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin-bottom: 2px;
+    }
+
+    .spec-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Calculator Panel */
+    .calc-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 14px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .control-hint {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid var(--ink-secondary);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--ink-secondary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    thead th {
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .total-row td {
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      margin: 16px 0;
+      border: 1px solid transparent;
+      border-left-width: 4px;
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border-color: var(--warn-border);
+    }
+
+    .callout-info {
+      background: var(--info-bg);
+      color: var(--info-ink);
+      border-color: var(--info-border);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Ordered Steps */
+    .step-list {
+      margin: 12px 0;
+      padding-left: 22px;
+    }
+
+    .step-list li {
+      margin-bottom: 10px;
+      max-width: 72ch;
+    }
+
+    /* Checklist */
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .checklist li {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checklist li:last-child {
+      border-bottom: none;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      min-height: 44px;
+    }
+
+    .check-label:hover {
+      background: var(--surface-muted);
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+    }
+
+    .check-label input[type="checkbox"]:checked + span {
+      text-decoration: line-through;
+      color: var(--ink-secondary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Output readout */
+    .calc-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .calc-stat {
+      background: var(--surface-muted);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .calc-stat .label {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      display: block;
+    }
+
+    .calc-stat .value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 14px;
+      }
+      .calc-panel {
+        padding: 14px;
+      }
+      .toc-list a {
+        padding: 8px 10px;
+        font-size: 0.86rem;
+      }
+    }
+
+    @media print {
+      .toc-nav, .btn-row, #btn-reset-checks {
+        display: none;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      .calc-panel, .table-wrap, .checklist {
+        border-color: #666666;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Loncat ke isi utama</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="doc-meta">Revisi v3 · Katoda Udara Zinc-Air · Karbon Aktif + Grafit (70:30) · Metode Rolling Pin</p>
+      <h1>Buku Resep Katoda Udara Zinc-Air (4 × 4 cm²)</h1>
+      <p class="lead">Panduan praktis di meja lab untuk membuat lapisan difusi gas (GDL) dan lapisan katalis (CL) memakai campuran karbon aktif dan grafit sebagai pengganti carbon black, dilengkapi penggilasan manual (rolling pin) sebagai pengganti mechanical press.</p>
+
+      <div class="spec-strip" role="region" aria-label="Parameter target katoda">
+        <div class="spec-item">
+          <span class="spec-label">Ukuran katoda (1 unit)</span>
+          <span class="spec-value">4 × 4 cm (16 cm²)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Target beban kering</span>
+          <span class="spec-value">30 ± 6 mg/cm² (480 mg)</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Rasio karbon GDL &amp; CL</span>
+          <span class="spec-value">70% Karbon Aktif : 30% Grafit</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Tebal sasaran lapisan</span>
+          <span class="spec-value">GDL ~0,25 mm · CL ~0,20 mm</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc-nav" aria-label="Navigasi bagian">
+    <div class="container">
+      <ul class="toc-list">
+        <li><a href="#kalkulator">Kalkulator Resep</a></li>
+        <li><a href="#sonikasi">Sonikasi 9 mL</a></li>
+        <li><a href="#penguapan">Penguapan IPA</a></li>
+        <li><a href="#rolling-pin">Laminasi Rolling Pin</a></li>
+        <li><a href="#checklist">Checklist Lab</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container">
+    <section id="kalkulator">
+      <h2>1. Kalkulator &amp; Tabel Formulasi (GDL dan CL)</h2>
+      <p>Satu batch resep sengaja dibuat berlebih sekitar 4 sampai 5 kali lipat dari target 1 katoda (0,480 g) karena sebagian adonan akan menempel di dinding wadah, spatula, dan alas gilas. Setelah digilas ke tebal sasaran, potong ukuran 4 × 4 cm dan pakai sisa adonannya untuk membuat 2 sampai 3 katoda cadangan.</p>
+
+      <div class="calc-panel">
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="basis-select">Basis batch resep</label>
+            <select id="basis-select">
+              <option value="v3">Buku Resep v3 (1,000 g GDL + 1,000 g CL)</option>
+              <option value="modul">Modul Praktikum (1,500 g GDL + 1,000 g CL)</option>
+            </select>
+            <span class="control-hint">Pilih sesuai dokumen acuan praktikum atau eksperimen.</span>
+          </div>
+
+          <div class="control-group">
+            <label for="batch-count">Jumlah batch</label>
+            <input type="number" id="batch-count" min="1" max="10" step="1" value="1">
+            <span class="control-hint">Rentang 1 sampai 10 batch.</span>
+          </div>
+
+          <div class="control-group">
+            <label for="ac-ratio">Porsi Karbon Aktif dalam total karbon: <strong id="ac-ratio-label" class="num">70%</strong></label>
+            <input type="range" id="ac-ratio" min="50" max="90" step="5" value="70">
+            <span class="control-hint" id="gr-ratio-hint">Sisa porsi Grafit: 30% (berlaku untuk GDL dan CL)</span>
+          </div>
+        </div>
+
+        <h3>Resep GDL (Gas Diffusion Layer)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Komponen</th>
+                <th scope="col">Fraksi massa kering</th>
+                <th scope="col">Massa (g)</th>
+                <th scope="col">Massa (mg)</th>
+                <th scope="col">Peran fisis</th>
+              </tr>
+            </thead>
+            <tbody id="gdl-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3>Resep CL (Catalyst Layer)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Komponen</th>
+                <th scope="col">Fraksi massa kering</th>
+                <th scope="col">Massa (g)</th>
+                <th scope="col">Massa (mg)</th>
+                <th scope="col">Peran fisis</th>
+              </tr>
+            </thead>
+            <tbody id="cl-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="calc-summary" aria-live="polite">
+          <div class="calc-stat">
+            <span class="label">Total padatan kering (GDL + CL)</span>
+            <span class="value" id="sum-total-solid">2,000 g</span>
+          </div>
+          <div class="calc-stat">
+            <span class="label">Estimasi jumlah katoda (30 mg/cm²)</span>
+            <span class="value" id="sum-cathodes">~4,2 unit (maks. ~3 praktis)</span>
+          </div>
+          <div class="calc-stat">
+            <span class="label">Volume IPA GDL / CL (resep dasar)</span>
+            <span class="value" id="sum-ipa">9 mL / 8 mL</span>
+          </div>
+          <div class="calc-stat">
+            <span class="label">Saran wadah sonikasi</span>
+            <span class="value" id="sum-vessel">Vial kaca 20 mL</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-reset-calc">Kembalikan ke standar (70:30, 1 batch)</button>
+          <button type="button" class="btn" id="btn-print-sheet">Cetak / Simpan PDF</button>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>Kenapa rasio 70:30 juga dipakai di CL?</strong>
+        MnO₂ adalah semikonduktor dengan konduktivitas listrik terbatas. Porsi grafit 30% membantu menjaga jalur transfer elektron antar partikel MnO₂, sedangkan karbon aktif 70% mempertahankan luas permukaan dan porositas tempat reaksi reduksi oksigen terjadi.
+      </div>
+    </section>
+
+    <section id="sonikasi">
+      <h2>2. Teknik Sonikasi untuk Volume Kecil (9 mL IPA)</h2>
+      <p>Parameter sonikasi di resep (<strong>37 sampai 40 kHz, 30 menit, suhu di bawah 35 °C</strong>) ditujukan untuk <strong>bath sonicator</strong> (bak ultrasonik). Air di dalam bak berfungsi sebagai medium penghantar gelombang, sedangkan 9 mL IPA beserta serbuk ditaruh di wadah kaca kecil yang dicelupkan sebagian.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Wadah</th>
+              <th scope="col">Estimasi diameter dalam</th>
+              <th scope="col">Tinggi 9 mL IPA</th>
+              <th scope="col">Tinggi ~10 mL slurry</th>
+              <th scope="col">Kelayakan untuk bath sonicator</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Gelas kimia 100 mL</td>
+              <td class="num">~4,6 cm</td>
+              <td class="num">~5,4 mm</td>
+              <td class="num">~6,0 mm</td>
+              <td>Terlalu dangkal, rawan menguap dan menempel di dinding</td>
+            </tr>
+            <tr>
+              <td>Gelas kimia 50 mL</td>
+              <td class="num">~3,9 cm</td>
+              <td class="num">~7,5 mm</td>
+              <td class="num">~8,4 mm</td>
+              <td>Masih tipis, butuh ditutup rapat dan dijepit</td>
+            </tr>
+            <tr>
+              <td>Gelas kimia 25 mL</td>
+              <td class="num">~3,0 cm</td>
+              <td class="num">~12,7 mm</td>
+              <td class="num">~14,1 mm</td>
+              <td>Mulai layak dipakai</td>
+            </tr>
+            <tr>
+              <td><strong>Vial kaca 20 mL (tutup ulir)</strong></td>
+              <td class="num">~2,4 cm</td>
+              <td class="num">~19,9 mm</td>
+              <td class="num">~22,1 mm</td>
+              <td>Paling pas: sempit, kaca tipis, mudah ditutup</td>
+            </tr>
+            <tr>
+              <td>Tabung reaksi 15 mL</td>
+              <td class="num">~2,0 cm</td>
+              <td class="num">~28,6 mm</td>
+              <td class="num">~31,8 mm</td>
+              <td>Sangat nyaman untuk tinggi kolom cairan</td>
+            </tr>
+            <tr>
+              <td>Tabung Falcon PP 15 mL</td>
+              <td class="num">~1,5 cm</td>
+              <td class="num">~50,9 mm</td>
+              <td class="num">~56,6 mm</td>
+              <td>Tinggi cukup, tetapi plastik agak meredam gelombang</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ol class="step-list">
+        <li>Jepit wadah dengan klem statif atau rak tabung agar tidak mengambang, dan gantung beberapa sentimeter di atas pelat transduser dasar bak.</li>
+        <li>Pastikan permukaan air di luar wadah sejajar atau sedikit lebih tinggi dari permukaan suspensi di dalam wadah.</li>
+        <li>Pantau suhu air bak. Bila mendekati 35 °C, tambahkan sedikit es batu atau ganti sebagian air hangat dengan air dingin agar IPA tidak cepat menguap.</li>
+        <li>Bila di lab hanya tersedia gelas kimia 50 sampai 100 mL (atau serbuk karbon aktif terasa sangat menyerap cairan hingga menjadi pasta pekat), tambahkan IPA sementara menjadi 15 sampai 20 mL untuk GDL (12 sampai 18 mL untuk CL). Selama massa kering tidak diubah, komposisi akhir katoda tetap sama karena IPA akan diuapkan seluruhnya.</li>
+      </ol>
+
+      <div class="callout callout-warn">
+        <strong>Jangan memakai probe sonicator standar untuk 9 mL IPA</strong>
+        Probe berdiameter 6 sampai 13 mm butuh kedalaman celup 1 sampai 2 cm. Pada cairan setipis itu, IPA akan memercik membentuk aerosol yang mudah terbakar dan merusak ujung probe. Gunakan probe hanya jika tersedia micro-tip (2 sampai 3 mm) dalam ice bath dengan mode pulse dan daya rendah.
+      </div>
+    </section>
+
+    <section id="penguapan">
+      <h2>3. Penguapan IPA: Penangas Air vs. Oven Lab</h2>
+      <p>Isopropanol memiliki titik nyala rendah (~12 °C) dan batas ledakan bawah sekitar 2% v/v di udara. Oven pengering lab biasa bukan tipe explosion-proof, sehingga relai atau elemen pemanasnya bisa memicu percikan jika uap IPA menumpuk di ruang tertutup.</p>
+
+      <ol class="step-list">
+        <li><strong>Metode utama (paling aman):</strong> uapkan IPA di atas water bath 60 sampai 70 °C atau hotplate suhu rendah di dalam lemari asam sambil diaduk perlahan. Hentikan begitu campuran berubah dari cair menjadi adonan lembap-plastis (seperti plastisin), bukan kering menjadi serbuk.</li>
+        <li><strong>Bila terpaksa memakai oven (hanya untuk sisa lembap tipis):</strong> pastikan sebagian besar IPA sudah menguap dulu di udara terbuka atau lemari asam. Gunakan wadah gelas kimia borosilikat, cawan petri kaca, atau cawan porselen dalam kondisi <strong>terbuka tanpa tutup</strong>. Atur suhu 60 sampai 70 °C, buka ventilasi atas oven, dan cek setiap 5 sampai 10 menit sambil diaduk di luar oven.</li>
+      </ol>
+    </section>
+
+    <section id="rolling-pin">
+      <h2>4. Kneading &amp; Laminasi dengan Rolling Pin Manual</h2>
+      <p>Mengganti mechanical press dengan rolling pin manual bisa dipakai untuk prototipe skala lab. Kunci utamanya ada pada penggunaan spacer (rel batas ketebalan) dan penggilasan saat adonan masih cukup lembap agar serbuk mengunci rapat ke kawat nickel mesh.</p>
+
+      <h3>Alas kneading (tidak wajib kertas baking)</h3>
+      <p>Bila tidak ada kertas baking berlapis silikon, pakai <strong>pelat kaca bersih + spatula logam</strong> (paling akurat, tidak menyerap IPA, mudah dikerok bersih) atau <strong>plastik mika tebal / kantong ziplock PE</strong>. Hindari kertas HVS, tisu, atau kertas saring biasa karena seratnya akan ikut masuk ke dalam adonan.</p>
+
+      <h3>Protokol penggilasan &amp; laminasi</h3>
+      <ol class="step-list">
+        <li>Gunakan silinder keras yang licin seperti botol kaca, pipa stainless steel, atau rolling pin akrilik. Hindari kayu polos karena berpori dan menyerap IPA.</li>
+        <li>Letakkan rel batas tipis (shim) di sisi kiri dan kanan adonan di atas pelat kaca: sekitar <strong>0,25 mm</strong> untuk lembaran GDL dan <strong>0,20 mm</strong> untuk lembaran CL.</li>
+        <li>Gilas adonan secara bertahap sambil dilipat (kneading) sampai menjadi lembaran homogen tanpa retak tepi, lalu potong seukuran <strong>4 × 4 cm</strong>.</li>
+        <li>Susun lapisan secara berurutan: <strong>GDL → nickel mesh (4 × 4 cm, sudah dicuci) → CL</strong>. Lakukan tahap ini selagi kedua adonan masih lembap-plastis.</li>
+        <li>Gilas susunan tersebut dari tengah ke pinggir dalam dua arah menyilang (0° lalu 90°) dengan tekanan mantap menggunakan berat badan. Jangan menggilas berlebihan sampai pori-pori GDL tertutup rapat.</li>
+        <li>Setelah lapisan menempel kuat ke kawat mesh, baru masukkan katoda ke dalam <strong>oven 80 °C</strong> (saat mayoritas IPA sudah hilang) untuk mengeringkan sisa pelarut dan mengunci struktur elektroda.</li>
+      </ol>
+
+      <div class="callout callout-info">
+        <strong>Catatan kompromi Rolling Pin</strong>
+        Dibanding mechanical press bertekanan merata (satuan MPa), laminasi manual berisiko sedikit lebih tinggi mengalami delaminasi saat direndam KOH jika adonan terlalu kering saat disatukan. Kelebihannya, risiko over-compression yang menyumbat difusi oksigen jauh lebih kecil.
+      </div>
+    </section>
+
+    <section id="checklist">
+      <div class="checklist-header">
+        <h2 style="margin:0; border:none; padding:0;">5. Checklist Eksekusi Lab</h2>
+        <span id="check-progress-text" class="num" style="font-weight:600; color:var(--accent);">0 / 8 selesai</span>
+      </div>
+      <div class="progress-bar-wrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progres checklist lab">
+        <div class="progress-bar-fill" id="progress-bar-fill"></div>
+      </div>
+
+      <ul class="checklist" id="lab-checklist">
+        <li>
+          <label class="check-label">
+            <input type="checkbox" data-step="1">
+            <span>Timbang karbon aktif, grafit, PTFE, dan MnO₂ sesuai angka kalkulator (pakai timbangan analitik 0,001 g).</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-label">
+            <input type="checkbox" data-step="2">
+            <span>Pindahkan campuran ke vial kaca 20 mL (atau tambah IPA sementara bila memakai gelas kimia 50 sampai 100 mL).</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-label">
+            <input type="checkbox" data-step="3">
+            <span>Jepit wadah di bath sonicator (37 sampai 40 kHz) selama 30 menit, jaga suhu air di bawah 35 °C.</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-label">
+            <input type="checkbox" data-step="4">
+            <span>Uapkan IPA di water bath 60 sampai 70 °C dalam lemari asam sambil diaduk hingga berbentuk adonan lembap-plastis.</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-label">
+            <input type="checkbox" data-step="5">
+            <span>Pakai sarung tangan nitril, lakukan kneading dan gilas di atas pelat kaca atau plastik mika dengan spacer GDL 0,25 mm dan CL 0,20 mm.</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-label">
+            <input type="checkbox" data-step="6">
+            <span>Potong lembaran GDL, CL, dan nickel mesh bersih ke ukuran 4 × 4 cm, lalu timbang beban masing-masing (target gabungan ~0,480 g).</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-label">
+            <input type="checkbox" data-step="7">
+            <span>Laminasi GDL + mesh + CL saat masih lembap memakai rolling pin keras dengan arah silang 0° dan 90°.</span>
+          </label>
+        </li>
+        <li>
+          <label class="check-label">
+            <input type="checkbox" data-step="8">
+            <span>Keringkan katoda jadi di oven 80 °C setelah mayoritas IPA hilang, lalu simpan sisa adonan dalam wadah tertutup rapat untuk ulangan.</span>
+          </label>
+        </li>
+      </ul>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-secondary" id="btn-reset-checks">Reset semua checklist</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="margin:0;">Dokumen kerja internal laboratorium · Katoda Udara Zinc-Air (4 × 4 cm²) · Revisi v3 (Karbon Aktif : Grafit &amp; Rolling Pin).</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const BASIS = {
+        v3: {
+          gdlTotal: 1.000,
+          gdlCarbonFrac: 0.70,
+          gdlPtfeFrac: 0.30,
+          gdlIpaMl: 9,
+          clTotal: 1.000,
+          clCarbonFrac: 0.50,
+          clCatFrac: 0.30,
+          clPtfeFrac: 0.20,
+          clIpaMl: 8
+        },
+        modul: {
+          gdlTotal: 1.500,
+          gdlCarbonFrac: 0.70,
+          gdlPtfeFrac: 0.30,
+          gdlIpaMl: 13.5,
+          clTotal: 1.000,
+          clCarbonFrac: 0.50,
+          clCatFrac: 0.30,
+          clPtfeFrac: 0.20,
+          clIpaMl: 8
+        }
+      };
+
+      const basisSelect = document.getElementById("basis-select");
+      const batchInput = document.getElementById("batch-count");
+      const acRange = document.getElementById("ac-ratio");
+      const acLabel = document.getElementById("ac-ratio-label");
+      const grHint = document.getElementById("gr-ratio-hint");
+      const gdlTbody = document.getElementById("gdl-tbody");
+      const clTbody = document.getElementById("cl-tbody");
+      const sumSolidEl = document.getElementById("sum-total-solid");
+      const sumCathodesEl = document.getElementById("sum-cathodes");
+      const sumIpaEl = document.getElementById("sum-ipa");
+      const sumVesselEl = document.getElementById("sum-vessel");
+      const resetCalcBtn = document.getElementById("btn-reset-calc");
+      const printBtn = document.getElementById("btn-print-sheet");
+
+      function fmtId(num, decimals) {
+        return num.toFixed(decimals).replace(".", ",");
+      }
+
+      function renderRow(name, fracPct, massG, role, isTotal) {
+        const cls = isTotal ? ' class="total-row"' : "";
+        return (
+          "<tr" + cls + ">" +
+          "<td>" + name + "</td>" +
+          "<td class="num">" + fmtId(fracPct, 1) + "%</td>" +
+          "<td class="num">" + fmtId(massG, 3) + "</td>" +
+          "<td class="num">" + fmtId(massG * 1000, 0) + "</td>" +
+          "<td>" + role + "</td>" +
+          "</tr>"
+        );
+      }
+
+      function recommendVessel(ipaMl) {
+        if (ipaMl <= 10) return "Vial kaca 20 mL";
+        if (ipaMl <= 22) return "Gelas kimia 25 sampai 50 mL";
+        if (ipaMl <= 45) return "Gelas kimia 100 mL";
+        return "Gelas kimia 150 sampai 250 mL";
+      }
+
+      function updateCalc() {
+        const cfg = BASIS[basisSelect.value] || BASIS.v3;
+        let batches = parseInt(batchInput.value, 10);
+        if (isNaN(batches) || batches < 1) batches = 1;
+        if (batches > 10) batches = 10;
+
+        const acPct = parseInt(acRange.value, 10);
+        const grPct = 100 - acPct;
+        const acFrac = acPct / 100;
+        const grFrac = grPct / 100;
+
+        acLabel.textContent = acPct + "%";
+        grHint.textContent = "Sisa porsi Grafit: " + grPct + "% (berlaku untuk GDL dan CL)";
+
+        const gdlTot = cfg.gdlTotal * batches;
+        const gdlC = gdlTot * cfg.gdlCarbonFrac;
+        const gdlAc = gdlC * acFrac;
+        const gdlGr = gdlC * grFrac;
+        const gdlPtfe = gdlTot * cfg.gdlPtfeFrac;
+        const gdlIpa = cfg.gdlIpaMl * batches;
+
+        gdlTbody.innerHTML =
+          renderRow("Karbon aktif", cfg.gdlCarbonFrac * acPct, gdlAc, "Luas permukaan dan porositas difusi oksigen", false) +
+          renderRow("Grafit", cfg.gdlCarbonFrac * grPct, gdlGr, "Konduktivitas listrik lapisan difusi", false) +
+          renderRow("Serbuk PTFE", cfg.gdlPtfeFrac * 100, gdlPtfe, "Pengikat dan sifat hidrofobik penahan bocor KOH", false) +
+          renderRow("Total GDL kering", 100, gdlTot, "Media dispersi IPA: " + fmtId(gdlIpa, 1) + " mL", true);
+
+        const clTot = cfg.clTotal * batches;
+        const clC = clTot * cfg.clCarbonFrac;
+        const clAc = clC * acFrac;
+        const clGr = clC * grFrac;
+        const clCat = clTot * cfg.clCatFrac;
+        const clPtfe = clTot * cfg.clPtfeFrac;
+        const clIpa = cfg.clIpaMl * batches;
+
+        clTbody.innerHTML =
+          renderRow("Karbon aktif", cfg.clCarbonFrac * acPct, clAc, "Penyangga berpori dan antarmuka tiga fasa", false) +
+          renderRow("Grafit", cfg.clCarbonFrac * grPct, clGr, "Jalur transfer elektron di sekitar MnO₂", false) +
+          renderRow("Katalis MnO₂", cfg.clCatFrac * 100, clCat, "Katalis reaksi reduksi oksigen (ORR)", false) +
+          renderRow("Serbuk PTFE", cfg.clPtfeFrac * 100, clPtfe, "Pengikat mekanis dan pengatur hidrofobisitas", false) +
+          renderRow("Total CL kering", 100, clTot, "Media dispersi IPA: " + fmtId(clIpa, 1) + " mL", true);
+
+        const totalSolid = gdlTot + clTot;
+        const estUnits = totalSolid / 0.480;
+        const practicalMin = Math.max(1, Math.floor(estUnits * 0.7));
+
+        sumSolidEl.textContent = fmtId(totalSolid, 3) + " g";
+        sumCathodesEl.textContent = "~" + fmtId(estUnits, 1) + " unit (~" + practicalMin + " praktis)";
+        sumIpaEl.textContent = fmtId(gdlIpa, 1) + " mL / " + fmtId(clIpa, 1) + " mL";
+        sumVesselEl.textContent = recommendVessel(Math.max(gdlIpa, clIpa));
+      }
+
+      basisSelect.addEventListener("change", updateCalc);
+      batchInput.addEventListener("input", updateCalc);
+      acRange.addEventListener("input", updateCalc);
+
+      resetCalcBtn.addEventListener("click", function () {
+        basisSelect.value = "v3";
+        batchInput.value = "1";
+        acRange.value = "70";
+        updateCalc();
+      });
+
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+
+      // Checklist persistence
+      const STORAGE_KEY = "zincair_cathode_v3_checks";
+      const checkboxes = Array.from(document.querySelectorAll('#lab-checklist input[type="checkbox"]'));
+      const progressText = document.getElementById("check-progress-text");
+      const progressFill = document.getElementById("progress-bar-fill");
+      const progressBar = document.querySelector(".progress-bar-wrap");
+      const resetChecksBtn = document.getElementById("btn-reset-checks");
+
+      function loadChecks() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          checkboxes.forEach(function (cb) {
+            cb.checked = Boolean(saved[cb.dataset.step]);
+          });
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function saveAndRenderChecks() {
+        const state = {};
+        let done = 0;
+        checkboxes.forEach(function (cb) {
+          state[cb.dataset.step] = cb.checked;
+          if (cb.checked) done += 1;
+        });
+        const total = checkboxes.length;
+        const pct = Math.round((done / total) * 100);
+        progressText.textContent = done + " / " + total + " selesai";
+        progressFill.style.width = pct + "%";
+        progressBar.setAttribute("aria-valuenow", String(pct));
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener("change", saveAndRenderChecks);
+      });
+
+      resetChecksBtn.addEventListener("click", function () {
+        checkboxes.forEach(function (cb) {
+          cb.checked = false;
+        });
+        saveAndRenderChecks();
+      });
+
+      updateCalc();
+      loadChecks();
+      saveAndRenderChecks();
+    })();
+  </script>
+</body>
+</html>

@@ -1,1034 +1,1578 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Buku Resep Katoda Udara Zinc-Air (4 × 4 cm²) v3</title>
-  <style>
-    :root {
-      --bg: #F6F5F0;
-      --surface: #FFFFFF;
-      --surface-muted: #EFECE3;
-      --ink: #1A1D1B;
-      --ink-secondary: #4A4F4B;
-      --border: #CFCBC0;
-      --accent: #1D5B4C;
-      --accent-hover: #144237;
-      --accent-soft: #E6F0EC;
-      --warn-bg: #FFF7ED;
-      --warn-ink: #7C2D12;
-      --warn-border: #C2410C;
-      --info-bg: #EFF6FF;
-      --info-ink: #1E3A5F;
-      --info-border: #2563EB;
-      --radius-sm: 4px;
-      --radius-md: 8px;
-      --focus-ring: #1D5B4C;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background-color: var(--bg);
-      color: var(--ink);
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a[href], button, summary, select, input[type="range"], input[type="checkbox"], input[type="radio"], label[for] {
-      cursor: pointer;
-    }
-
-    button:disabled, input:disabled, select:disabled {
-      cursor: not-allowed;
-      opacity: 0.6;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 2px;
-    }
-
-    .skip-link {
-      position: absolute;
-      top: -100%;
-      left: 16px;
-      background: var(--accent);
-      color: #FFFFFF;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      z-index: 100;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .skip-link:focus {
-      top: 12px;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header */
-    .site-header {
-      border-bottom: 2px solid var(--ink);
-      background: var(--surface);
-      padding: 28px 0 20px;
-    }
-
-    .doc-meta {
-      font-size: 0.875rem;
-      color: var(--ink-secondary);
-      margin: 0 0 8px;
-      letter-spacing: 0.02em;
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.65rem, 3.5vw, 2.25rem);
-      line-height: 1.2;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .lead {
-      margin: 0;
-      max-width: 72ch;
-      color: var(--ink-secondary);
-      font-size: 1.02rem;
-    }
-
-    /* Navigation */
-    .toc-nav {
-      background: var(--surface-muted);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .toc-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .toc-list a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 8px 14px;
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      border-bottom: 3px solid transparent;
-    }
-
-    .toc-list a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    .toc-list a:active {
-      background: var(--accent-soft);
-    }
-
-    /* Main Content */
-    main {
-      padding: 32px 0 48px;
-    }
-
-    section {
-      margin-bottom: 44px;
-      scroll-margin-top: 64px;
-    }
-
-    h2 {
-      font-size: 1.35rem;
-      line-height: 1.3;
-      margin: 0 0 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-      color: var(--ink);
-    }
-
-    h3 {
-      font-size: 1.08rem;
-      margin: 22px 0 8px;
-      color: var(--ink);
-    }
-
-    p {
-      margin: 0 0 14px;
-      max-width: 74ch;
-    }
-
-    .num {
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    /* Summary Strip */
-    .spec-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin: 20px 0 0;
-    }
-
-    .spec-item {
-      border-top: 2px solid var(--accent);
-      padding-top: 8px;
-    }
-
-    .spec-label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
-      margin-bottom: 2px;
-    }
-
-    .spec-value {
-      font-size: 1.05rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Calculator Panel */
-    .calc-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      margin-top: 14px;
-    }
-
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
-    }
-
-    .control-group label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .control-hint {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--ink-secondary);
-      margin-top: 4px;
-    }
-
-    select, input[type="number"] {
-      width: 100%;
-      min-height: 44px;
-      padding: 8px 10px;
-      border: 1px solid var(--ink-secondary);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.96rem;
-      font-family: inherit;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      min-height: 36px;
-      accent-color: var(--accent);
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-top: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 8px 16px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #FFFFFF;
-      font-size: 0.92rem;
-      font-weight: 600;
-      font-family: inherit;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--ink-secondary);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-muted);
-    }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      margin: 14px 0;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.94rem;
-      text-align: left;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    thead th {
-      background: var(--surface-muted);
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.88rem;
-      border-bottom: 2px solid var(--ink);
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .total-row td {
-      background: var(--accent-soft);
-      font-weight: 700;
-    }
-
-    /* Callouts */
-    .callout {
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
-      margin: 16px 0;
-      border: 1px solid transparent;
-      border-left-width: 4px;
-    }
-
-    .callout-warn {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-      border-color: var(--warn-border);
-    }
-
-    .callout-info {
-      background: var(--info-bg);
-      color: var(--info-ink);
-      border-color: var(--info-border);
-    }
-
-    .callout strong {
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    /* Ordered Steps */
-    .step-list {
-      margin: 12px 0;
-      padding-left: 22px;
-    }
-
-    .step-list li {
-      margin-bottom: 10px;
-      max-width: 72ch;
-    }
-
-    /* Checklist */
-    .checklist-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .progress-bar-wrap {
-      width: 100%;
-      height: 10px;
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      transition: width 0.2s ease;
-    }
-
-    .checklist {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-    }
-
-    .checklist li {
-      border-bottom: 1px solid var(--border);
-    }
-
-    .checklist li:last-child {
-      border-bottom: none;
-    }
-
-    .check-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 14px;
-      min-height: 44px;
-    }
-
-    .check-label:hover {
-      background: var(--surface-muted);
-    }
-
-    .check-label input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      margin-top: 2px;
-      flex-shrink: 0;
-      accent-color: var(--accent);
-    }
-
-    .check-label input[type="checkbox"]:checked + span {
-      text-decoration: line-through;
-      color: var(--ink-secondary);
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 20px 0 36px;
-      font-size: 0.875rem;
-      color: var(--ink-secondary);
-    }
-
-    /* Output readout */
-    .calc-summary {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .calc-stat {
-      background: var(--surface-muted);
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-    }
-
-    .calc-stat .label {
-      font-size: 0.82rem;
-      color: var(--ink-secondary);
-      display: block;
-    }
-
-    .calc-stat .value {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      *, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .container {
-        padding: 0 14px;
-      }
-      .calc-panel {
-        padding: 14px;
-      }
-      .toc-list a {
-        padding: 8px 10px;
-        font-size: 0.86rem;
-      }
-    }
-
-    @media print {
-      .toc-nav, .btn-row, #btn-reset-checks {
-        display: none;
-      }
-      body {
-        background: #FFFFFF;
-      }
-      .calc-panel, .table-wrap, .checklist {
-        border-color: #666666;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buku Resep Lab v3 — Baterai Zinc-Air Dasar (PTFE Powder, AC:Grafit 70:30 &amp; Opsi Rolling Pin)</title>
+
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --surface-2: #f0f4f8;
+    --border: #d8e1eb;
+    --text: #1a2433;
+    --muted: #55657a;
+    --primary: #0f4c81;
+    --primary-bg: #e8f2fc;
+    --accent: #0d7a72;
+    --accent-bg: #e3f6f4;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --radius: 13px;
+    --shadow: 0 4px 16px rgba(15, 35, 65, 0.06);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0e1621;
+    --surface: #16202e;
+    --surface-2: #1d2a3d;
+    --border: #2c3e56;
+    --text: #e6eef7;
+    --muted: #98abc2;
+    --primary: #52a8ff;
+    --primary-bg: #152d47;
+    --accent: #2dd4bf;
+    --accent-bg: #123336;
+    --warn: #fbbf24;
+    --warn-bg: #3a2a0b;
+    --danger: #f87171;
+    --danger-bg: #3d1515;
+    --ok: #4ade80;
+    --ok-bg: #123320;
+    --shadow: 0 4px 20px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+    padding-bottom: 70px;
+  }
+
+  /* Sticky Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .topbar-nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .topbar-nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 12.8px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    transition: 0.15s;
+  }
+  .topbar-nav a:hover { background: var(--primary-bg); color: var(--primary); }
+
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .progress-bar {
+    width: 110px;
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.25s ease;
+  }
+
+  .btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { opacity: 0.92; color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-accent:hover { opacity: 0.92; color: #fff; }
+
+  /* Main wrapper */
+  .container {
+    max-width: 1060px;
+    margin: 22px auto 0;
+    padding: 0 18px;
+  }
+
+  /* Hero Recipe Card */
+  .hero {
+    background: linear-gradient(135deg, #0b355c 0%, #0d626b 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 26px 30px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .hero .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .hero h1 { font-size: 24px; line-height: 1.25; margin-bottom: 6px; }
+  .hero p { font-size: 14.2px; opacity: 0.92; max-width: 820px; }
+  .recipe-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 9px;
+    padding: 9px 12px;
+  }
+  .stat-pill .lbl { font-size: 10.8px; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat-pill .val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+
+  /* Section Card */
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .sec-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-bg);
+    flex-wrap: wrap;
+  }
+  .sec-badge {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sec-title h2 { font-size: 18.5px; }
+  .sec-title .sub { font-size: 12.2px; color: var(--muted); margin-left: auto; }
+
+  /* Source citation badge */
+  .src-tag {
+    display: inline-block;
+    font-size: 11.8px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-bg);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-left: 4px;
+    text-decoration: none;
+    vertical-align: middle;
+  }
+  .src-tag:hover { background: var(--primary); color: #fff; }
+  .src-bar {
+    font-size: 12.8px;
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    margin-bottom: 13px;
+  }
+  .src-bar a { color: var(--primary); font-weight: 700; text-decoration: none; }
+  .src-bar a:hover { text-decoration: underline; }
+
+  h3 { font-size: 15.5px; color: var(--primary); margin: 16px 0 8px; }
+
+  /* Callouts */
+  .note {
+    padding: 12px 15px;
+    border-radius: 9px;
+    border-left: 4px solid var(--primary);
+    background: var(--primary-bg);
+    margin: 12px 0;
+    font-size: 13.8px;
+  }
+  .note.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+  .note.danger { border-left-color: var(--danger); background: var(--danger-bg); }
+  .note.ok { border-left-color: var(--ok); background: var(--ok-bg); }
+  .note.accent { border-left-color: var(--accent); background: var(--accent-bg); }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin: 10px 0 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.4px; }
+  thead th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 9px 11px;
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 8px 11px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: var(--surface-2); }
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* Recipe Step Cards */
+  .step-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    transition: 0.15s;
+  }
+  .step-card.done {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    opacity: 0.85;
+  }
+  .step-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+  .step-check {
+    width: 20px; height: 20px;
+    margin-top: 2px;
+    accent-color: var(--ok);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .step-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .step-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 8px 31px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.8px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 6px;
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+  .chip.temp { background: var(--danger-bg); color: var(--danger); }
+  .chip.time { background: var(--warn-bg); color: var(--warn); }
+  .chip.spec { background: var(--accent-bg); color: var(--accent); }
+
+  .step-body {
+    margin-left: 31px;
+    font-size: 14px;
+  }
+  .step-body ul { margin: 5px 0 8px 18px; }
+  .step-body li { margin-bottom: 4px; }
+
+  .cue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .cue-box {
+    padding: 8px 11px;
+    border-radius: 7px;
+    font-size: 12.8px;
+  }
+  .cue-ok { background: var(--ok-bg); border: 1px solid var(--ok); }
+  .cue-bad { background: var(--danger-bg); border: 1px solid var(--danger); }
+
+  /* 3D Viewer & 2D Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .viewer-layout {
+    display: grid;
+    grid-template-columns: 1fr 305px;
+    gap: 14px;
+    align-items: start;
+  }
+  .canvas-box {
+    position: relative;
+    background: radial-gradient(circle at 35% 30%, #1b2c44 0%, #0c1420 100%);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  #cell3d { width: 100%; height: 475px; display: block; cursor: grab; }
+  #cell3d:active { cursor: grabbing; }
+  .canvas-hint {
+    position: absolute;
+    bottom: 10px; left: 10px;
+    background: rgba(0,0,0,0.62);
+    color: #e2e8f0;
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .controls {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .slider-grp label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.2px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .slider-grp input[type="range"] { width: 100%; accent-color: var(--primary); }
+  .slider-grp.highlight-ctrl {
+    background: var(--accent-bg);
+    border: 1px solid var(--accent);
+    padding: 9px 10px;
+    border-radius: 8px;
+  }
+  .layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 215px;
+    overflow-y: auto;
+  }
+  .layer-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  .layer-item.sel { border-color: var(--primary); background: var(--primary-bg); font-weight: 700; }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.2); }
+
+  .svg-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .svg-box svg { max-width: 100%; height: auto; }
+
+  /* Stopwatch + Calculator */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .tool-widget {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .timer-display {
+    font-size: 32px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary);
+    margin: 6px 0 10px;
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    margin: 8px 0;
+  }
+  .calc-grid label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .calc-grid input {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13.5px;
+  }
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .res-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 10px;
+  }
+  .res-box .l { font-size: 11px; color: var(--muted); }
+  .res-box .v { font-size: 15.5px; font-weight: 800; color: var(--primary); }
+
+  td.ed { background: rgba(15, 76, 129, 0.04); cursor: text; min-width: 68px; }
+  td.ed:focus { outline: 2px solid var(--primary); background: var(--surface); }
+
+  /* IEEE Ref */
+  ol.ieee { list-style: none; padding-left: 0; margin: 0; }
+  ol.ieee li {
+    position: relative;
+    padding-left: 36px;
+    margin-bottom: 8px;
+    font-size: 13.4px;
+    text-align: justify;
+  }
+  ol.ieee li .idx {
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  @media (max-width: 880px) {
+    .viewer-layout { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .topbar, .no-print { display: none !important; }
+    body { background: #fff; color: #000; }
+    section.card { box-shadow: none; break-inside: avoid-page; }
+    .tab-panel { display: block !important; margin-bottom: 12px; }
+  }
+</style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Loncat ke isi utama</a>
 
-  <header class="site-header">
-    <div class="container">
-      <p class="doc-meta">Revisi v3 · Katoda Udara Zinc-Air · Karbon Aktif + Grafit (70:30) · Metode Rolling Pin</p>
-      <h1>Buku Resep Katoda Udara Zinc-Air (4 × 4 cm²)</h1>
-      <p class="lead">Panduan praktis di meja lab untuk membuat lapisan difusi gas (GDL) dan lapisan katalis (CL) memakai campuran karbon aktif dan grafit sebagai pengganti carbon black, dilengkapi penggilasan manual (rolling pin) sebagai pengganti mechanical press.</p>
+<!-- TOP NAVIGATION & LAB PROGRESS -->
+<div class="topbar no-print">
+  <div class="topbar-nav">
+    <a href="#bahan">1. Bahan</a>
+    <a href="#alat">2. Spek Alat</a>
+    <a href="#desain">3. Desain &amp; Laser-Cut (3 mm)</a>
+    <a href="#katoda">4. Resep Katoda</a>
+    <a href="#rakit">5. Rakit &amp; Tutup Atas</a>
+    <a href="#uji">6. Uji Performa</a>
+    <a href="#pustaka">8. Pustaka</a>
+  </div>
+  <div style="display:flex; align-items:center; gap:8px;">
+    <div class="progress-wrap">
+      <span id="progText">0% Selesai</span>
+      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+    </div>
+    <button class="btn" onclick="toggleTheme()">Gelap/Terang</button>
+    <button class="btn btn-primary" onclick="window.print()">Cetak PDF</button>
+  </div>
+</div>
 
-      <div class="spec-strip" role="region" aria-label="Parameter target katoda">
-        <div class="spec-item">
-          <span class="spec-label">Ukuran katoda (1 unit)</span>
-          <span class="spec-value">4 × 4 cm (16 cm²)</span>
-        </div>
-        <div class="spec-item">
-          <span class="spec-label">Target beban kering</span>
-          <span class="spec-value">30 ± 6 mg/cm² (480 mg)</span>
-        </div>
-        <div class="spec-item">
-          <span class="spec-label">Rasio karbon GDL &amp; CL</span>
-          <span class="spec-value">70% Karbon Aktif : 30% Grafit</span>
-        </div>
-        <div class="spec-item">
-          <span class="spec-label">Tebal sasaran lapisan</span>
-          <span class="spec-value">GDL ~0,25 mm · CL ~0,20 mm</span>
-        </div>
-      </div>
+<div class="container">
+
+  <!-- HERO RECIPE HEADER -->
+  <header class="hero">
+    <span class="kicker">Lab Cookbook v3 • AC:Grafit 70:30 • Opsi Rolling Pin • Akrilik 3 mm</span>
+    <h1>Buku Resep: Baterai Primer Zinc-Air Dasar (Serbuk PTFE + Anoda Cabut-Pasang Bertutup Gasket)</h1>
+    <p>Revisi siap produksi untuk lab &amp; tim laser-cut: seluruh pelat akrilik diseragamkan menjadi <b>3 mm</b>, ditambah <b>Gasket Sekat Tengah (1,5 mm)</b> antara ruang Zn dan baffle, <b>Tutup Atas + Gasket Wiper (2 mm)</b> untuk mencegah kebocoran KOH 6 M, serta sitasi rujukan di setiap bagian.</p>
+    <div class="recipe-stats">
+      <div class="stat-pill"><div class="lbl">Akrilik Seragam</div><div class="val">Semua Pelat 3 mm (5 Part)</div></div>
+      <div class="stat-pill"><div class="lbl">Sistem Anti-Bocor</div><div class="val">3 Gasket Utama + 1 Gasket Tutup</div></div>
+      <div class="stat-pill"><div class="lbl">Resep Katoda (AC:Grafit 70:30)</div><div class="val">GDL 70:30 | CL 30:50:20 (%b)</div></div>
+      <div class="stat-pill"><div class="lbl">Elektrolit &amp; Anoda</div><div class="val">6 M KOH + 0,3 M ZnO | Zn T-Tab</div></div>
     </div>
   </header>
 
-  <nav class="toc-nav" aria-label="Navigasi bagian">
-    <div class="container">
-      <ul class="toc-list">
-        <li><a href="#kalkulator">Kalkulator Resep</a></li>
-        <li><a href="#sonikasi">Sonikasi 9 mL</a></li>
-        <li><a href="#penguapan">Penguapan IPA</a></li>
-        <li><a href="#rolling-pin">Laminasi Rolling Pin</a></li>
-        <li><a href="#checklist">Checklist Lab</a></li>
-      </ul>
+  <!-- SECTION 1: BAHAN (INGREDIENTS) -->
+  <section class="card" id="bahan">
+    <div class="sec-title">
+      <span class="sec-badge">1</span>
+      <h2>Takaran Bahan (Ingredients) — 1 Resep Dasar</h2>
+      <span class="sub">Rujukan: <a class="src-tag" href="#ref-1">[1]</a><a class="src-tag" href="#ref-2">[2]</a><a class="src-tag" href="#ref-4">[4]</a><a class="src-tag" href="#ref-5">[5]</a><a class="src-tag" href="#ref-7">[7]</a><a class="src-tag" href="#ref-8">[8]</a></span>
     </div>
-  </nav>
+    <div class="src-bar">
+      <b>Sumber Formulasi:</b> Rasio GDL 70:30 dari paten lapisan mikropori <a href="#ref-5">[5]</a>; rasio basis CL 30:50:20 dan katalis MnO<sub>2</sub>/karbon mengacu studi Li <i>et al.</i> <a href="#ref-4">[4]</a>; jaring SS 304 dari <a href="#ref-6">[6]</a>, <a href="#ref-7">[7]</a>; elektrolit 6 M KOH + 0,3 M ZnO dan anoda Zn murni dari <a href="#ref-1">[1]</a>, <a href="#ref-2">[2]</a>, <a href="#ref-8">[8]</a>.
+    </div>
 
-  <main id="main-content" class="container">
-    <section id="kalkulator">
-      <h2>1. Kalkulator &amp; Tabel Formulasi (GDL dan CL)</h2>
-      <p>Satu batch resep sengaja dibuat berlebih sekitar 4 sampai 5 kali lipat dari target 1 katoda (0,480 g) karena sebagian adonan akan menempel di dinding wadah, spatula, dan alas gilas. Setelah digilas ke tebal sasaran, potong ukuran 4 × 4 cm dan pakai sisa adonannya untuk membuat 2 sampai 3 katoda cadangan.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Cek</th><th>Komponen</th><th>Bahan &amp; Spesifikasi</th><th>Takaran Eksak</th><th>Keterangan Praktis</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="checkbox" class="step-check" onchange="updateProgress()"></td>
+            <td><b>GDL (Sisi Udara)</b><br><small>70 : 30 %b</small></td>
+            <td><b>Karbon Aktif</b> + <b>Grafit</b> (rasio <b>70 : 30</b>, lolos 200 mesh &le; 75 &mu;m) + <b>Serbuk PTFE 100%</b> (1–10 &mu;m) + Isopropanol (IPA) 99%</td>
+            <td><b>0,490 g</b> Karbon Aktif<br><b>0,210 g</b> Grafit<br><b>0,300 g</b> Serbuk PTFE<br><b>9 mL</b> IPA 99%</td>
+            <td>Total kering 1,000 g &rarr; digilas tebal 0,25 mm, dipotong 2 lembar @ 40&times;40 mm (1 pakai + 1 cadangan).</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="step-check" onchange="updateProgress()"></td>
+            <td><b>CL (Sisi Elektrolit)</b><br><small>30 : 50 : 20 %b</small></td>
+            <td>Serbuk MnO<sub>2</sub> (&alpha;-MnO<sub>2</sub> / EMD / teknis lolos 325 mesh &lt; 45 &mu;m) + <b>Karbon Aktif</b> &amp; <b>Grafit</b> (rasio <b>70 : 30</b>) + <b>Serbuk PTFE 100%</b> + IPA 99%</td>
+            <td><b>0,300 g</b> MnO<sub>2</sub><br><b>0,350 g</b> Karbon Aktif<br><b>0,150 g</b> Grafit<br><b>0,200 g</b> Serbuk PTFE<br><b>8 mL</b> IPA 99%</td>
+            <td>Total kering 1,000 g &rarr; digilas tebal 0,20 mm, dipotong 2 lembar @ 40&times;40 mm.</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="step-check" onchange="updateProgress()"></td>
+            <td><b>Penyangga Katoda</b></td>
+            <td>Jaring Stainless Steel <b>SS 304 / 316</b>, 60–100 mesh (diameter kawat 0,1–0,2 mm)</td>
+            <td><b>2 potong</b><br>40&times;40 mm + tab 10&times;30 mm</td>
+            <td>Hindari SS 201, kawat galvanis, atau tembaga (korosi di KOH).</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="step-check" onchange="updateProgress()"></td>
+            <td><b>Elektrolit Basa</b><br><small>6 M KOH + 0,3 M ZnO</small></td>
+            <td>Serpihan KOH kadar 90% + Serbuk ZnO (p.a. / farmasi) + Akuades</td>
+            <td><b>37,4 g</b> KOH 90%<br><b>2,44 g</b> ZnO<br>Akuades s/d <b>100 mL</b></td>
+            <td>1 kali isi sel hanya butuh &plusmn; 2–3 mL. Sisanya simpan rapat di botol HDPE.</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="step-check" onchange="updateProgress()"></td>
+            <td><b>Anoda Cabut-Pasang</b><br><small>(Bentuk T-Tab)</small></td>
+            <td>Plat Seng (Zn) murni &ge; 99,9%, tebal <b>0,8–1,0 mm</b> (hindari anoda korban kapal)</td>
+            <td><b>2–3 potong</b><br>Badan 30&times;42 mm + Tab 10&times;20 mm</td>
+            <td>Dipotong bertingkat (T-Tab) agar tab 10 mm menembus ketat celah gasket tutup atas (lihat Bab 3).</td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" class="step-check" onchange="updateProgress()"></td>
+            <td><b>Separator, Gasket &amp; K3</b></td>
+            <td>Kertas saring kualitatif / Whatman GF/A + Lembar Karet Silikon/EPDM (<b>1,5 mm</b> &amp; <b>2 mm</b>) + Asam Sitrat/Cuka 5%</td>
+            <td>Separator 2 lbr (35&times;35 mm)<br>Gasket 4 pcs (lihat Bab 3)<br>250 mL penetral basa</td>
+            <td>Silikon/EPDM tahan KOH 6 M. Asam sitrat 5% wajib tersedia di meja.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-      <div class="calc-panel">
-        <div class="controls-grid">
-          <div class="control-group">
-            <label for="basis-select">Basis batch resep</label>
-            <select id="basis-select">
-              <option value="v3">Buku Resep v3 (1,000 g GDL + 1,000 g CL)</option>
-              <option value="modul">Modul Praktikum (1,500 g GDL + 1,000 g CL)</option>
-            </select>
-            <span class="control-hint">Pilih sesuai dokumen acuan praktikum atau eksperimen.</span>
-          </div>
+  <!-- SECTION 2: SPESIFIKASI ALAT -->
+  <section class="card" id="alat">
+    <div class="sec-title">
+      <span class="sec-badge">2</span>
+      <h2>Daftar Alat &amp; Spesifikasi Kondisi Operasi</h2>
+      <span class="sub">Rujukan: <a class="src-tag" href="#ref-3">[3]</a><a class="src-tag" href="#ref-4">[4]</a><a class="src-tag" href="#ref-6">[6]</a><a class="src-tag" href="#ref-8">[8]</a><a class="src-tag" href="#ref-9">[9]</a></span>
+    </div>
+    <div class="src-bar">
+      <b>Sumber Parameter Operasi:</b> Tekanan pres 15 MPa (1 menit) mengacu skala laboratorium dari paten US Navy (20,7 MPa, 1 mnt) <a href="#ref-8">[8]</a>; <i>sintering</i> 340–350 °C (30 mnt, &lt; 380 °C) dari tesis NTHU <a href="#ref-6">[6]</a> dan datasheet Chemours PTFE <a href="#ref-9">[9]</a>; pengujian polarisasi/discharge dari Li <i>et al.</i> <a href="#ref-4">[4]</a>.
+    </div>
 
-          <div class="control-group">
-            <label for="batch-count">Jumlah batch</label>
-            <input type="number" id="batch-count" min="1" max="10" step="1" value="1">
-            <span class="control-hint">Rentang 1 sampai 10 batch.</span>
-          </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Alat</th><th>Spesifikasi Wajib</th><th>Setting Operasi di Resep Ini</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Neraca Analitik</b></td><td>Ketelitian <b>0,1 mg</b> (0,0001 g)</td><td>Timbang serbuk PTFE, MnO<sub>2</sub>, karbon, jaring, dan plat Zn (<i>m</i><sub>0</sub> &amp; <i>m</i><sub>f</sub>).</td></tr>
+          <tr><td><b>Ultrasonic Bath (Sonicator)</b></td><td>Frekuensi <b>37–40 kHz</b>, daya 100–200 W + <b>vial kaca 20 mL / tabung 15 mL</b></td><td>Cuci jaring 15 mnt; dispersi adonan 8–9 mL <b>30 mnt</b> di wadah sempit (dijepit klem statif, jangan pakai probe standar). Jaga suhu air <b>&lt; 30–35 °C</b>.</td></tr>
+          <tr><td><b>Mortar &amp; Alu + Ayakan</b></td><td>Agat / porselen; ayakan 200 &amp; 325 mesh</td><td>Gerus kering (<i>dry pre-mix</i>) <b>10–15 menit</b> agar serbuk PTFE terdispersi rata.</td></tr>
+          <tr><td><b>Hot Plate + Water Bath</b></td><td>Suhu terkontrol, di dalam <b>lemari asam</b></td><td>Evaporasi IPA pada suhu air <b>60–70 °C</b> selama 15–25 menit (dilarang api terbuka).</td></tr>
+          <tr><td><b>Roller &amp; Alas Kneading</b></td><td>Rol kaca/baja/akrilik + kertas baking <i>(opsional: pelat kaca / plastik mika / ziplock PE)</i></td><td>Uleni-lipat 6–8 kali (<i>shear-kneading</i>), gilas tebal <b>0,25 mm</b> (GDL) &amp; <b>0,20 mm</b> (CL). Hindari rol kayu &amp; kertas HVS/tisu.</td></tr>
+          <tr><td><b>Pres Hidrolik / Rolling Pin (Alt.)</b></td><td>Pres &ge; 3 ton (pelat &ge; 4&times;4 cm) <b>ATAU</b> <i>rolling pin</i> kaca/baja/akrilik + <i>spacer</i> tipis</td><td>Utama: <b>15 MPa</b> (24 kN / 2,4 ton) tahan 1 mnt. Alternatif manual: gilas silang 0° &amp; 90° dengan beban badan saat adonan masih lembap-plastis.</td></tr>
+          <tr><td><b>Oven Pengering</b></td><td>Rentang 50–150 °C</td><td>Keringkan jaring (80 °C, 10 mnt) &amp; GDE pasca-pres (<b>80 °C, 60 menit</b>).</td></tr>
+          <tr><td><b>Muffle Furnace (Tungku)</b></td><td>Berventilasi / di lemari asam, s/d 400 °C</td><td>Ramp <b>5 °C/mnt</b> &rarr; tahan <b>340–350 °C selama 30 mnt</b>. Batas mati <b>&lt; 380 °C</b>! Dinginkan &lt; 80 °C.</td></tr>
+          <tr><td><b>Mikrometer &amp; Mikropipet</b></td><td>Mikrometer <b>0,01 mm</b>; Mikropipet <b>50 &mu;L</b></td><td>Ukur tebal GDE (5 titik) &amp; uji tetes air hidrofobisitas GDL/CL.</td></tr>
+          <tr><td><b>Alat Potong Gasket</b></td><td>Cutter tajam / pisau bedah + penggaris besi + <i>hollow punch</i> &Oslash; 4,5 mm</td><td>Memotong 4 lembar gasket silikon/EPDM sesuai pola &amp; membuat sayatan <i>slit</i> ketat di tutup atas.</td></tr>
+          <tr><td><b>Rumah Sel Akrilik (PMMA)</b></td><td><b>Semua pelat akrilik 3 mm</b> (laser-cut) + 4 baut M4 nilon (panjang 25–30 mm) + 2 klip binder</td><td>Konfigurasi 10 lapis anti-bocor (termasuk <b>Gasket Sekat Tengah</b> &amp; <b>Tutup Atas Bergasket</b>).</td></tr>
+          <tr><td><b>Beban &amp; Alat Ukur Listrik</b></td><td>DC Electronic Load (CC 0–500 mA) / Reostat 0–50 &Omega; (&ge;25 W) + Multimeter (1 mV)</td><td>Uji OCV (0 mA), Polarisasi bertingkat (8–400 mA), dan Discharge (80 mA konstan).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-          <div class="control-group">
-            <label for="ac-ratio">Porsi Karbon Aktif dalam total karbon: <strong id="ac-ratio-label" class="num">70%</strong></label>
-            <input type="range" id="ac-ratio" min="50" max="90" step="5" value="70">
-            <span class="control-hint" id="gr-ratio-hint">Sisa porsi Grafit: 30% (berlaku untuk GDL dan CL)</span>
-          </div>
+  <!-- SECTION 3: 3D, 2D & LASER CUT BOM -->
+  <section class="card" id="desain">
+    <div class="sec-title">
+      <span class="sec-badge">3</span>
+      <h2>Desain Sel Anti-Bocor, Daftar Laser-Cut (Semua 3 mm) &amp; Potong Gasket</h2>
+      <span class="sub">Rujukan: <a class="src-tag" href="#ref-1">[1]</a><a class="src-tag" href="#ref-8">[8]</a><a class="src-tag" href="#ref-10">[10]</a></span>
+    </div>
+    <div class="src-bar">
+      <b>Sumber Desain Mekanik:</b> Geometri aktif 20&times;20 mm (<i>A</i> = 4 cm²) dan tumpukan planar mengacu modul dasar <a href="#ref-1">[1]</a>, <a href="#ref-8">[8]</a>; konsep slot anoda cabut-pasang dengan celah elektrolit &ge; 2 mm mengadaptasi paten <i>mechanically rechargeable cell</i> <a href="#ref-10">[10]</a>, dimodifikasi dengan <b>Gasket Sekat Tengah (Lapisan 4)</b> dan <b>Tutup Atas + Gasket Wiper</b> agar kedap KOH 6 M.
+    </div>
+
+    <div class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('vis', 'v3d', this)">Model 3D Interaktif (Coba Cabut Tutup + Zn!)</button>
+      <button class="tab-btn" onclick="switchTab('vis', 'v2d', this)">Blueprint 2D &amp; Dimensi Laser-Cut</button>
+      <button class="tab-btn" onclick="switchTab('vis', 'vbom', this)">Tabel Kuantitas Laser-Cut &amp; Panduan Potong Gasket</button>
+    </div>
+
+    <!-- 3D TAB -->
+    <div id="v3d" class="tab-panel active" data-grp="vis">
+      <div class="viewer-layout">
+        <div class="canvas-box">
+          <canvas id="cell3d" width="700" height="475"></canvas>
+          <div class="canvas-hint">Drag untuk putar 3D • Geser slider hijau untuk mengangkat Tutup Atas + Gasket + Plat Zn!</div>
         </div>
-
-        <h3>Resep GDL (Gas Diffusion Layer)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Komponen</th>
-                <th scope="col">Fraksi massa kering</th>
-                <th scope="col">Massa (g)</th>
-                <th scope="col">Massa (mg)</th>
-                <th scope="col">Peran fisis</th>
-              </tr>
-            </thead>
-            <tbody id="gdl-tbody"></tbody>
-          </table>
-        </div>
-
-        <h3>Resep CL (Catalyst Layer)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Komponen</th>
-                <th scope="col">Fraksi massa kering</th>
-                <th scope="col">Massa (g)</th>
-                <th scope="col">Massa (mg)</th>
-                <th scope="col">Peran fisis</th>
-              </tr>
-            </thead>
-            <tbody id="cl-tbody"></tbody>
-          </table>
-        </div>
-
-        <div class="calc-summary" aria-live="polite">
-          <div class="calc-stat">
-            <span class="label">Total padatan kering (GDL + CL)</span>
-            <span class="value" id="sum-total-solid">2,000 g</span>
+        <div class="controls">
+          <div class="slider-grp highlight-ctrl">
+            <label style="color:var(--accent);"><span>Angkat Tutup &amp; Tarik Anoda Zn</span><span id="slideVal">0%</span></label>
+            <input type="range" id="slideSlider" min="0" max="100" value="0">
+            <div style="font-size:11px; color:var(--muted); margin-top:2px;">Tutup akrilik + gasket wiper + plat Zn (T-Tab) terangkat bersamaan. Baut M4 &amp; GDE tetap terkunci!</div>
           </div>
-          <div class="calc-stat">
-            <span class="label">Estimasi jumlah katoda (30 mg/cm²)</span>
-            <span class="value" id="sum-cathodes">~4,2 unit (maks. ~3 praktis)</span>
-          </div>
-          <div class="calc-stat">
-            <span class="label">Volume IPA GDL / CL (resep dasar)</span>
-            <span class="value" id="sum-ipa">9 mL / 8 mL</span>
-          </div>
-          <div class="calc-stat">
-            <span class="label">Saran wadah sonikasi</span>
-            <span class="value" id="sum-vessel">Vial kaca 20 mL</span>
-          </div>
-        </div>
 
-        <div class="btn-row">
-          <button type="button" class="btn btn-secondary" id="btn-reset-calc">Kembalikan ke standar (70:30, 1 batch)</button>
-          <button type="button" class="btn" id="btn-print-sheet">Cetak / Simpan PDF</button>
+          <div class="slider-grp">
+            <label><span>Bedah 10 Lapisan (Explode View)</span><span id="expVal">45%</span></label>
+            <input type="range" id="expSlider" min="0" max="100" value="45">
+          </div>
+
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button class="btn" onclick="preset3D(-0.55, 0.30, 0, 0)">Terakit Rapat</button>
+            <button class="btn btn-accent" onclick="preset3D(-0.55, 0.30, 0, 95)">Cabut Zn!</button>
+            <button class="btn" onclick="preset3D(-0.62, 0.28, 75, 35)">Bedah Semua</button>
+            <button class="btn" onclick="preset3D(-1.45, 0.12, 70, 50)">Samping</button>
+          </div>
+
+          <div class="layer-list" id="layerList"></div>
+          <div id="layerInfo" style="font-size:11.6px; background:var(--surface); border:1px solid var(--border); padding:7px 9px; border-radius:7px;">
+            <b>Info:</b> Klik lapisan di atas untuk melihat tebal, dimensi &amp; fungsinya.
+          </div>
         </div>
       </div>
+    </div>
 
-      <div class="callout callout-info">
-        <strong>Kenapa rasio 70:30 juga dipakai di CL?</strong>
-        MnO₂ adalah semikonduktor dengan konduktivitas listrik terbatas. Porsi grafit 30% membantu menjaga jalur transfer elektron antar partikel MnO₂, sedangkan karbon aktif 70% mempertahankan luas permukaan dan porositas tempat reaksi reduksi oksigen terjadi.
+    <!-- 2D TAB -->
+    <div id="v2d" class="tab-panel" data-grp="vis">
+      <div class="svg-box">
+        <svg viewBox="0 0 920 460" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+          <defs>
+            <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+            </marker>
+            <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d7a72"/>
+            </marker>
+          </defs>
+          <text x="215" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f4c81">A. Potongan Melintang (Semua Akrilik 3 mm + Tutup Gasket)</text>
+          <text x="680" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0f4c81">B. Gambar Kerja Laser-Cut &amp; Pola Potong (mm)</text>
+
+          <!-- TOP CAP + TOP GASKET (sealing top of U-slot) -->
+          <!-- Top Acrylic Cap 3mm -->
+          <rect x="86" y="76" width="54" height="12" rx="2" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.5"/>
+          <!-- Top Wiper Gasket 2mm -->
+          <rect x="86" y="88" width="54" height="8" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+          <text x="150" y="83" font-size="9.5" font-weight="700" fill="#0369a1">Tutup Akrilik 3mm</text>
+          <text x="150" y="95" font-size="9.5" font-weight="700" fill="#b91c1c">+ Gasket Wiper 2mm</text>
+
+          <!-- 1. Back Acrylic 3mm -->
+          <rect x="74" y="96" width="14" height="215" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+          <!-- 2. Gasket Belakang 1.5mm -->
+          <rect x="88" y="96" width="9" height="215" fill="#475569" stroke="#1e293b"/>
+
+          <!-- 3. U-Frame Acrylic 3mm + KOH + Zn Plate (T-Tab) -->
+          <rect x="97" y="260" width="32" height="51" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+          <rect x="97" y="96" width="32" height="164" fill="#bae6fd" stroke="#0284c7" stroke-dasharray="3,2"/>
+          <!-- Zn Plate body (30x42) + narrow T-tab passing through Top Cap & Gasket -->
+          <rect x="103" y="106" width="10" height="150" fill="#e2e8f0" stroke="#b91c1c" stroke-width="1.8"/>
+          <rect x="105" y="42" width="6" height="64" fill="#e2e8f0" stroke="#b91c1c" stroke-width="1.5"/>
+          <text x="108" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">Tab Zn 10mm (&minus;)</text>
+
+          <!-- 4. NEW! GASKET SEKAT TENGAH 1.5mm (between 3 & 5) -->
+          <rect x="129" y="96" width="9" height="60" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+          <rect x="129" y="251" width="9" height="60" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2"/>
+
+          <!-- 5. Pelat Akrilik Sekat / Baffle 3mm -->
+          <rect x="138" y="96" width="14" height="60" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+          <rect x="138" y="251" width="14" height="60" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+          <rect x="138" y="156" width="14" height="95" fill="#bae6fd" stroke="#0284c7" stroke-dasharray="2,2"/>
+
+          <!-- 6. Separator -->
+          <rect x="152" y="118" width="8" height="172" fill="#fef08a" stroke="#ca8a04" stroke-width="1.2"/>
+
+          <!-- 7. GDE (CL + SS304 + GDL) -->
+          <rect x="160" y="110" width="11" height="188" fill="#78350f" stroke="#451a03"/>
+          <rect x="171" y="110" width="7" height="188" fill="#94a3b8" stroke="#334155"/>
+          <rect x="171" y="70" width="7" height="40" fill="#64748b" stroke="#1e293b"/>
+          <text x="208" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Tab SS (+)</text>
+          <rect x="178" y="110" width="11" height="188" fill="#1e293b" stroke="#0f172a"/>
+
+          <!-- 8. Gasket Depan 1.5mm -->
+          <rect x="189" y="96" width="9" height="60" fill="#475569" stroke="#1e293b"/>
+          <rect x="189" y="251" width="9" height="60" fill="#475569" stroke="#1e293b"/>
+
+          <!-- 9. Front Acrylic 3mm -->
+          <rect x="198" y="96" width="14" height="60" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+          <rect x="198" y="251" width="14" height="60" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+
+          <!-- Bolts -->
+          <rect x="65" y="106" width="156" height="6" rx="2" fill="#f8fafc" stroke="#334155" stroke-dasharray="3,2"/>
+          <rect x="65" y="295" width="156" height="6" rx="2" fill="#f8fafc" stroke="#334155" stroke-dasharray="3,2"/>
+
+          <!-- Air arrows -->
+          <line x1="270" y1="188" x2="205" y2="188" stroke="#0d7a72" stroke-width="2" marker-end="url(#aG)"/>
+          <line x1="270" y1="218" x2="205" y2="218" stroke="#0d7a72" stroke-width="2" marker-end="url(#aG)"/>
+          <text x="278" y="200" font-size="11" font-weight="700" fill="#0d7a72">O₂ Udara</text>
+          <text x="278" y="214" font-size="9.5" fill="#475569">20×20 mm</text>
+
+          <!-- Callouts below cross-section -->
+          <g font-size="10" fill="#1e293b">
+            <text x="35" y="340"><tspan font-weight="700" fill="#b91c1c">BARU (Merah):</tspan> Gasket Sekat Tengah (1,5 mm) di antara Slot Zn &amp; Akrilik Sekat</text>
+            <text x="35" y="357"><tspan font-weight="700" fill="#0369a1">BARU (Atas):</tspan> Tutup Akrilik 3 mm + Gasket Wiper 2 mm (celah slit 10×0,8 mm)</text>
+            <text x="35" y="374"><tspan font-weight="700">Seragam:</tspan> Semua 4 pelat akrilik utama (1, 3, 5, 9) + tutup atas = tebal 3 mm</text>
+            <text x="35" y="391"><tspan font-weight="700">Total Tebal Tumpukan:</tspan> 4×3 mm + 3×1,5 mm + GDE/Sep (~1,5 mm) = ±18 mm</text>
+            <text x="35" y="408"><tspan font-weight="700">Baut M4 Nilon:</tspan> Pakai panjang 25–30 mm (koordinat 8 mm dari tiap tepi)</text>
+          </g>
+
+          <!-- Divider -->
+          <line x1="435" y1="28" x2="435" y2="445" stroke="#cbd5e1" stroke-dasharray="5,5"/>
+
+          <!-- RIGHT: 5 LASER-CUT & CUTTING SHAPES WITH EXACT DIMENSIONS -->
+          <!-- Part A: Back Plate (Solid 60x60) -->
+          <g transform="translate(460, 48)">
+            <text x="55" y="-7" text-anchor="middle" font-size="10" font-weight="700" fill="#0f4c81">P1: Belakang (1×)</text>
+            <rect x="0" y="0" width="110" height="110" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+            <circle cx="15" cy="15" r="4.5" fill="#fff" stroke="#334155"/>
+            <circle cx="95" cy="15" r="4.5" fill="#fff" stroke="#334155"/>
+            <circle cx="15" cy="95" r="4.5" fill="#fff" stroke="#334155"/>
+            <circle cx="95" cy="95" r="4.5" fill="#fff" stroke="#334155"/>
+            <text x="55" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">60 × 60 mm</text>
+            <text x="55" y="68" text-anchor="middle" font-size="8.5" fill="#475569">4× Ø4,5 mm</text>
+            <text x="55" y="80" text-anchor="middle" font-size="8" fill="#475569">(jarak 44×44 mm)</text>
+          </g>
+
+          <!-- Part B: Window Plate (Depan & Sekat, qty 2x) -->
+          <g transform="translate(610, 48)">
+            <text x="55" y="-7" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">P2: Sekat &amp; Depan (2×)</text>
+            <rect x="0" y="0" width="110" height="110" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.8"/>
+            <rect x="36.5" y="36.5" width="37" height="37" fill="#fff" stroke="#0369a1" stroke-width="1.6"/>
+            <circle cx="15" cy="15" r="4.5" fill="#fff" stroke="#0369a1"/>
+            <circle cx="95" cy="15" r="4.5" fill="#fff" stroke="#0369a1"/>
+            <circle cx="15" cy="95" r="4.5" fill="#fff" stroke="#0369a1"/>
+            <circle cx="95" cy="95" r="4.5" fill="#fff" stroke="#0369a1"/>
+            <text x="55" y="53" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0369a1">20×20</text>
+            <text x="55" y="64" text-anchor="middle" font-size="8" fill="#0369a1">mm</text>
+            <text x="55" y="123" text-anchor="middle" font-size="8.5" fill="#475569">Sama utk Gasket G2 &amp; G3</text>
+          </g>
+
+          <!-- Part C: U-Frame Slot (qty 1x) -->
+          <g transform="translate(765, 48)">
+            <text x="55" y="-7" text-anchor="middle" font-size="10" font-weight="700" fill="#0f4c81">P3: U-Frame Slot (1×)</text>
+            <path d="M 0,0 L 25.5,0 L 25.5,82.5 L 84.5,82.5 L 84.5,0 L 110,0 L 110,110 L 0,110 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+            <circle cx="15" cy="15" r="4.5" fill="#fff" stroke="#334155"/>
+            <circle cx="95" cy="15" r="4.5" fill="#fff" stroke="#334155"/>
+            <circle cx="15" cy="95" r="4.5" fill="#fff" stroke="#334155"/>
+            <circle cx="95" cy="95" r="4.5" fill="#fff" stroke="#334155"/>
+            <text x="55" y="38" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b91c1c">Slot 32 mm</text>
+            <text x="55" y="51" text-anchor="middle" font-size="8.5" fill="#475569">Dalam 45 mm</text>
+            <text x="55" y="123" text-anchor="middle" font-size="8.5" fill="#475569">Dinding kiri/kanan 14 mm</text>
+          </g>
+
+          <!-- Row 2: Top Cap, Top Gasket, and T-Tab Zn Plate -->
+          <!-- Part D: Top Cap & Top Gasket -->
+          <g transform="translate(460, 220)">
+            <text x="85" y="-8" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">P4: Tutup Atas (1×) &amp; G4: Gasket Tutup (1×)</text>
+            <!-- Top Acrylic Cap -->
+            <rect x="10" y="6" width="150" height="44" rx="4" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.8"/>
+            <rect x="63" y="24" width="44" height="8" fill="#fff" stroke="#0369a1" stroke-width="1.2"/>
+            <circle cx="140" cy="28" r="2.2" fill="#b91c1c"/>
+            <text x="85" y="64" text-anchor="middle" font-size="8.8" fill="#1e293b">Luar: 42 × 12 mm (Tebal 3 mm)</text>
+            <text x="85" y="77" text-anchor="middle" font-size="8.5" fill="#0369a1">Celah Tab: 11 × 1,5 mm | Lubang H₂: Ø0,5 mm</text>
+
+            <!-- Top Gasket Wiper -->
+            <rect x="10" y="96" width="150" height="44" rx="4" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.8"/>
+            <line x1="65" y1="118" x2="105" y2="118" stroke="#7f1d1d" stroke-width="2.5"/>
+            <circle cx="140" cy="118" r="2" fill="#7f1d1d"/>
+            <text x="85" y="155" text-anchor="middle" font-size="8.8" fill="#7f1d1d" font-weight="700">G4 Gasket Tutup (Silikon 2 mm): 42 × 12 mm</text>
+            <text x="85" y="168" text-anchor="middle" font-size="8.3" fill="#475569">Sayatan Slit 10 × 0,8 mm (menjepit tab Zn 1 mm!)</text>
+          </g>
+
+          <!-- Part E: T-Tab Zn Plate -->
+          <g transform="translate(690, 220)">
+            <text x="85" y="-8" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">Pola Potong Plat Seng (Zn) Bentuk T-Tab</text>
+            <!-- Tab top 10x20mm -->
+            <rect x="70" y="6" width="30" height="45" fill="#e2e8f0" stroke="#b91c1c" stroke-width="1.8"/>
+            <!-- Body 30x42mm -->
+            <rect x="35" y="51" width="100" height="108" fill="#e2e8f0" stroke="#b91c1c" stroke-width="1.8"/>
+            <!-- Dashed line showing gasket level -->
+            <line x1="22" y1="45" x2="148" y2="45" stroke="#0d7a72" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <text x="152" y="48" font-size="8.2" font-weight="700" fill="#0d7a72">Batas Tutup</text>
+            <text x="85" y="32" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b91c1c">10×20 mm</text>
+            <text x="85" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">Badan Terendam</text>
+            <text x="85" y="116" text-anchor="middle" font-size="9" fill="#475569">30 × 42 mm</text>
+            <text x="85" y="174" text-anchor="middle" font-size="8.5" fill="#475569">Total Tinggi: 62 mm | Tebal: 0,8–1,0 mm</text>
+          </g>
+        </svg>
       </div>
-    </section>
+    </div>
 
-    <section id="sonikasi">
-      <h2>2. Teknik Sonikasi untuk Volume Kecil (9 mL IPA)</h2>
-      <p>Parameter sonikasi di resep (<strong>37 sampai 40 kHz, 30 menit, suhu di bawah 35 °C</strong>) ditujukan untuk <strong>bath sonicator</strong> (bak ultrasonik). Air di dalam bak berfungsi sebagai medium penghantar gelombang, sedangkan 9 mL IPA beserta serbuk ditaruh di wadah kaca kecil yang dicelupkan sebagian.</p>
-
+    <!-- BOM & CUTTING GUIDE TAB -->
+    <div id="vbom" class="tab-panel" data-grp="vis">
+      <h3>A. Daftar Order Laser-Cut Akrilik (Semua Seragam Tebal 3 mm)</h3>
+      <p style="font-size:13.2px; color:var(--muted); margin-bottom:8px;">Berikan tabel ini langsung ke tim laser-cut. Cukup beli <b>1 jenis lembaran akrilik bening PMMA 3 mm</b>. Koordinat 4 lubang baut M4 (&Oslash; 4,5 mm) pada semua pelat 60&times;60 mm identik: <b>jarak 8 mm dari tiap sisi tepi</b> (jarak antar-pusat lubang 44&times;44 mm).</p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr>
-              <th scope="col">Wadah</th>
-              <th scope="col">Estimasi diameter dalam</th>
-              <th scope="col">Tinggi 9 mL IPA</th>
-              <th scope="col">Tinggi ~10 mL slurry</th>
-              <th scope="col">Kelayakan untuk bath sonicator</th>
-            </tr>
+            <tr><th>Kode</th><th>Nama Part Akrilik (PMMA 3 mm)</th><th>Dimensi Luar</th><th>Potongan Dalam / Lubang</th><th>Qty / 1 Sel</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Gelas kimia 100 mL</td>
-              <td class="num">~4,6 cm</td>
-              <td class="num">~5,4 mm</td>
-              <td class="num">~6,0 mm</td>
-              <td>Terlalu dangkal, rawan menguap dan menempel di dinding</td>
-            </tr>
-            <tr>
-              <td>Gelas kimia 50 mL</td>
-              <td class="num">~3,9 cm</td>
-              <td class="num">~7,5 mm</td>
-              <td class="num">~8,4 mm</td>
-              <td>Masih tipis, butuh ditutup rapat dan dijepit</td>
-            </tr>
-            <tr>
-              <td>Gelas kimia 25 mL</td>
-              <td class="num">~3,0 cm</td>
-              <td class="num">~12,7 mm</td>
-              <td class="num">~14,1 mm</td>
-              <td>Mulai layak dipakai</td>
-            </tr>
-            <tr>
-              <td><strong>Vial kaca 20 mL (tutup ulir)</strong></td>
-              <td class="num">~2,4 cm</td>
-              <td class="num">~19,9 mm</td>
-              <td class="num">~22,1 mm</td>
-              <td>Paling pas: sempit, kaca tipis, mudah ditutup</td>
-            </tr>
-            <tr>
-              <td>Tabung reaksi 15 mL</td>
-              <td class="num">~2,0 cm</td>
-              <td class="num">~28,6 mm</td>
-              <td class="num">~31,8 mm</td>
-              <td>Sangat nyaman untuk tinggi kolom cairan</td>
-            </tr>
-            <tr>
-              <td>Tabung Falcon PP 15 mL</td>
-              <td class="num">~1,5 cm</td>
-              <td class="num">~50,9 mm</td>
-              <td class="num">~56,6 mm</td>
-              <td>Tinggi cukup, tetapi plastik agak meredam gelombang</td>
+            <tr><td><b>P1</b></td><td>Pelat Belakang (Solid)</td><td>60 &times; 60 mm</td><td>4 lubang baut &Oslash; 4,5 mm (tanpa jendela tengah)</td><td><b>1 pcs</b></td></tr>
+            <tr><td><b>P2</b></td><td>Pelat Sekat Tengah (Baffle) &amp; Pelat Depan (Jendela Udara)</td><td>60 &times; 60 mm</td><td>Jendela tengah <b>20 &times; 20 mm</b> + 4 lubang baut &Oslash; 4,5 mm</td><td><b>2 pcs</b></td></tr>
+            <tr><td><b>P3</b></td><td>Frame U-Slot (Ruang Zn &amp; KOH)</td><td>60 &times; 60 mm</td><td>Potongan slot terbuka di atas: <b>lebar 32 mm &times; dalam 45 mm</b> (sisa dinding kiri/kanan 14 mm, bawah 15 mm) + 4 lubang &Oslash; 4,5 mm</td><td><b>1 pcs</b></td></tr>
+            <tr><td><b>P4</b></td><td>Tutup Atas Slot Anoda</td><td>42 &times; 12 mm</td><td>Celah tab di tengah: <b>11 &times; 1,5 mm</b> + 1 lubang ventilasi mikro H<sub>2</sub> (&Oslash; 0,5–0,8 mm di samping)</td><td><b>1 pcs</b></td></tr>
+            <tr style="background:var(--primary-bg); font-weight:700;">
+              <td colspan="4">Total Potongan Laser-Cut Akrilik 3 mm per 1 Unit Sel (disarankan pesan +1 cadangan untuk P3 &amp; P4)</td>
+              <td><b>5 pcs</b></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <ol class="step-list">
-        <li>Jepit wadah dengan klem statif atau rak tabung agar tidak mengambang, dan gantung beberapa sentimeter di atas pelat transduser dasar bak.</li>
-        <li>Pastikan permukaan air di luar wadah sejajar atau sedikit lebih tinggi dari permukaan suspensi di dalam wadah.</li>
-        <li>Pantau suhu air bak. Bila mendekati 35 °C, tambahkan sedikit es batu atau ganti sebagian air hangat dengan air dingin agar IPA tidak cepat menguap.</li>
-        <li>Bila di lab hanya tersedia gelas kimia 50 sampai 100 mL (atau serbuk karbon aktif terasa sangat menyerap cairan hingga menjadi pasta pekat), tambahkan IPA sementara menjadi 15 sampai 20 mL untuk GDL (12 sampai 18 mL untuk CL). Selama massa kering tidak diubah, komposisi akhir katoda tetap sama karena IPA akan diuapkan seluruhnya.</li>
-      </ol>
-
-      <div class="callout callout-warn">
-        <strong>Jangan memakai probe sonicator standar untuk 9 mL IPA</strong>
-        Probe berdiameter 6 sampai 13 mm butuh kedalaman celup 1 sampai 2 cm. Pada cairan setipis itu, IPA akan memercik membentuk aerosol yang mudah terbakar dan merusak ujung probe. Gunakan probe hanya jika tersedia micro-tip (2 sampai 3 mm) dalam ice bath dengan mode pulse dan daya rendah.
+      <h3>B. Daftar &amp; Detail Pemotongan Gasket Anti-Bocor (Silikon / EPDM)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Kode</th><th>Posisi Gasket</th><th>Tebal &amp; Dimensi</th><th>Potongan Dalam &amp; Cara Memotongnya</th><th>Qty / 1 Sel</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>G1</b></td>
+              <td>Gasket Belakang (antara P1 &amp; P3)</td>
+              <td><b>1,5 mm</b><br>60 &times; 60 mm</td>
+              <td><b>Pejal (tanpa lubang tengah)</b> + 4 lubang baut &Oslash; 4,5 mm. Potong kotak pakai cutter + penggaris besi; lubangi 4 sudut pakai <i>hollow punch</i> (pembolong kulit/kertas) &Oslash; 4,5 mm agar bulat rapi.</td>
+              <td><b>1 pcs</b></td>
+            </tr>
+            <tr style="background:var(--danger-bg);">
+              <td><b>G2 (BARU)</b></td>
+              <td><b>Gasket Sekat Tengah</b> (antara P3 U-Slot &amp; P2 Sekat Baffle)</td>
+              <td><b>1,5 mm</b><br>60 &times; 60 mm</td>
+              <td><b>Jendela tengah 20 &times; 20 mm</b> + 4 lubang &Oslash; 4,5 mm. <b>Cara potong:</b> Jiplak langsung dari pelat akrilik P2 memakai spidol perak/pulpen, potong lurus jendela 20&times;20 mm dengan cutter baru/pisau bedah di atas <i>cutting mat</i> (jangan digunting agar tepi tidak bergelombang dan bebas bocor KOH!).</td>
+              <td><b>1 pcs</b></td>
+            </tr>
+            <tr>
+              <td><b>G3</b></td>
+              <td>Gasket Depan (antara Katoda GDE &amp; P2 Depan)</td>
+              <td><b>1,5 mm</b><br>60 &times; 60 mm</td>
+              <td>Identik dengan G2: <b>Jendela tengah 20 &times; 20 mm</b> + 4 lubang &Oslash; 4,5 mm. Menyekat sekeliling tepi GDE 40&times;40 mm.</td>
+              <td><b>1 pcs</b></td>
+            </tr>
+            <tr style="background:var(--accent-bg);">
+              <td><b>G4 (BARU)</b></td>
+              <td><b>Gasket Tutup Atas (Wiper Seal)</b> — menempel di bawah Tutup P4</td>
+              <td><b>2,0 mm</b><br>42 &times; 12 mm</td>
+              <td><b>Sayatan Slit 10 &times; 0,8 mm</b> (di tengah) + 1 tusukan jarum &Oslash; 0,5 mm sejajar lubang H<sub>2</sub> pada P4. <b>Kunci anti-bocor:</b> Jangan potong lubang lebar! Cukup <b>sayat satu garis lurus 10 mm</b> dengan pisau bedah agar karet silikon 2 mm menjepit erat leher plat Zn 1 mm.</td>
+              <td><b>1 pcs</b></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-    </section>
-
-    <section id="penguapan">
-      <h2>3. Penguapan IPA: Penangas Air vs. Oven Lab</h2>
-      <p>Isopropanol memiliki titik nyala rendah (~12 °C) dan batas ledakan bawah sekitar 2% v/v di udara. Oven pengering lab biasa bukan tipe explosion-proof, sehingga relai atau elemen pemanasnya bisa memicu percikan jika uap IPA menumpuk di ruang tertutup.</p>
-
-      <ol class="step-list">
-        <li><strong>Metode utama (paling aman):</strong> uapkan IPA di atas water bath 60 sampai 70 °C atau hotplate suhu rendah di dalam lemari asam sambil diaduk perlahan. Hentikan begitu campuran berubah dari cair menjadi adonan lembap-plastis (seperti plastisin), bukan kering menjadi serbuk.</li>
-        <li><strong>Bila terpaksa memakai oven (hanya untuk sisa lembap tipis):</strong> pastikan sebagian besar IPA sudah menguap dulu di udara terbuka atau lemari asam. Gunakan wadah gelas kimia borosilikat, cawan petri kaca, atau cawan porselen dalam kondisi <strong>terbuka tanpa tutup</strong>. Atur suhu 60 sampai 70 °C, buka ventilasi atas oven, dan cek setiap 5 sampai 10 menit sambil diaduk di luar oven.</li>
-      </ol>
-    </section>
-
-    <section id="rolling-pin">
-      <h2>4. Kneading &amp; Laminasi dengan Rolling Pin Manual</h2>
-      <p>Mengganti mechanical press dengan rolling pin manual bisa dipakai untuk prototipe skala lab. Kunci utamanya ada pada penggunaan spacer (rel batas ketebalan) dan penggilasan saat adonan masih cukup lembap agar serbuk mengunci rapat ke kawat nickel mesh.</p>
-
-      <h3>Alas kneading (tidak wajib kertas baking)</h3>
-      <p>Bila tidak ada kertas baking berlapis silikon, pakai <strong>pelat kaca bersih + spatula logam</strong> (paling akurat, tidak menyerap IPA, mudah dikerok bersih) atau <strong>plastik mika tebal / kantong ziplock PE</strong>. Hindari kertas HVS, tisu, atau kertas saring biasa karena seratnya akan ikut masuk ke dalam adonan.</p>
-
-      <h3>Protokol penggilasan &amp; laminasi</h3>
-      <ol class="step-list">
-        <li>Gunakan silinder keras yang licin seperti botol kaca, pipa stainless steel, atau rolling pin akrilik. Hindari kayu polos karena berpori dan menyerap IPA.</li>
-        <li>Letakkan rel batas tipis (shim) di sisi kiri dan kanan adonan di atas pelat kaca: sekitar <strong>0,25 mm</strong> untuk lembaran GDL dan <strong>0,20 mm</strong> untuk lembaran CL.</li>
-        <li>Gilas adonan secara bertahap sambil dilipat (kneading) sampai menjadi lembaran homogen tanpa retak tepi, lalu potong seukuran <strong>4 × 4 cm</strong>.</li>
-        <li>Susun lapisan secara berurutan: <strong>GDL → nickel mesh (4 × 4 cm, sudah dicuci) → CL</strong>. Lakukan tahap ini selagi kedua adonan masih lembap-plastis.</li>
-        <li>Gilas susunan tersebut dari tengah ke pinggir dalam dua arah menyilang (0° lalu 90°) dengan tekanan mantap menggunakan berat badan. Jangan menggilas berlebihan sampai pori-pori GDL tertutup rapat.</li>
-        <li>Setelah lapisan menempel kuat ke kawat mesh, baru masukkan katoda ke dalam <strong>oven 80 °C</strong> (saat mayoritas IPA sudah hilang) untuk mengeringkan sisa pelarut dan mengunci struktur elektroda.</li>
-      </ol>
-
-      <div class="callout callout-info">
-        <strong>Catatan kompromi Rolling Pin</strong>
-        Dibanding mechanical press bertekanan merata (satuan MPa), laminasi manual berisiko sedikit lebih tinggi mengalami delaminasi saat direndam KOH jika adonan terlalu kering saat disatukan. Kelebihannya, risiko over-compression yang menyumbat difusi oksigen jauh lebih kecil.
-      </div>
-    </section>
-
-    <section id="checklist">
-      <div class="checklist-header">
-        <h2 style="margin:0; border:none; padding:0;">5. Checklist Eksekusi Lab</h2>
-        <span id="check-progress-text" class="num" style="font-weight:600; color:var(--accent);">0 / 8 selesai</span>
-      </div>
-      <div class="progress-bar-wrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progres checklist lab">
-        <div class="progress-bar-fill" id="progress-bar-fill"></div>
-      </div>
-
-      <ul class="checklist" id="lab-checklist">
-        <li>
-          <label class="check-label">
-            <input type="checkbox" data-step="1">
-            <span>Timbang karbon aktif, grafit, PTFE, dan MnO₂ sesuai angka kalkulator (pakai timbangan analitik 0,001 g).</span>
-          </label>
-        </li>
-        <li>
-          <label class="check-label">
-            <input type="checkbox" data-step="2">
-            <span>Pindahkan campuran ke vial kaca 20 mL (atau tambah IPA sementara bila memakai gelas kimia 50 sampai 100 mL).</span>
-          </label>
-        </li>
-        <li>
-          <label class="check-label">
-            <input type="checkbox" data-step="3">
-            <span>Jepit wadah di bath sonicator (37 sampai 40 kHz) selama 30 menit, jaga suhu air di bawah 35 °C.</span>
-          </label>
-        </li>
-        <li>
-          <label class="check-label">
-            <input type="checkbox" data-step="4">
-            <span>Uapkan IPA di water bath 60 sampai 70 °C dalam lemari asam sambil diaduk hingga berbentuk adonan lembap-plastis.</span>
-          </label>
-        </li>
-        <li>
-          <label class="check-label">
-            <input type="checkbox" data-step="5">
-            <span>Pakai sarung tangan nitril, lakukan kneading dan gilas di atas pelat kaca atau plastik mika dengan spacer GDL 0,25 mm dan CL 0,20 mm.</span>
-          </label>
-        </li>
-        <li>
-          <label class="check-label">
-            <input type="checkbox" data-step="6">
-            <span>Potong lembaran GDL, CL, dan nickel mesh bersih ke ukuran 4 × 4 cm, lalu timbang beban masing-masing (target gabungan ~0,480 g).</span>
-          </label>
-        </li>
-        <li>
-          <label class="check-label">
-            <input type="checkbox" data-step="7">
-            <span>Laminasi GDL + mesh + CL saat masih lembap memakai rolling pin keras dengan arah silang 0° dan 90°.</span>
-          </label>
-        </li>
-        <li>
-          <label class="check-label">
-            <input type="checkbox" data-step="8">
-            <span>Keringkan katoda jadi di oven 80 °C setelah mayoritas IPA hilang, lalu simpan sisa adonan dalam wadah tertutup rapat untuk ulangan.</span>
-          </label>
-        </li>
-      </ul>
-
-      <div class="btn-row">
-        <button type="button" class="btn btn-secondary" id="btn-reset-checks">Reset semua checklist</button>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p style="margin:0;">Dokumen kerja internal laboratorium · Katoda Udara Zinc-Air (4 × 4 cm²) · Revisi v3 (Karbon Aktif : Grafit &amp; Rolling Pin).</p>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    (function () {
-      const BASIS = {
-        v3: {
-          gdlTotal: 1.000,
-          gdlCarbonFrac: 0.70,
-          gdlPtfeFrac: 0.30,
-          gdlIpaMl: 9,
-          clTotal: 1.000,
-          clCarbonFrac: 0.50,
-          clCatFrac: 0.30,
-          clPtfeFrac: 0.20,
-          clIpaMl: 8
-        },
-        modul: {
-          gdlTotal: 1.500,
-          gdlCarbonFrac: 0.70,
-          gdlPtfeFrac: 0.30,
-          gdlIpaMl: 13.5,
-          clTotal: 1.000,
-          clCarbonFrac: 0.50,
-          clCatFrac: 0.30,
-          clPtfeFrac: 0.20,
-          clIpaMl: 8
-        }
-      };
+  <!-- SECTION 4: ULTRA-DETAILED CATHODE RECIPE -->
+  <section class="card" id="katoda">
+    <div class="sec-title">
+      <span class="sec-badge">4</span>
+      <h2>Resep Fase 1 (Paling Krusial): Bikin Katoda Udara GDE (PTFE Powder)</h2>
+      <span class="sub">Rujukan: <a class="src-tag" href="#ref-3">[3]</a><a class="src-tag" href="#ref-4">[4]</a><a class="src-tag" href="#ref-5">[5]</a><a class="src-tag" href="#ref-6">[6]</a><a class="src-tag" href="#ref-8">[8]</a><a class="src-tag" href="#ref-9">[9]</a></span>
+    </div>
+    <div class="src-bar">
+      <b>Sumber Prosedur Katoda:</b> Arsitektur 2 lapis (GDL 70:30 + CL 30:50:20) dan peran fibrilasi PTFE mengacu pada Neburchilov <i>et al.</i> <a href="#ref-3">[3]</a>, paten <a href="#ref-5">[5]</a>, dan Li <i>et al.</i> <a href="#ref-4">[4]</a>; pencucian &amp; laminasi jaring SS 304 serta profil <i>sintering</i> 340–350 °C mengacu pada tesis NTHU <a href="#ref-6">[6]</a>, paten US Navy <a href="#ref-8">[8]</a>, dan batas termal PTFE Chemours <a href="#ref-9">[9]</a>.
+    </div>
 
-      const basisSelect = document.getElementById("basis-select");
-      const batchInput = document.getElementById("batch-count");
-      const acRange = document.getElementById("ac-ratio");
-      const acLabel = document.getElementById("ac-ratio-label");
-      const grHint = document.getElementById("gr-ratio-hint");
-      const gdlTbody = document.getElementById("gdl-tbody");
-      const clTbody = document.getElementById("cl-tbody");
-      const sumSolidEl = document.getElementById("sum-total-solid");
-      const sumCathodesEl = document.getElementById("sum-cathodes");
-      const sumIpaEl = document.getElementById("sum-ipa");
-      const sumVesselEl = document.getElementById("sum-vessel");
-      const resetCalcBtn = document.getElementById("btn-reset-calc");
-      const printBtn = document.getElementById("btn-print-sheet");
+    <!-- STEP 4.1 -->
+    <div class="step-card" id="st-1">
+      <div class="step-head">
+        <input type="checkbox" class="step-check" onchange="markStep(this)">
+        <div class="step-title">Langkah 1.1 — Siapkan &amp; Cuci Jaring Stainless Steel 304</div>
+      </div>
+      <div class="step-meta">
+        <span class="chip spec">Sonicator 37–40 kHz</span>
+        <span class="chip time">15 mnt sonikasi + 10 mnt oven</span>
+        <span class="chip temp">Oven 80 °C</span>
+      </div>
+      <div class="step-body">
+        <ul>
+          <li>Potong 2 lembar jaring SS 304 (60–100 mesh) ukuran <b>40 &times; 40 mm</b> dengan tab menyatu <b>10 &times; 30 mm</b> di salah satu sisi. Ratakan tepinya dengan tang/pinset.</li>
+          <li>Rendam jaring dalam gelas kimia berisi <b>etanol 96%</b> (atau aseton), masukkan ke <b>Ultrasonic Bath (37–40 kHz) selama 15 menit</b> untuk membuang oli pabrik.</li>
+          <li>Bilas dengan akuades, keringkan di <b>Oven 80 °C selama 10 menit</b>.</li>
+          <li>Setelah dingin, timbang tiap jaring di neraca analitik (0,1 mg) dan catat sebagai <b><i>m</i><sub>jaring</sub></b>.</li>
+        </ul>
+      </div>
+    </div>
 
-      function fmtId(num, decimals) {
-        return num.toFixed(decimals).replace(".", ",");
+    <!-- STEP 4.2 -->
+    <div class="step-card" id="st-2">
+      <div class="step-head">
+        <input type="checkbox" class="step-check" onchange="markStep(this)">
+        <div class="step-title">Langkah 1.2 — Bikin Lembaran GDL (Sisi Udara, Hidrofobik — Karbon : PTFE = 70 : 30 %b)</div>
+      </div>
+      <div class="step-meta">
+        <span class="chip">0,490 g AC + 0,210 g Grafit + 0,300 g PTFE</span>
+        <span class="chip spec">9 mL IPA 99%</span>
+        <span class="chip spec">Sonicator 37–40 kHz (&lt;35 °C), 30 mnt</span>
+        <span class="chip temp">Water Bath 60–70 °C</span>
+        <span class="chip">Tebal 0,25 mm</span>
+      </div>
+      <div class="step-body">
+        <ul>
+          <li><b>1. Dry Pre-Mix (Kunci Serbuk PTFE):</b> Masukkan <b>0,490 g karbon aktif</b> + <b>0,210 g grafit</b> (total karbon 0,700 g, rasio 70:30, lolos 200 mesh) + <b>0,300 g serbuk PTFE</b> ke dalam mortar di lemari asam (pakai N95). Gerus kering perlahan dengan alu selama <b>10–15 menit</b> sampai warna abu-abu kehitaman benar-benar seragam tanpa bintik putih PTFE.</li>
+          <li><b>2. Pembasahan &amp; Sonikasi (Volume Kecil):</b> Pindahkan serbuk ke <b>vial kaca tutup ulir 20 mL</b> atau <b>tabung reaksi 15 mL</b> (ketinggian 9 mL IPA jadi &plusmn; 2–3 cm; hindari gelas kimia 100 mL karena terlalu dangkal &amp; jangan pakai <i>probe sonicator</i> standar). Tuang <b>9 mL IPA 99%</b>, aduk hingga basah semua. <i>Jika hanya ada gelas kimia 50–100 mL atau pasta terlalu kental, boleh tambah IPA sementara (misal 15–20 mL) karena IPA akan diuapkan lagi.</i> Jepit wadah dengan klem statif di <b>Ultrasonic Bath (37–40 kHz) selama 30 menit</b> (suhu air <b>&lt; 30–35 °C</b>, beri es batu bila menghangat; longgarkan tutup sesekali bila ada tekanan uap).</li>
+          <li><b>3. Evaporasi Jadi Adonan:</b> Tuang suspensi ke cawan/gelas kimia kecil lalu taruh di <b>penangas air (Water Bath) 60–70 °C</b> di dalam lemari asam. Aduk terus dengan spatula selama <b>15–25 menit</b> hingga pelarut IPA menguap dan berubah menjadi adonan kental (<i>dough</i>). <i>Catatan K3: Hindari oven lab biasa sejak awal karena uap IPA mudah terbakar (flash point ~12 °C); oven 60–70 °C hanya darurat untuk sisa lembap tipis dengan wadah kaca terbuka &amp; ventilasi penuh.</i></li>
+          <li><b>4. Shear-Kneading (Fibrilasi Mekanis):</b> Taruh adonan di antara dua lembar kertas <i>baking</i> (<b>tidak wajib beli</b>—bisa diganti <b>pelat kaca bersih</b>, plastik mika tebal, atau kantong klip PE; hindari kertas HVS/tisu). Gilas dengan <i>roller</i> kaca/baja/akrilik, lipat dua, lalu gilas lagi. Ulangi proses <b>lipat–gilas sebanyak 6–8 kali</b>. Gaya geser ini menarik partikel serbuk PTFE menjadi jaring-jaring serat mikro (fibril) yang mengikat karbon.</li>
+          <li><b>5. Rolling Akhir:</b> Gilas hingga ketebalan rata <b>0,25 mm</b> (cek pakai mikrometer atau gunakan 2 strip pembatas tebal 0,25 mm di kiri-kanan). Potong jadi <b>2 lembar ukuran 40 &times; 40 mm</b>, angin-anginkan 10 menit.</li>
+        </ul>
+        <div class="cue-grid">
+          <div class="cue-box cue-ok"><b>Tanda Berhasil:</b> Tekstur seperti <i>play-doh</i> lembut dan elastis, tidak lengket di spatula, saat dilipat-gilas menyatu rapi tanpa retak parah di pinggir.</div>
+          <div class="cue-box cue-bad"><b>Jika Terlalu Kering / Rapuh:</b> Teteskan <b>0,5–1 mL IPA 99%</b>, lalu uleni lagi. <b>Jika Terlalu Lembek:</b> Biarkan terbuka 3–5 menit di lemari asam sambil diaduk.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4.3 -->
+    <div class="step-card" id="st-3">
+      <div class="step-head">
+        <input type="checkbox" class="step-check" onchange="markStep(this)">
+        <div class="step-title">Langkah 1.3 — Bikin Lembaran CL (Sisi Elektrolit, Katalis — MnO<sub>2</sub> : Karbon : PTFE = 30 : 50 : 20 %b)</div>
+      </div>
+      <div class="step-meta">
+        <span class="chip">0,300 g MnO₂ + 0,350 g AC + 0,150 g Grafit + 0,200 g PTFE</span>
+        <span class="chip spec">8 mL IPA 99%</span>
+        <span class="chip spec">Sonicator 37–40 kHz (&lt;35 °C), 30 mnt</span>
+        <span class="chip">Tebal 0,20 mm</span>
+      </div>
+      <div class="step-body">
+        <ul>
+          <li>Timbang <b>0,300 g MnO<sub>2</sub></b> + <b>0,350 g karbon aktif</b> + <b>0,150 g grafit</b> (total karbon 0,500 g, rasio 70:30) + <b>0,200 g serbuk PTFE</b>. Ulangi persis prosedur Langkah 1.2 (<i>Dry Pre-Mix</i> 10–15 mnt &rarr; tambah <b>8 mL IPA 99%</b> di vial 15–20 mL &rarr; Sonikasi <b>37–40 kHz, 30 mnt, &lt;35 °C</b> &rarr; Water Bath <b>60–70 °C</b> &rarr; Lipat-gilas <b>6–8 kali</b>).</li>
+          <li>Gilas hingga sedikit lebih tipis dari GDL, yaitu <b>0,20 mm</b>. Potong <b>2 lembar ukuran 40 &times; 40 mm</b>, angin-anginkan 10 menit.</li>
+          <li><b>Beri tanda pemisah:</b> Lembaran CL sedikit lebih kecoklatan/kusam dibanding GDL yang hitam pekat. Pisahkan di atas kertas berlabel agar tidak tertukar!</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- STEP 4.4 -->
+    <div class="step-card" id="st-4">
+      <div class="step-head">
+        <input type="checkbox" class="step-check" onchange="markStep(this)">
+        <div class="step-title">Langkah 1.4 — Laminasi Sandwich, Pres Hidrolik 15 MPa (atau Alternatif Rolling Pin) &amp; Pengeringan Oven</div>
+      </div>
+      <div class="step-meta">
+        <span class="chip spec">Pres 15 MPa / Alt. Rolling Pin</span>
+        <span class="chip time">Tahan 1 menit</span>
+        <span class="chip temp">Oven 80 °C, 60 menit</span>
+      </div>
+      <div class="step-body">
+        <ul>
+          <li>Susun <i>sandwich</i> dari bawah ke atas di atas kertas <i>baking</i>: <b>Lembar GDL (bawah)</b> &rarr; <b>Jaring SS 304 (tengah, tab menjulur keluar)</b> &rarr; <b>Lembar CL (atas)</b>.</li>
+          <li>Tutup dengan kertas <i>baking</i> lagi, lalu apit di antara dua pelat baja rata pada pres hidrolik.</li>
+          <li><b>Opsi Utama (Pres Hidrolik):</b> Pompa pres hingga tekanan <b>15 MPa</b> (untuk luas 16 cm², setara gaya <b>24 kN</b> atau <b>&plusmn; 2,4 ton</b>). Tahan selama <b>1 menit</b> penuh, lalu rilis perlahan.</li>
+          <li><b>Opsi Alternatif (Tanpa Pres — Rolling Pin Manual):</b> Gunakan silinder keras &amp; licin (kaca/stainless/akrilik—hindari kayu polos). Taruh <i>spacer</i>/<i>shim</i> tipis (potongan mika atau lipatan foil) di kiri-kanan sebagai batas tebal. Lakukan saat adonan <b>masih lembap-plastis</b>: gilas bertahap dari tengah ke pinggir dengan arah menyilang (<b>0° lalu 90°</b>) sambil tekan mantap pakai berat badan hingga GDL &amp; CL mengunci rata ke kawat jaring SS 304.</li>
+          <li>Keluarkan elektroda secara hati-hati, lalu keringkan di <b>Oven 80 °C selama 60 menit</b> untuk membuang sisa IPA sepenuhnya sebelum masuk tungku panas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- STEP 4.5 -->
+    <div class="step-card" id="st-5">
+      <div class="step-head">
+        <input type="checkbox" class="step-check" onchange="markStep(this)">
+        <div class="step-title">Langkah 1.5 — Sintering di Muffle Furnace (340–350 °C)</div>
+      </div>
+      <div class="step-meta">
+        <span class="chip temp">Ramp 5 °C/mnt</span>
+        <span class="chip temp">Tahan 340–350 °C (30 mnt)</span>
+        <span class="chip temp">Batas Bahaya &gt; 380 °C</span>
+        <span class="chip time">Dingin alami &lt; 80 °C</span>
+      </div>
+      <div class="step-body">
+        <ul>
+          <li>Letakkan GDE di atas pelat keramik/alumina di dalam <b>Muffle Furnace berventilasi</b> (karena memakai serbuk PTFE murni tanpa surfaktan, tidak perlu tahap tahan 280 °C).</li>
+          <li>Setel profil pemanasan: naikkan suhu <b>5 °C/menit</b> dari suhu ruang ke <b>345 °C</b> (rentang 340–350 °C, melewati titik leleh PTFE 327 °C). Tahan (<i>dwell</i>) tepat <b>30 menit</b>.</li>
+          <li>Matikan tungku dan <b>jangan buka pintu</b> sampai suhu turun alami di bawah <b>80 °C</b> (mencegah <i>thermal shock</i> &amp; melengkungnya elektroda).</li>
+        </ul>
+        <div class="svg-box" style="margin-top:8px; padding:10px;">
+          <svg viewBox="0 0 600 155" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+            <line x1="50" y1="125" x2="560" y2="125" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="50" y1="15" x2="50" y2="125" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="50" y1="26" x2="560" y2="26" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="5,4"/>
+            <text x="555" y="21" text-anchor="end" font-size="10" font-weight="700" fill="#b91c1c">BATAS BAHAYA 380 °C (Asap Beracun PTFE!)</text>
+            <line x1="50" y1="45" x2="560" y2="45" stroke="#0d7a72" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="555" y="42" text-anchor="end" font-size="9.5" fill="#0d7a72">Titik Leleh PTFE (327 °C)</text>
+            <polyline points="50,118 220,38 350,38 510,104" fill="none" stroke="#0f4c81" stroke-width="3"/>
+            <circle cx="220" cy="38" r="4" fill="#0f4c81"/>
+            <circle cx="350" cy="38" r="4" fill="#0f4c81"/>
+            <circle cx="510" cy="104" r="4" fill="#15803d"/>
+            <text x="135" y="88" font-size="10.5" font-weight="700" fill="#0f4c81" transform="rotate(-24 135 88)">Ramp 5 °C/mnt (~64 mnt)</text>
+            <text x="285" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c81">Dwell 345 °C (30 mnt)</text>
+            <text x="455" y="75" font-size="10" font-weight="700" fill="#15803d">Dingin alami &lt; 80 °C</text>
+            <text x="44" y="122" text-anchor="end" font-size="9.5" fill="#475569">25°C</text>
+            <text x="44" y="42" text-anchor="end" font-size="9.5" fill="#475569">345°C</text>
+            <text x="300" y="145" text-anchor="middle" font-size="10.5" fill="#475569">Waktu Proses Sintering</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4.6 -->
+    <div class="step-card" id="st-6">
+      <div class="step-head">
+        <input type="checkbox" class="step-check" onchange="markStep(this)">
+        <div class="step-title">Langkah 1.6 — Cek Kualitas Cepat (QC) Katoda Sebelum Dirakit</div>
+      </div>
+      <div class="step-meta">
+        <span class="chip">Target Beban: 30 &plusmn; 6 mg/cm²</span>
+        <span class="chip spec">Mikropipet 50 &mu;L</span>
+        <span class="chip spec">Mikrometer 5 Titik</span>
+      </div>
+      <div class="step-body">
+        <ul>
+          <li><b>Timbang <i>m</i><sub>elektroda</sub>:</b> Hitung Beban Lapisan = (<i>m</i><sub>elektroda</sub> &minus; <i>m</i><sub>jaring</sub>) &times; 1000 / 16. Target ideal: <b>24–36 mg/cm²</b>. Ukur tebal di 5 titik (4 sudut + tengah).</li>
+          <li><b>Uji Tetes Air (Wettability):</b> Teteskan <b>50 &mu;L akuades</b> di sisi GDL dan sisi CL.
+            <div class="cue-grid">
+              <div class="cue-box cue-ok"><b>Lolos QC:</b> Di sisi GDL tetesan <b>membulat utuh &ge; 5 menit</b> (hidrofobik). Di sisi CL tetesan <b>meresap perlahan</b>. Dilengkungkan ringan tidak mengelupas.</div>
+              <div class="cue-box cue-bad"><b>Waspada Flooding:</b> Jika air di sisi GDL langsung meresap &lt; 1 menit, elektrolit KOH berisiko bocor saat diuji—gunakan lembar cadangan!</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: ELEKTROLIT, RAKIT & TUTUP ATAS -->
+  <section class="card" id="rakit">
+    <div class="sec-title">
+      <span class="sec-badge">5</span>
+      <h2>Resep Fase 2 &amp; 3: Elektrolit, Rakit 10 Lapis Anti-Bocor &amp; Ganti Plat Zn</h2>
+      <span class="sub">Rujukan: <a class="src-tag" href="#ref-1">[1]</a><a class="src-tag" href="#ref-2">[2]</a><a class="src-tag" href="#ref-8">[8]</a><a class="src-tag" href="#ref-10">[10]</a></span>
+    </div>
+    <div class="src-bar">
+      <b>Sumber Prosedur Elektrolit &amp; Perakitan:</b> Preparasi 6 M KOH + 0,3 M ZnO (efek ion senama penekan H<sub>2</sub>) dari Caramia &amp; Bozzini <a href="#ref-1">[1]</a> dan Fu <i>et al.</i> <a href="#ref-2">[2]</a>; pemakaian tab integral plat Zn untuk mencegah korosi galvanik dari paten US Navy <a href="#ref-8">[8]</a>; perakitan slot ganti-cepat dari <a href="#ref-10">[10]</a>.
+    </div>
+
+    <div class="step-card" id="st-7">
+      <div class="step-head">
+        <input type="checkbox" class="step-check" onchange="markStep(this)">
+        <div class="step-title">Langkah 2.1 — Buat Elektrolit 6 M KOH + 0,3 M ZnO (100 mL)</div>
+      </div>
+      <div class="step-meta">
+        <span class="chip">37,4 g KOH 90% + 2,44 g ZnO</span>
+        <span class="chip temp">Wajib Penangas Es!</span>
+        <span class="chip spec">Wadah PP/HDPE</span>
+      </div>
+      <div class="step-body">
+        <ul>
+          <li>Isi gelas kimia <b>plastik PP</b> dengan &plusmn; 60 mL akuades, taruh di dalam baskom es.</li>
+          <li>Masukkan <b>37,4 g serpihan KOH 90%</b> sedikit demi sedikit sambil diaduk (sangat panas!). Setelah dingin, pindahkan ke gelas ukur PP dan tepatkan hingga <b>100 mL</b>.</li>
+          <li>Tambahkan <b>2,44 g serbuk ZnO</b>, aduk dengan <i>magnetic stirrer</i> 30–45 menit (boleh dihangatkan 40–50 °C hingga jernih; saring jika masih keruh). Simpan di botol HDPE tertutup rapat.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-card" id="st-8">
+      <div class="step-head">
+        <input type="checkbox" class="step-check" onchange="markStep(this)">
+        <div class="step-title">Langkah 2.2 — Potong &amp; Siapkan Plat Anoda Seng (Zn) Bentuk T-Tab</div>
+      </div>
+      <div class="step-meta">
+        <span class="chip">Badan 30&times;42 mm + Tab 10&times;20 mm</span>
+        <span class="chip spec">Amplas Grit 1000</span>
+      </div>
+      <div class="step-body">
+        <ul>
+          <li>Potong plat Zn (tebal 0,8–1,0 mm) mengikuti pola <b>T-Tab</b> (Bab 3): bagian bawah 30&times;42 mm dan leher tab atas 10&times;20 mm. Haluskan pinggiran tajam dengan kikir/amplas agar tidak merobek gasket tutup.</li>
+          <li>Amplas kedua sisi plat Zn dengan grit 1000 hingga mengilap, bilas etanol, keringkan, lalu timbang massa awal <b><i>m</i><sub>0</sub></b> (ketelitian 0,1 mg).</li>
+          <li><b>Pasang Tutup ke Plat Zn:</b> Selipkan leher tab 10 mm menembus sayatan ketat <b>Gasket Tutup G4 (2 mm)</b>, lalu masukkan ke celah <b>Tutup Akrilik P4 (3 mm)</b> hingga bahu plat Zn tertahan rapat di bawah gasket.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-card" id="st-9">
+      <div class="step-head">
+        <input type="checkbox" class="step-check" onchange="markStep(this)">
+        <div class="step-title">Langkah 3.1 — Rakit 10 Lapisan Anti-Bocor, Isi KOH &amp; Tutup Rapat</div>
+      </div>
+      <div class="step-meta">
+        <span class="chip">4 Baut Nilon M4 (25–30 mm)</span>
+        <span class="chip spec">2–3 mL Elektrolit</span>
+        <span class="chip spec">2 Klip Binder Pengunci Tutup</span>
+      </div>
+      <div class="step-body">
+        <ul>
+          <li>Rendam separator (35&times;35 mm) dalam elektrolit selama 1 menit, tiriskan.</li>
+          <li>Susun rapat dari belakang ke depan (semua akrilik <b>3 mm</b>):
+            <b>(1) P1 Akrilik Belakang</b> &rarr; <b>(2) G1 Gasket Belakang (1,5 mm)</b> &rarr; <b>(3) P3 Frame U-Slot</b> &rarr; <b>(4) G2 Gasket Sekat Tengah (1,5 mm, jendela 20&times;20)</b> &rarr; <b>(5) P2 Akrilik Sekat Baffle</b> &rarr; <b>(6) Separator basah</b> &rarr; <b>(7) Katoda GDE (CL hadap separator, GDL hadap udara!)</b> &rarr; <b>(8) G3 Gasket Depan (1,5 mm)</b> &rarr; <b>(9) P2 Akrilik Depan</b>.
+          </li>
+          <li>Kencangkan 4 baut nilon M4 secara menyilang hingga merata dan kedap.</li>
+          <li>Suntikkan <b>&plusmn; 2–3 mL elektrolit</b> dari bukaan slot atas (isi hingga ~3–4 mm di bawah bibir atas agar tidak meluber saat plat Zn masuk).</li>
+          <li><b>Tutup &amp; Kunci:</b> Masukkan rakitan <b>Plat Zn + Gasket Tutup G4 + Tutup Akrilik P4</b> lurus ke dalam slot hingga Gasket G4 menekan rata bibir atas akrilik. Jepit tepi kiri-kanan tutup menggunakan <b>2 klip binder</b> (atau gelang karet silikon) agar tekanan gasket tutup merata dan 100% kedap cipratan KOH 6 M.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note ok">
+      <b>Prosedur Cepat Ganti Anoda Zn (Anti-Bocor, &lt; 30 Detik):</b>
+      (1) Lepas kabel beban &rarr; (2) Lepas 2 klip pengunci tutup atas &rarr; (3) Angkat lurus <b>Tutup P4 + Gasket G4 + Plat Zn bekas</b> sekaligus (biarkan tetesan KOH turun kembali ke slot) &rarr; (4) Cabut plat Zn bekas dari gasket, masukkan plat Zn baru yang sudah ditimbang <i>m</i><sub>0</sub> ke Gasket G4 &amp; Tutup P4 &rarr; (5) Masukkan kembali ke slot dan jepit 2 klip. Katoda GDE &amp; 4 baut M4 tidak perlu disentuh sama sekali!
+    </div>
+  </section>
+
+  <!-- SECTION 6: PENGUKURAN PERFORMA -->
+  <section class="card" id="uji">
+    <div class="sec-title">
+      <span class="sec-badge">6</span>
+      <h2>Fase 4: Uji Performa Baterai (OCV, Polarisasi I–V, &amp; Discharge)</h2>
+      <span class="sub">Rujukan: <a class="src-tag" href="#ref-1">[1]</a><a class="src-tag" href="#ref-4">[4]</a></span>
+    </div>
+    <div class="src-bar">
+      <b>Sumber Metode Uji &amp; Benchmark:</b> Protokol OCV, polarisasi bertingkat (<i>j</i> = 2–100 mA/cm²), dan <i>discharge</i> galvanostatik 20 mA/cm² mengacu pada Li <i>et al.</i> <a href="#ref-4">[4]</a> (benchmark riset: 1,353 V @ 2 mA/cm², 1,178 V @ 20 mA/cm², <i>P</i><sub>max</sub> = 67,51 mW/cm², <i>C</i><sub>sp</sub> &gt; 750 mAh/g<sub>Zn</sub>) dan hukum Faraday kapasitas teoritis Zn 820 mAh/g <a href="#ref-1">[1]</a>.
+    </div>
+
+    <div class="step-card" id="st-10">
+      <div class="step-head">
+        <input type="checkbox" class="step-check" onchange="markStep(this)">
+        <div class="step-title">Tes 1 — Ukur OCV (Open Circuit Voltage / Tegangan Tanpa Beban)</div>
+      </div>
+      <div class="step-meta">
+        <span class="chip time">10 menit</span>
+        <span class="chip">Arus = 0 mA</span>
+        <span class="chip spec">Target: 1,35 – 1,45 V</span>
+      </div>
+      <div class="step-body">
+        Hubungkan hanya <b>Voltmeter</b> (merah ke tab SS katoda +, hitam ke tab Zn anoda &minus;). Biarkan sel stabil 10 menit agar elektrolit membasahi CL; catat tegangan tiap menit dan ambil rata-rata 5 menit terakhir sebagai <b><i>E</i><sub>OCV</sub></b>.
+      </div>
+    </div>
+
+    <div class="step-card" id="st-11">
+      <div class="step-head">
+        <input type="checkbox" class="step-check" onchange="markStep(this)">
+        <div class="step-title">Tes 2 — Kurva Polarisasi (I–V) &amp; Daya Puncak (<i>P</i><sub>max</sub>)</div>
+      </div>
+      <div class="step-meta">
+        <span class="chip spec">DC Electronic Load (Mode CC)</span>
+        <span class="chip time">60 dtk / tahap (catat di dtk ke-55)</span>
+        <span class="chip temp">Stop jika V &lt; 0,5 V</span>
+      </div>
+      <div class="step-body">
+        Terapkan 9 tahap arus berturut-turut pada tabel di bawah (ketik langsung tegangan <i>V</i> yang terbaca untuk melihat rapat daya <i>P</i> otomatis!). Setelah selesai, lepas beban dan <b>istirahatkan sel 15 menit</b>.
+        <div class="table-wrap" style="margin-top:8px;">
+          <table>
+            <thead>
+              <tr><th>Tahap</th><th>Rapat Arus <i>j</i> (mA/cm²)</th><th>Set Arus <i>I</i> (mA)</th><th>Tegangan <i>V</i> di dtk-55 (V)</th><th>Rapat Daya <i>P</i> = V&times;j (mW/cm²)</th></tr>
+            </thead>
+            <tbody id="polBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" id="st-12">
+      <div class="step-head">
+        <input type="checkbox" class="step-check" onchange="markStep(this)">
+        <div class="step-title">Tes 3 — Uji Discharge Konstan (Kapasitas Spesifik &amp; Utilisasi Zn)</div>
+      </div>
+      <div class="step-meta">
+        <span class="chip spec">I = 80 mA konstan (j = 20 mA/cm²)</span>
+        <span class="chip time">Maks. 90 menit / Cutoff 0,9 V</span>
+      </div>
+      <div class="step-body">
+        <ul>
+          <li>Terapkan arus konstan <b>80 mA</b> (atau resistor tetap <b>13–15 &Omega;, &ge; 5 W</b> sambil mencatat arus aktual).</li>
+          <li>Catat tegangan tiap 5 menit (0–30 mnt) dan tiap 10 menit (30–90 mnt). Hentikan saat <i>V</i> turun ke <b>0,9 V</b> atau mencapai <b>90 menit</b>.</li>
+          <li><b>Penimbangan Akhir:</b> Lepas beban, lepas klip tutup, <b>cabut plat Zn dari slot atas</b>, bilas air mengalir sambil sikat lembut kerak putih ZnO, bilas etanol, keringkan, lalu timbang <b><i>m</i><sub>f</sub></b> untuk menghitung &Delta;<i>m</i><sub>Zn</sub> = <i>m</i><sub>0</sub> &minus; <i>m</i><sub>f</sub>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LAB STOPWATCH + QUICK PERFORMANCE CALCULATOR -->
+    <div class="grid-2 no-print" style="margin-top:14px;">
+      <div class="tool-widget">
+        <h3 style="margin-top:0;">Stopwatch Lab Cepat</h3>
+        <div class="timer-display" id="timerDisp">00:00</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="startTimer()">Mulai</button>
+          <button class="btn" onclick="pauseTimer()">Jeda</button>
+          <button class="btn" onclick="resetTimer()">Reset</button>
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin-top:8px;">Pakai untuk menghitung 55 detik tiap tahap polarisasi atau 5 menit uji tetes air GDL.</div>
+      </div>
+
+      <div class="tool-widget">
+        <h3 style="margin-top:0;">Kalkulator Hasil Uji Discharge</h3>
+        <div class="calc-grid">
+          <div><label>Arus I (mA)</label><input type="number" id="cI" value="80" oninput="calcPerf()"></div>
+          <div><label>V rata-rata (V)</label><input type="number" id="cV" value="1.10" step="0.01" oninput="calcPerf()"></div>
+          <div><label>Durasi (menit)</label><input type="number" id="cT" value="90" oninput="calcPerf()"></div>
+          <div><label>m₀ Zn (g)</label><input type="number" id="cM0" value="6.500" step="0.001" oninput="calcPerf()"></div>
+          <div><label>m_f Zn (g)</label><input type="number" id="cMf" value="6.320" step="0.001" oninput="calcPerf()"></div>
+        </div>
+        <div class="res-grid">
+          <div class="res-box"><div class="l">Muatan (Q)</div><div class="v" id="rQ">—</div></div>
+          <div class="res-box"><div class="l">Kapasitas (C_sp)</div><div class="v" id="rCsp">—</div></div>
+          <div class="res-box"><div class="l">Utilisasi (η_Zn)</div><div class="v" id="rEta">—</div></div>
+          <div class="res-box"><div class="l">Energi (e_sp)</div><div class="v" id="rEsp">—</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: 5 ATURAN EMAS K3 -->
+  <section class="card" id="k3">
+    <div class="sec-title">
+      <span class="sec-badge" style="background:var(--danger);">7</span>
+      <h2>5 Aturan Emas K3 di Lab (Wajib Patuh)</h2>
+      <span class="sub">Rujukan: <a class="src-tag" href="#ref-9">[9]</a></span>
+    </div>
+    <div class="note danger" style="margin-bottom:0;">
+      <ol style="margin-left:18px;">
+        <li><b>APD Wajib:</b> Jas lab, <i>goggle</i> kimia (bukan kacamata biasa), sarung tangan nitril, dan masker N95 saat menimbang/menggerus serbuk PTFE, MnO<sub>2</sub>, karbon, dan ZnO di lemari asam.</li>
+        <li><b>KOH 6 M Sangat Korosif &amp; Eksotermik:</b> Selalu masukkan KOH ke air (bukan sebaliknya) sedikit demi sedikit di atas es. Jika kena kulit/mata, bilas air mengalir &ge; 15 menit! Netralkan tumpahan meja dengan asam sitrat/cuka 5%.</li>
+        <li><b>Batas Mati PTFE 380 °C:</b> Sintering wajib di tungku berventilasi maksimal <b>340–350 °C</b>. Di atas 380 °C PTFE melepas asap beracun penyebab <i>polymer fume fever</i>.</li>
+        <li><b>IPA Mudah Terbakar:</b> Evaporasi adonan hanya boleh memakai Water Bath 60–70 °C di lemari asam, jauh dari api terbuka dan percikan listrik.</li>
+        <li><b>Ventilasi H<sub>2</sub> &amp; Limbah B3:</b> Pastikan lubang jarum &Oslash; 0,5 mm pada tutup atas tidak tersumbat (melepas gas H<sub>2</sub>). Sisa KOH berseng dan air bilasan pertama wajib masuk jeriken <b>Limbah B3 Basa Berlogam Berat</b>, bukan wastafel!</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECTION 8: DAFTAR PUSTAKA (IEEE) -->
+  <section class="card" id="pustaka">
+    <div class="sec-title">
+      <span class="sec-badge">8</span>
+      <h2>Daftar Pustaka (Format IEEE)</h2>
+      <span class="sub">Sumber Terverifikasi Modul</span>
+    </div>
+    <ol class="ieee">
+      <li id="ref-1"><span class="idx">[1]</span>V. Caramia and B. Bozzini, "Materials science aspects of zinc-air batteries: A review," <i>Materials for Renewable and Sustainable Energy</i>, vol. 3, art. no. 28, pp. 1–12, 2014.</li>
+      <li id="ref-2"><span class="idx">[2]</span>J. Fu, Z. P. Cano, M. G. Park, A. Yu, M. Fowler, and Z. Chen, "Electrically rechargeable zinc-air batteries: Progress, challenges, and perspectives," <i>Advanced Materials</i>, vol. 29, no. 7, art. no. 1604685, Feb. 2017.</li>
+      <li id="ref-3"><span class="idx">[3]</span>V. Neburchilov, H. Wang, J. J. Martin, and W. Qu, "A review on air cathodes for zinc-air fuel cells," <i>Journal of Power Sources</i>, vol. 195, no. 5, pp. 1271–1291, Mar. 2010.</li>
+      <li id="ref-4"><span class="idx">[4]</span>P.-C. Li, C.-C. Hu, T.-C. Lee, W.-S. Chang, and T.-H. Wang, "Synthesis and characterization of carbon black/manganese oxide air cathodes for zinc-air batteries," <i>Journal of Power Sources</i>, vol. 269, pp. 88–97, Dec. 2014, doi: 10.1016/j.jpowsour.2014.06.108.</li>
+      <li id="ref-5"><span class="idx">[5]</span>"Air cathode for metal-air fuel cells," U.S. Patent 8 685 575, Apr. 1, 2014.</li>
+      <li id="ref-6"><span class="idx">[6]</span>Y.-F. Ji, "Study of air cathode for zinc-air battery: Novel electrode structure and carbon materials," M.S. thesis, National Tsing Hua Univ., Hsinchu, Taiwan, 2004.</li>
+      <li id="ref-7"><span class="idx">[7]</span>"Separator-equipped air electrode for air-metal battery," U.S. Patent 10 601 094, Mar. 24, 2020; and "Air cathode having multilayer structure and manufacture method thereof," U.S. Patent 7 887 956, Feb. 15, 2011.</li>
+      <li id="ref-8"><span class="idx">[8]</span>J. F. Parker, J. W. Long, D. R. Rolison, and C. N. Chervin, "Rechargeable zinc/air batteries," U.S. Patent 11 296 373 B2, Apr. 12, 2022.</li>
+      <li id="ref-9"><span class="idx">[9]</span>Chemours, "Teflon&trade; PTFE DISP 30 fluoropolymer dispersion &amp; resin processing guidelines," Technical Datasheet, The Chemours Company, Wilmington, DE, USA.</li>
+      <li id="ref-10"><span class="idx">[10]</span>J. R. Goldstein and B. Koretz, "Mechanically rechargeable metal-air battery system with removable anode cassette," U.S. Patent 5 418 080 A, May 23, 1995.</li>
+    </ol>
+  </section>
+
+</div>
+
+<script>
+// ===== THEME =====
+function toggleTheme() {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+}
+
+// ===== TABS =====
+function switchTab(grp, id, btn) {
+  document.querySelectorAll(`.tab-panel[data-grp="${grp}"]`).forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ===== CHECKBOX PROGRESS =====
+function markStep(cb) {
+  const card = cb.closest('.step-card');
+  if (card) card.classList.toggle('done', cb.checked);
+  updateProgress();
+}
+function updateProgress() {
+  const all = document.querySelectorAll('.step-check');
+  const checked = document.querySelectorAll('.step-check:checked').length;
+  const pct = Math.round((checked / all.length) * 100);
+  document.getElementById('progText').textContent = pct + '% Selesai';
+  document.getElementById('progFill').style.width = pct + '%';
+}
+
+// ===== POLARIZATION LIVE TABLE =====
+(function buildPol() {
+  const stages = [[1,2,8],[2,5,20],[3,10,40],[4,20,80],[5,30,120],[6,40,160],[7,60,240],[8,80,320],[9,100,400]];
+  const tb = document.getElementById('polBody');
+  stages.forEach(([no, j, I]) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${no}</td><td><b>${j}</b></td><td>${I}</td>
+      <td class="ed" contenteditable="true" oninput="calcRowP(this, ${j})"></td>
+      <td class="p-out" style="font-weight:700; color:var(--primary);">—</td>`;
+    tb.appendChild(tr);
+  });
+})();
+function calcRowP(td, j) {
+  const v = parseFloat(td.innerText.replace(',', '.'));
+  const out = td.parentElement.querySelector('.p-out');
+  out.textContent = isNaN(v) ? '—' : (v * j).toFixed(2);
+}
+
+// ===== STOPWATCH =====
+let tSec = 0, tInt = null;
+function fmtTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const r = String(s % 60).padStart(2, '0');
+  return `${m}:${r}`;
+}
+function startTimer() {
+  if (tInt) return;
+  tInt = setInterval(() => { tSec++; document.getElementById('timerDisp').textContent = fmtTime(tSec); }, 1000);
+}
+function pauseTimer() { clearInterval(tInt); tInt = null; }
+function resetTimer() { pauseTimer(); tSec = 0; document.getElementById('timerDisp').textContent = '00:00'; }
+
+// ===== PERFORMANCE CALCULATOR =====
+function calcPerf() {
+  const I = parseFloat(document.getElementById('cI').value) || 0;
+  const V = parseFloat(document.getElementById('cV').value) || 0;
+  const t = parseFloat(document.getElementById('cT').value) || 0;
+  const m0 = parseFloat(document.getElementById('cM0').value) || 0;
+  const mf = parseFloat(document.getElementById('cMf').value) || 0;
+  const dm = Math.max(0, m0 - mf);
+  const Q = I * (t / 60);
+  const Csp = dm > 0 ? Q / dm : 0;
+  const eta = (Csp / 820) * 100;
+  const esp = dm > 0 ? (V * (Q / 1000)) / (dm / 1000) : 0;
+
+  document.getElementById('rQ').textContent = Q.toFixed(1) + ' mAh';
+  document.getElementById('rCsp').textContent = Csp.toFixed(1) + ' mAh/g';
+  document.getElementById('rEta').textContent = eta.toFixed(1) + ' %';
+  document.getElementById('rEsp').textContent = esp.toFixed(0) + ' Wh/kg';
+}
+calcPerf();
+
+// ===== INTERACTIVE 3D ENGINE (ALL ACRYLIC 3mm + INNER GASKET + TOP CAP & WIPER GASKET) =====
+const canvas = document.getElementById('cell3d');
+const ctx = canvas.getContext('2d');
+let rotY = -0.58, rotX = 0.30, expAmt = 0.45, slideAmt = 0.0, selIdx = -1;
+let drag = false, lx = 0, ly = 0;
+
+const layers = [
+  { name: '1. P1: Akrilik Belakang (3 mm)', w: 60, h: 60, d: 3.0, z0: -12.5, col: 'rgba(186,214,242,0.52)', str: '#93c5fd',
+    info: 'PMMA bening 60×60×3 mm (solid, 4× lubang Ø4,5 mm). Semua akrilik seragam 3 mm.' },
+  { name: '2. G1: Gasket Belakang (1,5 mm)', w: 60, h: 60, d: 1.5, z0: -9.8, col: 'rgba(71,85,105,0.92)', str: '#94a3b8',
+    info: 'Silikon/EPDM 60×60×1,5 mm (solid tanpa lubang tengah). Mencegah KOH bocor ke belakang.' },
+  { name: '3. P3: Frame U-Slot (3 mm)', w: 60, h: 60, d: 3.0, z0: -7.0, isUFrame: true, col: 'rgba(148,163,184,0.78)', str: '#cbd5e1',
+    info: 'Akrilik 3 mm bentuk U (slot atas 32×45 mm). Menjadi rel luncur plat Zn + wadah KOH 6 M.' },
+  { name: '3b. Rakitan Tutup + G4 + Plat Zn', w: 30, h: 42, d: 1.0, z0: -7.0, isAnodeAssy: true, col: 'rgba(226,232,240,0.96)', str: '#f87171',
+    info: 'Plat Zn T-Tab (30×42 + tab 10×20 mm) dijepit ketat oleh Gasket Wiper G4 (2 mm) & Tutup Akrilik P4 (3 mm). Tarik ke atas untuk ganti!' },
+  { name: '4. G2: Gasket Sekat Tengah (1,5 mm)', w: 60, h: 60, d: 1.5, z0: -4.2, hole: 20, col: 'rgba(220,38,38,0.85)', str: '#fca5a5',
+    info: 'BARU! Silikon/EPDM 60×60×1,5 mm berjendela 20×20 mm. Menyekat rapat antara U-Slot (P3) & Akrilik Sekat (P2) agar KOH 6 M tidak rembes.' },
+  { name: '5. P2: Akrilik Sekat Baffle (3 mm)', w: 60, h: 60, d: 3.0, z0: -1.6, hole: 20, fluid: true, col: 'rgba(56,189,248,0.58)', str: '#0ea5e9',
+    info: 'PMMA 60×60×3 mm berjendela 20×20 mm. Menahan separator & katoda tetap terkunci saat Zn dicabut.' },
+  { name: '6. Separator Hidrofilik', w: 35, h: 35, d: 0.7, z0: 0.8, col: 'rgba(254,240,138,0.92)', str: '#eab308',
+    info: 'Kertas saring / Whatman GF/A (35×35 mm) basah KOH 6 M. Pemisah elektronik anti short-circuit.' },
+  { name: '7. Katoda GDE (PTFE Powder)', w: 40, h: 40, d: 1.2, z0: 2.6, tab: {x: 11, w: 10, h: 18}, col: 'rgba(30,41,59,0.96)', str: '#fb923c',
+    info: '40×40 mm: CL (30:50:20; AC:Grafit 70:30) hadap separator + Jaring SS 304 (tab +) + GDL (70:30; AC:Grafit 70:30) hadap udara.' },
+  { name: '8. G3: Gasket Depan (1,5 mm)', w: 60, h: 60, d: 1.5, z0: 4.8, hole: 20, col: 'rgba(71,85,105,0.92)', str: '#94a3b8',
+    info: 'Silikon/EPDM 60×60×1,5 mm berjendela udara 20×20 mm. Menyekat tepi GDE.' },
+  { name: '9. P2: Akrilik Depan (3 mm)', w: 60, h: 60, d: 3.0, z0: 7.5, hole: 20, col: 'rgba(186,214,242,0.52)', str: '#93c5fd',
+    info: 'PMMA bening 60×60×3 mm dengan jendela udara 20×20 mm (luas aktif A = 4 cm²).' }
+];
+
+const listEl = document.getElementById('layerList');
+layers.forEach((L, i) => {
+  const d = document.createElement('div');
+  d.className = 'layer-item';
+  d.innerHTML = `<span class="swatch" style="background:${L.col}"></span><span>${L.name}</span>`;
+  d.onclick = () => {
+    selIdx = (selIdx === i) ? -1 : i;
+    document.querySelectorAll('.layer-item').forEach((e, k) => e.classList.toggle('sel', k === selIdx));
+    document.getElementById('layerInfo').innerHTML = selIdx === -1
+      ? '<b>Info:</b> Klik lapisan di atas untuk melihat tebal, dimensi &amp; fungsinya.'
+      : `<b>${L.name}:</b> ${L.info}`;
+    draw3D();
+  };
+  listEl.appendChild(d);
+});
+
+function proj(x, y, z) {
+  const cy = Math.cos(rotY), sy = Math.sin(rotY);
+  const cx = Math.cos(rotX), sx = Math.sin(rotX);
+  let x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+  let y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+  const s = (440 / (660 - z2)) * 2.45;
+  return { x: canvas.width / 2 + x1 * s, y: canvas.height / 2 + 34 + y2 * s, z: z2 };
+}
+
+function poly(pts, fill, str, lw = 1.1) {
+  ctx.beginPath();
+  pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (str) { ctx.strokeStyle = str; ctx.lineWidth = lw; ctx.stroke(); }
+}
+
+function box(cx, cy, cz, w, h, d, fill, str, hi, hole = 0, fluid = false) {
+  const hw = w/2, hh = h/2, hd = d/2;
+  const v = [
+    [-hw,-hh,-hd],[hw,-hh,-hd],[hw,hh,-hd],[-hw,hh,-hd],
+    [-hw,-hh, hd],[hw,-hh, hd],[hw,hh, hd],[-hw,hh, hd]
+  ].map(([x,y,z]) => proj(cx+x, cy+y, cz+z));
+  const faces = [[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,3,7,4],[1,2,6,5]];
+  faces.sort((a,b) => (a.reduce((s,i)=>s+v[i].z,0) - b.reduce((s,i)=>s+v[i].z,0)));
+  const sc = hi ? '#facc15' : str, lw = hi ? 2.5 : 1.05;
+  faces.forEach(f => poly(f.map(i => v[i]), fill, sc, lw));
+  if (hole > 0) {
+    const h2 = hole/2;
+    const hp = [proj(cx-h2,cy-h2,cz+hd+0.15),proj(cx+h2,cy-h2,cz+hd+0.15),proj(cx+h2,cy+h2,cz+hd+0.15),proj(cx-h2,cy+h2,cz+hd+0.15)];
+    poly(hp, fluid ? 'rgba(56,189,248,0.65)' : 'rgba(12,20,32,0.68)', '#38bdf8', 1.3);
+  }
+}
+
+function draw3D() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const items = layers.map((L, idx) => {
+    const zSlot = idx === 3 ? (layers[2].z0 + (2 - 4.5) * 12.5 * expAmt) : (L.z0 + (idx - 4.5) * 12.5 * expAmt);
+    const yOff = L.isAnodeAssy ? (-slideAmt * 54) : 0;
+    const dCenter = proj(0, yOff, zSlot).z + (L.isAnodeAssy ? 0.6 : 0);
+    return { L, idx, zSlot, yOff, depth: dCenter };
+  });
+  items.sort((a, b) => a.depth - b.depth);
+
+  // 4 Nylon Bolt axis lines
+  const zMin = layers[0].z0 - 4.5 * 12.5 * expAmt - 4;
+  const zMax = layers[9].z0 + 4.5 * 12.5 * expAmt + 4;
+  [[-22,-22],[22,-22],[-22,22],[22,22]].forEach(([bx, by]) => {
+    const p1 = proj(bx, by, zMin), p2 = proj(bx, by, zMax);
+    ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+    ctx.strokeStyle = 'rgba(226,232,240,0.35)'; ctx.lineWidth = 1.8; ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
+  });
+
+  items.forEach(({ L, idx, zSlot, yOff }) => {
+    const hi = (idx === selIdx);
+    ctx.save();
+    if (selIdx !== -1 && !hi) ctx.globalAlpha = 0.25;
+
+    if (L.isUFrame) {
+      box(-23, 0, zSlot, 14, 60, L.d, L.col, L.str, hi);
+      box( 23, 0, zSlot, 14, 60, L.d, L.col, L.str, hi);
+      box(  0, 22.5, zSlot, 32, 15, L.d, L.col, L.str, hi);
+    } else if (L.isAnodeAssy) {
+      // Zn main body (30x42) inside U-slot
+      box(0, -6 + yOff, zSlot, 30, 42, 1.0, L.col, L.str, hi);
+      // Narrow T-tab (10x20) protruding up through gasket & top cap
+      box(0, -37 + yOff, zSlot, 10, 20, 1.0, L.col, '#f87171', hi);
+      // Top Wiper Gasket G4 (42x2x12) sitting right on top rim (y = -31)
+      box(0, -31 + yOff, zSlot, 42, 2.0, 10.5, 'rgba(220,38,38,0.92)', '#fca5a5', hi);
+      // Top Acrylic Cap P4 (42x3x12) sitting on top of G4 (y = -33.5)
+      box(0, -33.5 + yOff, zSlot, 42, 3.0, 10.5, 'rgba(14,165,233,0.85)', '#7dd3fc', hi);
+
+      const tp = proj(0, -50 + yOff, zSlot);
+      ctx.fillStyle = '#fca5a5';
+      ctx.font = 'bold 11px Segoe UI, sans-serif';
+      ctx.fillText('Tutup P4 + G4 + Plat Zn (−)', tp.x - 68, tp.y);
+    } else {
+      if (L.tab) {
+        box(L.tab.x, -(L.h/2 + L.tab.h/2), zSlot, L.tab.w, L.tab.h, L.d, 'rgba(148,163,184,0.95)', '#4ade80', hi);
       }
+      box(0, 0, zSlot, L.w, L.h, L.d, L.col, L.str, hi, L.hole || 0, L.fluid || false);
+    }
+    ctx.restore();
+  });
 
-      function renderRow(name, fracPct, massG, role, isTotal) {
-        const cls = isTotal ? ' class="total-row"' : "";
-        return (
-          "<tr" + cls + ">" +
-          "<td>" + name + "</td>" +
-          "<td class="num">" + fmtId(fracPct, 1) + "%</td>" +
-          "<td class="num">" + fmtId(massG, 3) + "</td>" +
-          "<td class="num">" + fmtId(massG * 1000, 0) + "</td>" +
-          "<td>" + role + "</td>" +
-          "</tr>"
-        );
-      }
+  // O2 air intake arrow
+  const a1 = proj(0, 0, zMax + 26), a2 = proj(0, 0, zMax + 6);
+  ctx.beginPath(); ctx.moveTo(a1.x, a1.y); ctx.lineTo(a2.x, a2.y);
+  ctx.strokeStyle = '#2dd4bf'; ctx.lineWidth = 2.4; ctx.stroke();
+  ctx.fillStyle = '#2dd4bf'; ctx.font = 'bold 12px Segoe UI, sans-serif';
+  ctx.fillText('O₂ Udara', a1.x + 6, a1.y);
+}
 
-      function recommendVessel(ipaMl) {
-        if (ipaMl <= 10) return "Vial kaca 20 mL";
-        if (ipaMl <= 22) return "Gelas kimia 25 sampai 50 mL";
-        if (ipaMl <= 45) return "Gelas kimia 100 mL";
-        return "Gelas kimia 150 sampai 250 mL";
-      }
+canvas.addEventListener('mousedown', e => { drag = true; lx = e.clientX; ly = e.clientY; });
+window.addEventListener('mouseup', () => drag = false);
+window.addEventListener('mousemove', e => {
+  if (!drag) return;
+  rotY += (e.clientX - lx) * 0.01;
+  rotX = Math.max(-1.25, Math.min(1.25, rotX + (e.clientY - ly) * 0.01));
+  lx = e.clientX; ly = e.clientY;
+  draw3D();
+});
 
-      function updateCalc() {
-        const cfg = BASIS[basisSelect.value] || BASIS.v3;
-        let batches = parseInt(batchInput.value, 10);
-        if (isNaN(batches) || batches < 1) batches = 1;
-        if (batches > 10) batches = 10;
-
-        const acPct = parseInt(acRange.value, 10);
-        const grPct = 100 - acPct;
-        const acFrac = acPct / 100;
-        const grFrac = grPct / 100;
-
-        acLabel.textContent = acPct + "%";
-        grHint.textContent = "Sisa porsi Grafit: " + grPct + "% (berlaku untuk GDL dan CL)";
-
-        const gdlTot = cfg.gdlTotal * batches;
-        const gdlC = gdlTot * cfg.gdlCarbonFrac;
-        const gdlAc = gdlC * acFrac;
-        const gdlGr = gdlC * grFrac;
-        const gdlPtfe = gdlTot * cfg.gdlPtfeFrac;
-        const gdlIpa = cfg.gdlIpaMl * batches;
-
-        gdlTbody.innerHTML =
-          renderRow("Karbon aktif", cfg.gdlCarbonFrac * acPct, gdlAc, "Luas permukaan dan porositas difusi oksigen", false) +
-          renderRow("Grafit", cfg.gdlCarbonFrac * grPct, gdlGr, "Konduktivitas listrik lapisan difusi", false) +
-          renderRow("Serbuk PTFE", cfg.gdlPtfeFrac * 100, gdlPtfe, "Pengikat dan sifat hidrofobik penahan bocor KOH", false) +
-          renderRow("Total GDL kering", 100, gdlTot, "Media dispersi IPA: " + fmtId(gdlIpa, 1) + " mL", true);
-
-        const clTot = cfg.clTotal * batches;
-        const clC = clTot * cfg.clCarbonFrac;
-        const clAc = clC * acFrac;
-        const clGr = clC * grFrac;
-        const clCat = clTot * cfg.clCatFrac;
-        const clPtfe = clTot * cfg.clPtfeFrac;
-        const clIpa = cfg.clIpaMl * batches;
-
-        clTbody.innerHTML =
-          renderRow("Karbon aktif", cfg.clCarbonFrac * acPct, clAc, "Penyangga berpori dan antarmuka tiga fasa", false) +
-          renderRow("Grafit", cfg.clCarbonFrac * grPct, clGr, "Jalur transfer elektron di sekitar MnO₂", false) +
-          renderRow("Katalis MnO₂", cfg.clCatFrac * 100, clCat, "Katalis reaksi reduksi oksigen (ORR)", false) +
-          renderRow("Serbuk PTFE", cfg.clPtfeFrac * 100, clPtfe, "Pengikat mekanis dan pengatur hidrofobisitas", false) +
-          renderRow("Total CL kering", 100, clTot, "Media dispersi IPA: " + fmtId(clIpa, 1) + " mL", true);
-
-        const totalSolid = gdlTot + clTot;
-        const estUnits = totalSolid / 0.480;
-        const practicalMin = Math.max(1, Math.floor(estUnits * 0.7));
-
-        sumSolidEl.textContent = fmtId(totalSolid, 3) + " g";
-        sumCathodesEl.textContent = "~" + fmtId(estUnits, 1) + " unit (~" + practicalMin + " praktis)";
-        sumIpaEl.textContent = fmtId(gdlIpa, 1) + " mL / " + fmtId(clIpa, 1) + " mL";
-        sumVesselEl.textContent = recommendVessel(Math.max(gdlIpa, clIpa));
-      }
-
-      basisSelect.addEventListener("change", updateCalc);
-      batchInput.addEventListener("input", updateCalc);
-      acRange.addEventListener("input", updateCalc);
-
-      resetCalcBtn.addEventListener("click", function () {
-        basisSelect.value = "v3";
-        batchInput.value = "1";
-        acRange.value = "70";
-        updateCalc();
-      });
-
-      printBtn.addEventListener("click", function () {
-        window.print();
-      });
-
-      // Checklist persistence
-      const STORAGE_KEY = "zincair_cathode_v3_checks";
-      const checkboxes = Array.from(document.querySelectorAll('#lab-checklist input[type="checkbox"]'));
-      const progressText = document.getElementById("check-progress-text");
-      const progressFill = document.getElementById("progress-bar-fill");
-      const progressBar = document.querySelector(".progress-bar-wrap");
-      const resetChecksBtn = document.getElementById("btn-reset-checks");
-
-      function loadChecks() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-          checkboxes.forEach(function (cb) {
-            cb.checked = Boolean(saved[cb.dataset.step]);
-          });
-        } catch (e) {
-          // Ignore storage restrictions
-        }
-      }
-
-      function saveAndRenderChecks() {
-        const state = {};
-        let done = 0;
-        checkboxes.forEach(function (cb) {
-          state[cb.dataset.step] = cb.checked;
-          if (cb.checked) done += 1;
-        });
-        const total = checkboxes.length;
-        const pct = Math.round((done / total) * 100);
-        progressText.textContent = done + " / " + total + " selesai";
-        progressFill.style.width = pct + "%";
-        progressBar.setAttribute("aria-valuenow", String(pct));
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-          // Ignore storage restrictions
-        }
-      }
-
-      checkboxes.forEach(function (cb) {
-        cb.addEventListener("change", saveAndRenderChecks);
-      });
-
-      resetChecksBtn.addEventListener("click", function () {
-        checkboxes.forEach(function (cb) {
-          cb.checked = false;
-        });
-        saveAndRenderChecks();
-      });
-
-      updateCalc();
-      loadChecks();
-      saveAndRenderChecks();
-    })();
-  </script>
+document.getElementById('expSlider').addEventListener('input', e => {
+  expAmt = e.target.value / 100;
+  document.getElementById('expVal').textContent = e.target.value + '%';
+  draw3D();
+});
+document.getElementById('slideSlider').addEventListener('input', e => {
+  slideAmt = e.target.value / 100;
+  document.getElementById('slideVal').textContent = e.target.value + '%';
+  draw3D();
+});
+function preset3D(ry, rx, exp, sl) {
+  rotY = ry; rotX = rx; expAmt = exp/100; slideAmt = sl/100;
+  document.getElementById('expSlider').value = exp; document.getElementById('expVal').textContent = exp + '%';
+  document.getElementById('slideSlider').value = sl; document.getElementById('slideVal').textContent = sl + '%';
+  draw3D();
+}
+draw3D();
+</script>
 </body>
 </html>
